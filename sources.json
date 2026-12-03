@@ -1,0 +1,175 @@
+{
+  "settings": {
+    "max_age_hours": 36,
+    "max_items_per_source": 12,
+    "request_timeout_sec": 12,
+    "user_agent": "FounderPulse/1.0 (+https://github.com/Peter2706/founder-pulse)"
+  },
+  "sources": [
+    {
+      "id": "hackernews_top",
+      "name": "Hacker News (Top)",
+      "type": "hn_api",
+      "endpoint": "topstories",
+      "category": "us_tech",
+      "limit": 18,
+      "min_score": 60
+    },
+    {
+      "id": "hackernews_show",
+      "name": "Show HN (Launches)",
+      "type": "hn_api",
+      "endpoint": "showstories",
+      "category": "us_tech",
+      "limit": 10,
+      "min_score": 20
+    },
+    {
+      "id": "github_trending",
+      "name": "GitHub Trending",
+      "type": "github_trending_api",
+      "category": "us_tech",
+      "limit": 10
+    },
+    {
+      "id": "hf_papers",
+      "name": "Hugging Face Daily Papers",
+      "type": "hf_papers_api",
+      "category": "us_tech",
+      "limit": 8
+    },
+    {
+      "id": "techcrunch",
+      "name": "TechCrunch",
+      "type": "rss",
+      "url": "https://techcrunch.com/feed/",
+      "category": "us_tech",
+      "limit": 12
+    },
+    {
+      "id": "producthunt",
+      "name": "Product Hunt",
+      "type": "rss",
+      "url": "https://www.producthunt.com/feed",
+      "category": "us_tech",
+      "limit": 10
+    },
+    {
+      "id": "mit_tech_review",
+      "name": "MIT Technology Review",
+      "type": "rss",
+      "url": "https://www.technologyreview.com/feed/",
+      "category": "us_tech",
+      "limit": 8
+    },
+    {
+      "id": "theverge_ai",
+      "name": "The Verge",
+      "type": "rss",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "category": "us_tech",
+      "limit": 8
+    },
+    {
+      "id": "munich_startup",
+      "name": "Munich Startup",
+      "type": "rss",
+      "url": "https://www.munich-startup.de/feed/",
+      "category": "munich_eu",
+      "limit": 10,
+      "max_age_hours": 168
+    },
+    {
+      "id": "sifted",
+      "name": "Sifted (EU Startups)",
+      "type": "rss",
+      "url": "https://sifted.eu/feed",
+      "category": "munich_eu",
+      "limit": 10,
+      "max_age_hours": 72
+    },
+    {
+      "id": "eu_startups",
+      "name": "EU-Startups",
+      "type": "rss",
+      "url": "https://www.eu-startups.com/feed/",
+      "category": "munich_eu",
+      "limit": 10,
+      "max_age_hours": 72
+    },
+    {
+      "id": "deutsche_startups",
+      "name": "Deutsche Startups",
+      "type": "rss",
+      "url": "https://www.deutsche-startups.de/feed/",
+      "category": "munich_eu",
+      "limit": 8,
+      "max_age_hours": 72
+    },
+    {
+      "id": "t3n",
+      "name": "t3n Tech & Startups",
+      "type": "rss",
+      "url": "https://t3n.de/rss.xml",
+      "category": "munich_eu",
+      "limit": 8
+    },
+    {
+      "id": "tum_news",
+      "name": "TUM News",
+      "type": "rss",
+      "url": "https://www.tum.de/aktuelles/alle-meldungen?type=100",
+      "category": "munich_eu",
+      "limit": 6,
+      "max_age_hours": 168
+    },
+    {
+      "id": "handelsblatt",
+      "name": "Handelsblatt",
+      "type": "rss",
+      "url": "https://www.handelsblatt.com/contentexport/feed/schlagzeilen",
+      "category": "economy",
+      "limit": 10
+    },
+    {
+      "id": "cnbc_top",
+      "name": "CNBC Business",
+      "type": "rss",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+      "category": "economy",
+      "limit": 10
+    },
+    {
+      "id": "manager_magazin",
+      "name": "Manager Magazin",
+      "type": "rss",
+      "url": "https://www.manager-magazin.de/news/index.rss",
+      "category": "economy",
+      "limit": 8
+    },
+    {
+      "id": "tagesschau",
+      "name": "Tagesschau",
+      "type": "rss",
+      "url": "https://www.tagesschau.de/infoservices/alle-meldungen-100~rss2.xml",
+      "category": "world",
+      "limit": 10
+    },
+    {
+      "id": "bbc_world",
+      "name": "BBC World",
+      "type": "rss",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "category": "world",
+      "limit": 10
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian World",
+      "type": "rss",
+      "url": "https://www.theguardian.com/world/rss",
+      "category": "world",
+      "limit": 8
+    }
+  ]
+}

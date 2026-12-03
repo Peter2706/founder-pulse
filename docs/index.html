@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Founder Pulse — Daily & Weekly Intelligence</title>
+  <meta name="description" content="High-Signal Daily Briefing & Weekly Founder Deep Dive: US Tech, AI, München/EU Startups, Wirtschaft & Welt." />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Founder Pulse" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Reading Progress Bar (visible in Weekly & Daily scroll) -->
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="Zurück nach oben">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-name">FOUNDER PULSE</span>
+          <span class="brand-sub">MUC · US · GLOBAL INTELLIGENCE</span>
+        </div>
+      </div>
+
+      <nav class="mode-switch" role="tablist" aria-label="Ansichtsmodus">
+        <button class="mode-btn active" data-view="daily" role="tab" aria-selected="true">
+          <span class="mode-dot"></span>Daily
+        </button>
+        <button class="mode-btn" data-view="weekly" role="tab" aria-selected="false">
+          Weekly Deep Dive
+        </button>
+        <button class="mode-btn" data-view="vault" role="tab" aria-selected="false">
+          Ideen &amp; Merkliste <span id="vaultCountBadge" class="pill-count">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="archive-select-wrap" id="archivePickerWrap">
+          <label for="archiveSelect" class="sr-only">Datum wählen</label>
+          <select id="archiveSelect" class="archive-select" title="Archiv wählen"></select>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Dark / Light Mode umschalten" aria-label="Theme umschalten">
+          <span id="themeIcon">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-state">
+      <div class="spinner"></div>
+      <p>Lade Intelligence-Briefing…</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="errorState" class="empty-card hidden">
+      <h2>Daten konnten nicht geladen werden</h2>
+      <p id="errorMsg"></p>
+    </div>
+
+    <!-- ==================== DAILY VIEW ==================== -->
+    <section id="dailyView" class="view hidden">
+      <!-- Briefing Header -->
+      <div class="briefing-header">
+        <div class="briefing-title-group">
+          <div class="eyebrow-row">
+            <span id="dailyDateBadge" class="mono-badge"></span>
+            <span id="dailyMoodBadge" class="mood-badge"></span>
+            <span id="dailyReadTime" class="meta-pill"></span>
+          </div>
+          <h1 class="hero-title">Daily Signal Briefing</h1>
+        </div>
+        <div class="read-tracker" id="readTracker">
+          <div class="read-tracker-label">
+            <span>Tages-Fortschritt</span>
+            <strong id="readProgressText">0 / 0 gelesen</strong>
+          </div>
+          <div class="read-tracker-bar">
+            <div id="readProgressFill" class="read-tracker-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetry KPI Strip -->
+      <div id="metricsStrip" class="metrics-strip"></div>
+
+      <!-- Executive Pulse (30-Second Brief) -->
+      <section class="panel pulse-panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <span class="panel-icon">⚡</span>
+            <h2>30-Sekunden-Überblick</h2>
+          </div>
+          <span class="mono-subtle">EXECUTIVE PULSE</span>
+        </div>
+        <ul id="executivePulseList" class="pulse-list"></ul>
+      </section>
+
+      <!-- Hero Intelligence Grid: Chart + Founder Lens -->
+      <div class="intel-grid">
+        <section class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="dailyChartTitle">Signal-Visualisierung</h2>
+              <p id="dailyChartSubtitle" class="panel-subtitle"></p>
+            </div>
+            <span class="mono-subtle">LIVE DATA</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="dailyChartCanvas"></canvas>
+          </div>
+        </section>
+
+        <section class="panel founder-panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <span class="panel-icon">💡</span>
+              <h2>Founder Lens</h2>
+            </div>
+            <span class="mono-subtle">SYNTHESE &amp; CHANCEN</span>
+          </div>
+          <div id="founderLensBody" class="founder-body"></div>
+        </section>
+      </div>
+
+      <!-- Filter, Search & Density Controls -->
+      <div class="controls-bar">
+        <div class="filter-pills" id="categoryFilters" role="group" aria-label="Kategorie filtern"></div>
+        <div class="controls-right">
+          <button id="highSignalToggle" class="toggle-chip" aria-pressed="false" title="Nur Top-Signal Stories anzeigen">
+            🔥 High Signal
+          </button>
+          <div class="search-wrap">
+            <input id="storySearch" type="search" placeholder="Suchen (AI, München, Funding…)" autocomplete="off" />
+          </div>
+          <div class="density-switch" role="group" aria-label="Layout-Dichte">
+            <button class="density-btn active" data-density="cards" title="Karten-Ansicht">⊞</button>
+            <button class="density-btn" data-density="compact" title="Kompakt-Liste (Techmeme-Style)">☰</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stories Grid / List -->
+      <div id="storiesContainer" class="stories-grid"></div>
+      <div id="storiesEmpty" class="empty-card hidden">
+        <p>Keine Stories für diesen Filter gefunden.</p>
+        <button id="resetFiltersBtn" class="btn-secondary">Filter zurücksetzen</button>
+      </div>
+
+      <!-- Quick Radar (Show HN / GitHub / Product Hunt 1-Liners) -->
+      <section id="quickRadarSection" class="panel radar-panel hidden">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <span class="panel-icon">📡</span>
+            <h2>Quick Radar — Tools, Repos &amp; Show HN</h2>
+          </div>
+          <span class="mono-subtle">1-LINE SCAN</span>
+        </div>
+        <div id="quickRadarGrid" class="radar-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== WEEKLY DEEP DIVE VIEW ==================== -->
+    <section id="weeklyView" class="view hidden">
+      <div id="weeklyEmptyState" class="panel weekly-placeholder hidden">
+        <div class="eyebrow-row">
+          <span class="mono-badge">SONNTAGS-MAGAZIN · ~45–60 MIN</span>
+          <span class="mood-badge">ROHDATEN-SYNTHESE</span>
+        </div>
+        <h1 class="hero-title">Noch kein Weekly Deep Dive veröffentlicht</h1>
+        <p class="placeholder-lead">
+          Jeden Tag archiviert <code>fetch_daily.py</code> alle ~180 Rohmeldungen unter <code>data/raw/YYYY-MM-DD.json</code>.
+          Am Sonntag bündelt <code>prepare_weekly.py</code> die gesamten 7 Tage Rohdaten (inkl. kleiner Signale, die einzeln nicht im Tages-Top-10 waren),
+          sodass der Weekly-Agent echte Megatrends, Startup-Teardowns, US-vs.-München-Lücken und 3–5 konkrete Startup-Ideen ausarbeitet.
+        </p>
+        <div class="placeholder-grid">
+          <div class="mini-feature"><strong>1. State of the Week</strong><span>Makro- &amp; Tech-Verschiebungen über 7 Tage</span></div>
+          <div class="mini-feature"><strong>2. Startup-Teardowns</strong><span>Geschäftsmodelle, Tech-Enabler &amp; Moats</span></div>
+          <div class="mini-feature"><strong>3. US vs. EU/MUC Gaps</strong><span>Was in den USA zündet &amp; hier noch fehlt</span></div>
+          <div class="mini-feature"><strong>4. Startup-Ideen &amp; 48h-MVPs</strong><span>Konkrete Hypothesen zum direkt Testen</span></div>
+        </div>
+        <div class="placeholder-actions">
+          <button id="copyWeeklyPromptBtn" class="btn-primary">Weekly Deep-Dive Prompt für Antigravity kopieren 📋</button>
+        </div>
+      </div>
+
+      <div id="weeklyContentWrap" class="weekly-layout hidden">
+        <aside class="weekly-toc" aria-label="Inhaltsverzeichnis">
+          <div class="toc-card">
+            <div class="toc-header">INHALTSVERZEICHNIS</div>
+            <nav id="weeklyTocLinks" class="toc-links"></nav>
+            <div class="toc-meta" id="weeklyTocMeta"></div>
+          </div>
+        </aside>
+
+        <article id="weeklyArticle" class="weekly-article"></article>
+      </div>
+    </section>
+
+    <!-- ==================== VAULT / IDEEN & MERKLISTE ==================== -->
+    <section id="vaultView" class="view hidden">
+      <div class="briefing-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="mono-badge">LOKAL IM BROWSER GESPEICHERT</span>
+          </div>
+          <h1 class="hero-title">Ideen-Scratchpad &amp; Merkliste</h1>
+        </div>
+        <div class="vault-actions">
+          <button id="exportVaultBtn" class="btn-primary">Als Markdown für Antigravity kopieren 📋</button>
+        </div>
+      </div>
+
+      <div class="vault-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <span class="panel-icon">✍️</span>
+              <h2>Schnelle Startup-Idee festhalten</h2>
+            </div>
+            <span class="mono-subtle">SCRATCHPAD</span>
+          </div>
+          <form id="ideaForm" class="idea-form">
+            <input id="ideaTitle" type="text" placeholder="Kurzer Titel (z. B. KI-Compliance-Copilot für Münchner Mittelstand)" required />
+            <textarea id="ideaNotes" rows="3" placeholder="Was hat dich getriggert? Welches Problem? Welche News war der Auslöser?"></textarea>
+            <div class="idea-form-footer">
+              <input id="ideaTag" type="text" placeholder="Tag (z. B. B2B AI, Robotics, FinTech)" />
+              <button type="submit" class="btn-primary">Idee speichern</button>
+            </div>
+          </form>
+          <div id="ideasList" class="ideas-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <span class="panel-icon">⭐</span>
+              <h2>Gemerkte Stories</h2>
+            </div>
+            <span class="mono-subtle">BOOKMARKS</span>
+          </div>
+          <div id="savedStoriesList" class="saved-stories-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Founder Pulse · Built for high-signal daily clarity</span>
+      <span id="footerUpdated" class="mono-subtle"></span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
