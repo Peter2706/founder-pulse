@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Editorial architectural graphic: Post-Quantum Lattice and Orbital Compute">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121419"/>
+      <stop offset="60%" stop-color="#0C0E12"/>
+      <stop offset="100%" stop-color="#090A0D"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F29B72"/>
+      <stop offset="50%" stop-color="#E06D43"/>
+      <stop offset="100%" stop-color="#9A3F20"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E8E5DE" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#6B7280" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E06D43" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#E06D43" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#E06D43" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="swissGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base matte ink + Swiss architectural drafting grid -->
+  <rect width="1200" height="520" fill="url(#bgGrad)"/>
+  <rect width="1200" height="520" fill="url(#swissGrid)"/>
+
+  <!-- Subtle atmospheric warm focus behind geometric core -->
+  <circle cx="770" cy="260" r="260" fill="url(#nodeGlow)"/>
+
+  <!-- Left-side quiet editorial coordinates & registration marks -->
+  <g stroke="#E8E5DE" stroke-opacity="0.22" stroke-width="1">
+    <line x1="48" y1="48" x2="68" y2="48"/>
+    <line x1="58" y1="38" x2="58" y2="58"/>
+    <line x1="48" y1="472" x2="68" y2="472"/>
+    <line x1="58" y1="462" x2="58" y2="482"/>
+    <line x1="1132" y1="48" x2="1152" y2="48"/>
+    <line x1="1142" y1="38" x2="1142" y2="58"/>
+    <line x1="1132" y1="472" x2="1152" y2="472"/>
+    <line x1="1142" y1="462" x2="1142" y2="482"/>
+  </g>
+
+  <!-- Data Horizon Lines -->
+  <g stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="260" x2="1200" y2="260" stroke-dasharray="4 6"/>
+    <line x1="770" y1="0" x2="770" y2="520" stroke-dasharray="4 6"/>
+    <line x1="120" y1="120" x2="460" y2="120"/>
+    <line x1="120" y1="400" x2="420" y2="400"/>
+  </g>
+
+  <!-- Left geometric cryptographic matrix (fracturing classical keys) -->
+  <g transform="translate(120, 145)" fill="none">
+    <rect x="0" y="0" width="210" height="230" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+    <g stroke="#E8E5DE" stroke-opacity="0.22" stroke-width="1">
+      <line x1="0" y1="38" x2="210" y2="38"/>
+      <line x1="0" y1="76" x2="210" y2="76"/>
+      <line x1="0" y1="114" x2="210" y2="114"/>
+      <line x1="0" y1="152" x2="210" y2="152"/>
+      <line x1="0" y1="190" x2="210" y2="190"/>
+      <line x1="42" y1="0" x2="42" y2="230"/>
+      <line x1="84" y1="0" x2="84" y2="230"/>
+      <line x1="126" y1="0" x2="126" y2="230"/>
+      <line x1="168" y1="0" x2="168" y2="230"/>
+    </g>
+    <!-- Highlighted cells inside matrix -->
+    <rect x="42" y="38" width="42" height="38" fill="#E06D43" fill-opacity="0.22" stroke="#E06D43" stroke-opacity="0.7"/>
+    <rect x="126" y="114" width="42" height="38" fill="#E8E5DE" fill-opacity="0.12" stroke="#E8E5DE" stroke-opacity="0.5"/>
+    <rect x="84" y="152" width="42" height="38" fill="#E06D43" fill-opacity="0.14" stroke="#E06D43" stroke-opacity="0.45"/>
+    <!-- Vector trajectories from matrix to orbital core -->
+    <path d="M 210 57 C 340 57, 410 155, 515 190" stroke="url(#copper)" stroke-width="1.5" stroke-opacity="0.85"/>
+    <path d="M 210 133 C 330 133, 420 120, 540 115" stroke="url(#silver)" stroke-width="1.2"/>
+    <path d="M 210 171 C 360 171, 440 240, 560 215" stroke="url(#copper)" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- Right architectural Post-Quantum Vault & Orbital Rings -->
+  <g transform="translate(770, 260)" fill="none">
+    <!-- Outer calibrated measurement circle -->
+    <circle r="215" stroke="#E8E5DE" stroke-opacity="0.14" stroke-width="1"/>
+    <circle r="215" stroke="#E8E5DE" stroke-opacity="0.38" stroke-width="2" stroke-dasharray="2 16"/>
+
+    <!-- Split architectural arcs -->
+    <path d="M -172 -42 A 177 177 0 0 1 138 -110" stroke="url(#silver)" stroke-width="1.5"/>
+    <path d="M 164 66 A 177 177 0 0 1 -150 94" stroke="url(#copper)" stroke-width="2.2"/>
+
+    <!-- Tilted orbital ellipses (Compute / SpaceX × Nvidia + Lattice) -->
+    <ellipse rx="245" ry="74" transform="rotate(-24)" stroke="#E8E5DE" stroke-opacity="0.28" stroke-width="1.2"/>
+    <ellipse rx="245" ry="74" transform="rotate(24)" stroke="url(#copper)" stroke-opacity="0.55" stroke-width="1.3"/>
+    <ellipse rx="150" ry="150" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+
+    <!-- Inscribed octagonal post-quantum lattice -->
+    <polygon points="0,-122 86,-86 122,0 86,86 0,122 -86,86 -122,0 -86,-86" stroke="#E8E5DE" stroke-opacity="0.35" stroke-width="1.1"/>
+    <polygon points="0,-122 122,0 0,122 -122,0" stroke="#E06D43" stroke-opacity="0.65" stroke-width="1.2"/>
+    <polygon points="-86,-86 86,-86 86,86 -86,86" stroke="#E8E5DE" stroke-opacity="0.22" stroke-width="1"/>
+
+    <!-- Core geometric prism -->
+    <circle r="52" fill="#0B0C0E" stroke="url(#copper)" stroke-width="2"/>
+    <circle r="26" stroke="#E8E5DE" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle r="6" fill="#E06D43"/>
+
+    <!-- Orbital precision nodes -->
+    <circle cx="-122" cy="0" r="4" fill="#E8E5DE"/>
+    <circle cx="122" cy="0" r="4" fill="#E8E5DE"/>
+    <circle cx="0" cy="-122" r="4" fill="#E06D43"/>
+    <circle cx="0" cy="122" r="4" fill="#E06D43"/>
+    <circle cx="212" cy="-94" r="5" fill="#E8E5DE"/>
+    <circle cx="-212" cy="94" r="3.5" fill="#E06D43"/>
+  </g>
+
+  <!-- Editorial Swiss micro-labels (subtle architectural feel) -->
+  <g fill="#E8E5DE" fill-opacity="0.45" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2">
+    <text x="120" y="106">FIG. 01 — LATTICE TRANSITION // PQC-2026</text>
+    <text x="120" y="424">SIGNAL: HIGH · MUC / US / GLOBAL</text>
+    <text x="920" y="476" text-anchor="end">FOUNDER PULSE EDITION 001</text>
+  </g>
+</svg>

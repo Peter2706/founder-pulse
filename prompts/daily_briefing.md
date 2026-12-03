@@ -27,10 +27,12 @@ Deine Aufgabe: Erstelle aus den vorab per Python gesammelten Rohdaten das kompak
   "generated_at": "ISO-8601",
   "reading_time_min": 6,
   "mood_tag": "Kurzer 2-4 Wort Fokus des Tages",
+  "hero_image": "assets/hero-YYYY-MM-DD.png (optional — falls Titelgrafik generiert wurde, sonst weglassen)",
+  "hero_caption": "Optionale Bildunterschrift zur Titelgrafik",
   "executive_pulse": [
-    { "category": "us_tech", "tag": "AI", "text": "1 knackiger Satz" },
-    { "category": "munich_eu", "tag": "München/EU", "text": "1 knackiger Satz" },
-    { "category": "economy", "tag": "Makro", "text": "1 knackiger Satz" }
+    { "category": "us_tech", "tag": "AI", "text": "1 knackiger Satz", "source_name": "Quelle", "source_url": "https://..." },
+    { "category": "munich_eu", "tag": "München/EU", "text": "1 knackiger Satz", "source_name": "Quelle", "source_url": "https://..." },
+    { "category": "economy", "tag": "Makro", "text": "1 knackiger Satz", "source_name": "Quelle", "source_url": "https://..." }
   ],
   "metrics_strip": [
     { "label": "Quellen gescannt", "value": "18", "delta": "120 Roh-Items" },
@@ -70,8 +72,12 @@ Deine Aufgabe: Erstelle aus den vorab per Python gesammelten Rohdaten das kompak
       "tldr": "Max. 2 Sätze: Was ist genau passiert?",
       "why_it_matters": "1-2 Sätze: Warum ist das strategisch relevant?",
       "details": "3-4 Sätze tieferer Kontext, Zahlen & Einordnung (wird beim Aufklappen angezeigt).",
-      "source_name": "Quellenname",
+      "source_name": "Hauptquelle",
       "source_url": "https://...",
+      "sources": [
+        { "name": "Originalquelle 1", "url": "https://..." },
+        { "name": "Originalquelle 2 (z. B. HN / Zweitbericht)", "url": "https://..." }
+      ],
       "deep_dive_prompt": "Analysiere [Thema] aus Gründer-Perspektive: Geschäftsmodell, technische Architektur, Wettbewerb in Europa/Deutschland und mögliche Startup-Chancen."
     }
   ],

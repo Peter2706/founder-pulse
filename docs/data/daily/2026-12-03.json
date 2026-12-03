@@ -1,37 +1,54 @@
 {
   "date": "2026-12-03",
   "weekday_de": "Donnerstag",
-  "generated_at": "2026-12-03T12:46:00+01:00",
+  "edition": "No. 001",
+  "generated_at": "2026-12-03T16:02:00+01:00",
   "reading_time_min": 6,
   "mood_tag": "Post-Quantum Shock · $1.2B Agent Seed · MUC DeepTech",
+  "hero_image": "assets/hero-2026-12-03.svg",
+  "hero_caption": "Titelgrafik · Post-Quanten-Kryptografie & globale Compute-Infrastruktur",
   "executive_pulse": [
     {
       "category": "us_tech",
       "tag": "AI & Security",
-      "text": "NSA, OpenAI, Anthropic, Google & Microsoft warnen gemeinsam vor KI-/Quanten-Risiken für Verschlüsselung — Bitcoin bricht daraufhin um 11 % ein, während Perplexity einen autonomen KI-Hacker abfängt."
+      "text": "NSA, OpenAI, Anthropic, Google & Microsoft warnen gemeinsam vor KI-/Quanten-Risiken für Verschlüsselung — Bitcoin bricht um 11 % ein, während Perplexity einen autonomen KI-Hacker abfängt.",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement"
     },
     {
       "category": "us_tech",
       "tag": "Mega-Seed",
-      "text": "Jeff Deans neues Startup „Discovery Loop“ sammelt eine historische 1,2 Mrd. $-Seed-Runde ein — die komplette Infrastruktur wurde von Grund auf mit AI-Agents gebaut."
+      "text": "Jeff Deans neues Startup „Discovery Loop“ sammelt eine historische 1,2-Mrd.-$-Seed-Runde ein — die gesamte Infrastruktur wurde von Grund auf mit AI-Agents gebaut.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/"
     },
     {
       "category": "munich_eu",
       "tag": "München / EU",
-      "text": "Starker DeepTech-Tag in Europa: Aikido Security wird mit 342 Mio. € zum 3,6-Mrd.-€-Cybersecurity-Unicorn, Planet A startet 200-Mio.-€-Fonds, und an der TUM wird SAP Platin-Partner der TUM Venture Labs (AI, Quantum, Defense)."
+      "text": "Starker DeepTech-Tag in Europa: Aikido Security wird mit 342 Mio. € zum 3,6-Mrd.-€-Cyber-Unicorn, Planet A startet 200-Mio.-€-Fonds, und SAP wird Platin-Partner der TUM Venture Labs.",
+      "source_name": "TUM News",
+      "source_url": "https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/sap-wird-platin-partner-der-tum-venture-labs"
     }
   ],
   "metrics_strip": [
-    { "label": "Quellen live", "value": "20 / 20", "delta": "184 Roh-Items" },
+    { "label": "Quellen", "value": "20 / 20", "delta": "184 Items" },
     { "label": "High-Signal", "value": "12", "delta": "Top 6,5 %" },
-    { "label": "Größter Deal", "value": "$1.2B", "delta": "Discovery Loop" },
-    { "label": "MUC / EU Fokus", "value": "4 Stories", "delta": "TUM · DeepTech" }
+    { "label": "Top Deal", "value": "$1.2B", "delta": "Discovery Loop" },
+    { "label": "MUC / EU", "value": "4 Deals", "delta": "DeepTech" },
+    { "label": "BTC 24h", "value": "−11 %", "delta": "PQC Schock", "tone": "neg" }
   ],
   "chart": {
-    "type": "bar",
-    "title": "Top Funding- & Kapital-Signale heute (in Mio. € / $)",
-    "subtitle": "Kapitalflüsse in AI, Cybersecurity, DeepTech & Fusion aus den letzten 24–48h",
-    "labels": ["Discovery Loop (US)", "Aikido Security (BE)", "Planet A Fund II (DE)", "Suprema HTS (IT/MUC)", "Planted EIB (CH/DE)", "Starforge (MUC)"],
+    "type": "horizontalBar",
+    "title": "Kapital- & Funding-Signale (Mio. € / $)",
+    "subtitle": "Größte gemeldete Runden & Fonds-Closings der letzten 48h",
+    "labels": [
+      "Discovery Loop (US)",
+      "Aikido Security (BE)",
+      "Planet A Fund II (DE)",
+      "Suprema HTS (IT/MUC)",
+      "Planted EIB (CH/DE)",
+      "Starforge (MUC)"
+    ],
     "datasets": [
       {
         "label": "Volumen (Mio.)",
@@ -41,14 +58,14 @@
   },
   "founder_lens": {
     "cross_connection": {
-      "title": "Offensiv-KI + Post-Quantum zwingt die gesamte IT-Welt zur Neukonstruktion",
-      "analysis": "Heute laufen drei scheinbar getrennte Meldungen auf denselben Engpass zu: Die NSA und die KI-Labore fordern den sofortigen Umstieg auf Post-Quanten-Kryptografie, Perplexity fängt einen autonomen Open-Source-KI-Hacker ab, und eine KI findet mal eben 5.000 potenzielle Lücken in Fritzbox-Routern. Parallel sammelt Aikido Security 342 Mio. € ein. Offensiv-AI skaliert schneller als klassische Patch-Zyklen — Security wird vom Compliance-Häkchen zur Überlebensfrage für jedes KMU."
+      "title": "Offensiv-KI + Post-Quantum zwingt die IT-Welt zum Umbau",
+      "analysis": "Drei heutige Meldungen laufen auf denselben Engpass zu: NSA und KI-Labore drängen auf Post-Quanten-Kryptografie, Perplexity fängt einen autonomen Open-Source-KI-Hacker ab, und eine KI findet 5.000 potenzielle Lücken in Fritzbox-Routern. Parallel sammelt Aikido Security 342 Mio. € ein. Offensiv-KI skaliert schneller als klassische Patch-Zyklen — Security wird vom Compliance-Häkchen zur Überlebensfrage für jedes KMU."
     },
     "opportunity_radar": {
-      "title": "AI-Driven „Roll-Up“ & Krypto-Migration für den DACH-Mittelstand",
-      "problem": "Etablierte Dienstleister (Kanzleien, Steuerberater, IT-Systemhäuser) haben massive Nachfolgeprobleme, während Mittelständler beim anstehenden Post-Quantum- & NIS2-Umbau komplett überfordert sind.",
-      "enabler": "Autonome Coding-/Audit-Agents (wie bei Discovery Loop oder Cairn) drücken die Kosten für Code-Migrationen und juristische/administrative Routinearbeit um den Faktor 10.",
-      "hypothesis": "Zwei konkrete Ansätze aus München heraus: (1) Ein automatisierter PQC-/Firmware-Scanner für deutsche Mittelstands-Maschinenbauer & IoT-Geräte; oder (2) dem US-Vorbild „Manifest“ folgen und eine kleine deutsche Nischen-Kanzlei/Steuerberatung übernehmen, intern radikal mit AI-Agents automatisieren und Margen vervielfachen."
+      "title": "AI Roll-Ups & PQC-Migration im DACH-Mittelstand",
+      "problem": "Traditionelle Dienstleister (Kanzleien, Steuerberater, IT-Systemhäuser) kämpfen mit Nachfolgemangel, während Mittelständler beim PQC- & NIS2-Umbau komplett überfordert sind.",
+      "enabler": "Autonome Coding- & Audit-Agents drücken die Kosten für Code-Migrationen und wiederkehrende Wissensarbeit um den Faktor 10.",
+      "hypothesis": "Zwei konkrete Ansätze aus München: (1) Ein automatisierter PQC-/Firmware-Scanner für deutsche Maschinenbauer & IoT-Hersteller; oder (2) dem US-Vorbild „Manifest“ folgen und eine kleine deutsche Nischen-Kanzlei übernehmen, intern radikal mit Agents automatisieren und Margen vervielfachen."
     }
   },
   "stories": [
@@ -61,9 +78,15 @@
       "headline": "NSA, OpenAI & Anthropic fordern sofortigen Umstieg auf Post-Quanten-Kryptografie — Bitcoin stürzt um 11 % ab",
       "tldr": "In einer seltenen gemeinsamen Erklärung drängen US-Behörden (NSA/CISA) zusammen mit OpenAI, Anthropic, Google und Microsoft auf eine sofortige Umstellung auf Post-Quanten-Verschlüsselung. Auslöser sind neue Einschätzungen, wie stark KI-Fortschritte und Quanten-Research klassische Kryptografie unter Druck setzen.",
       "why_it_matters": "Kein theoretisches Zukunftsthema mehr: Die Finanzmärkte reagierten sofort (Bitcoin −11 %, Kapitalflucht in deutsche Staatsanleihen), und WireGuard kündigte bereits Post-Quantum-WireGuard v2 an. Riesenmarkt für Migrations-Tools.",
-      "details": "Auf Hacker News sorgte das NSA-Advisory mit über 2.350 Punkten und 1.150 Kommentaren für die mit Abstand größte Diskussion des Tages. Kryptografie-Experten wie Filippo Valsorda ordnen ein, dass besonders 'Harvest Now, Decrypt Later'-Angriffe und KI-beschleunigte Kryptoanalyse den Zeitplan für Unternehmen von 2035 massiv nach vorne ziehen.",
+      "details": "Auf Hacker News sorgte das NSA-Advisory mit über 2.350 Punkten und 1.150 Kommentaren für die mit Abstand größte Diskussion des Tages. Kryptografie-Experten wie Filippo Valsorda ordnen ein, dass besonders 'Harvest Now, Decrypt Later'-Angriffe und KI-beschleunigte Kryptoanalyse den Zeitplan für Unternehmen massiv nach vorne ziehen.",
       "source_name": "NSA / The Verge / CNBC",
       "source_url": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement",
+      "sources": [
+        { "name": "NSA Advisory", "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" },
+        { "name": "OpenAI Statement", "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/" },
+        { "name": "CNBC (BTC −11%)", "url": "https://www.cnbc.com/2026/12/03/bitcoin-btc-crypto-quantum-security-risks.html" },
+        { "name": "The Verge", "url": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement" }
+      ],
       "deep_dive_prompt": "Analysiere die heutige NSA/OpenAI/Anthropic-Warnung zu Post-Quanten-Kryptografie: Was ist der reale technische Zeitplan, warum fiel Bitcoin um 11 %, und welche konkreten B2B-Startup-Chancen entstehen für PQC-Migration in Deutschland/Europa?"
     },
     {
@@ -78,6 +101,10 @@
       "details": "Parallel dazu diskutierte die Builder-Szene auf Hacker News heute intensiv über 'Agent Harnesses need their eBPF' und 'AI adoption is an org design problem'. Der Engpass verschiebt sich weg vom reinen Code-Schreiben hin zu Systemarchitektur, Verifikation und zuverlässigen Agent-Laufzeitumgebungen.",
       "source_name": "TechCrunch",
       "source_url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "sources": [
+        { "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/" },
+        { "name": "Agent Harnesses Essay", "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/" }
+      ],
       "deep_dive_prompt": "Recherchiere alles zu Jeff Deans neuem Startup 'Discovery Loop' ($1.2B Seed): Was ist über das Produkt, das Team und den Ansatz 'komplette Infrastruktur mit AI-Agents bauen' bekannt? Was können kleine Gründer-Teams daraus direkt für ihren eigenen Tech-Stack übernehmen?"
     },
     {
@@ -92,6 +119,11 @@
       "details": "Der Trend zieht sich bis nach Europa: Das von Vsquared Ventures (München) mitgeführte Startup Suprema sammelte heute 25 Mio. € für Hochtemperatur-Supraleiter-Bänder ein, die Fusion, Stromnetze und KI-Rechenzentren effizienter machen sollen. Parallel bucht Amazon 120 Raketenstarts bei Blue Origin für Satelliten-Internet.",
       "source_name": "NextPlatform / TechCrunch",
       "source_url": "https://techcrunch.com/2026/12/03/this-geothermal-startup-is-betting-lasers-can-slash-drilling-costs-95/",
+      "sources": [
+        { "name": "TechCrunch (TerraWave)", "url": "https://techcrunch.com/2026/12/03/this-geothermal-startup-is-betting-lasers-can-slash-drilling-costs-95/" },
+        { "name": "NextPlatform (Nvidia × SpaceX)", "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880" },
+        { "name": "EU-Startups (Suprema €25M)", "url": "https://www.eu-startups.com/2026/12/italys-suprema-raises-e25-million-to-scale-production-of-superconducting-tape-critical-to-fusion-energy-power-grids-and-ai-data-centres/" }
+      ],
       "deep_dive_prompt": "Vergleiche die aktuellen Energie-Breakthroughs für AI-Rechenzentren (Nvidia/SpaceX Orbital Compute, TerraWave Laser-Geothermie, Suprema Supraleiter): Was ist physikalisch realistisch bis 2030 und wo liegen realistische Software-/Hardware-Chancen für ein europäisches Startup?"
     },
     {
@@ -106,6 +138,9 @@
       "details": "In klassischen Branchen (Recht, Steuerberatung, Buchhaltung, Hausverwaltung, Bauplanung) dauern Enterprise-Sales oft 12 Monate. Durch den Kauf einer kleinen Bestandsfirma erhält das Startup sofort Kundenstamm, echte Trainingsdaten, Lizenzen und Cashflow — und automatisiert die Prozesse intern radikal durch.",
       "source_name": "TechCrunch",
       "source_url": "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/",
+      "sources": [
+        { "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/" }
+      ],
       "deep_dive_prompt": "Erkläre das 'AI Roll-Up' / 'Services-as-Software'-Geschäftsmodell am Beispiel von Manifest: Wie funktioniert die Finanzierung (Equity + Debt), welche Branchen in Deutschland/München (z. B. Steuerberatung, Hausverwaltung, Ingenieurbüros) eignen sich wegen Nachfolgemangel besonders dafür, und wo liegen rechtliche Hürden (z. B. Berufsrecht)?"
     },
     {
@@ -120,6 +155,11 @@
       "details": "Besonders für Hardware-Hersteller und deutsche Mittelstandsfirmen mit Embedded-Software wird das kritisch: Wenn ein günstiger Agent über Nacht tausende Firmware-Bugs findet, reichen manuelle Patch-Teams nicht mehr aus. Automatisierte 'AI-Patching & Verification'-Pipelines sind die logische Gegenbewegung.",
       "source_name": "TechCrunch / t3n / The Verge",
       "source_url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
+      "sources": [
+        { "name": "TechCrunch (Perplexity)", "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/" },
+        { "name": "t3n (Fritzbox)", "url": "https://t3n.de/news/ki-luecken-fritzbox-1776660/" },
+        { "name": "The Verge (Gemini 4 Live)", "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch" }
+      ],
       "deep_dive_prompt": "Analysiere den Vorfall bei Perplexity (autonomer KI-Hacker 'Cairn') und die 5.000 KI-gefundenen Fritzbox-Lücken: Wie funktionieren moderne AI-Security-Harnesses, und wie könnte ein defensives B2B-Security-Produkt für deutsche IoT-/Hardware-Hersteller aussehen?"
     },
     {
@@ -134,6 +174,11 @@
       "details": "Für TUM-Studierende bedeutet die SAP-Partnerschaft direkten Zugang zu Enterprise-Use-Cases, Infrastruktur und potenziellen Pilotkunden schon in der Pre-Seed-Phase. Zusammen mit lokalen Finanzierungen wie Olivaw (vernetzte KI-Robotik) und Starforge (6,6 Mio. € für Serien-Fusionsreaktoren) baut München seine Rolle als Europas DeepTech-Zentrum weiter aus.",
       "source_name": "TUM News / Munich Startup",
       "source_url": "https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/sap-wird-platin-partner-der-tum-venture-labs",
+      "sources": [
+        { "name": "TUM (SAP Venture Labs)", "url": "https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/sap-wird-platin-partner-der-tum-venture-labs" },
+        { "name": "TUM (Autonome KI-Chips)", "url": "https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/autonome-ki-chips-mit-vielfach-hoeherer-leistung" },
+        { "name": "Munich Startup (Starforge)", "url": "https://www.munich-startup.de/news/starforge-pre-seed" }
+      ],
       "deep_dive_prompt": "Recherchiere den neuen Edge-KI-Chip-Durchbruch von Prof. Hussam Amrouch an der TUM sowie die neue SAP-Platin-Partnerschaft mit den TUM Venture Labs: Welche konkreten Förderprogramme, Labs und Co-Founding-Möglichkeiten ergeben sich daraus für einen TUM-Studenten?"
     },
     {
@@ -148,6 +193,10 @@
       "details": "Aikido gewann rasend schnell Traktion, indem es Dutzende nervige Security-Scanner (Code, Cloud, Container, Dependencies) in einem einzigen, rauschfreien Tool bündelte. Parallel will auch das litauische Unicorn Vinted seine Bewertung laut Berichten auf 16 Mrd. € verdoppeln.",
       "source_name": "EU-Startups / Sifted",
       "source_url": "https://www.eu-startups.com/2026/12/belgian-cybersecurity-unicorn-aikido-security-raises-e342-million-at-a-e3-6-billion-valuation/",
+      "sources": [
+        { "name": "EU-Startups (Aikido)", "url": "https://www.eu-startups.com/2026/12/belgian-cybersecurity-unicorn-aikido-security-raises-e342-million-at-a-e3-6-billion-valuation/" },
+        { "name": "Sifted (Vinted €16B)", "url": "https://sifted.eu/articles/vinted-funding-valuation-raise-app/" }
+      ],
       "deep_dive_prompt": "Mach ein vollständiges Startup-Teardown von Aikido Security (€342M Series C, €3.6B Bewertung): Wie haben sie es aus Belgien geschafft, etablierte US-Player wie Snyk zu schlagen? Was waren ihre Go-To-Market-Tricks (PLG, Pricing, Produkt-Fokus)?"
     },
     {
@@ -162,6 +211,12 @@
       "details": "Passend dazu warnt Sifted heute, dass viele europäische Startups die Robotik-Welle verpassen könnten, wenn sie zu lange auf reine Hardware warten statt auf KI-Steuerungs- und Koordinations-Software zu setzen. München punktet hier zusätzlich mit Quantum Systems (neuer Drohnen-Weltrekord bei 727 km/h) und Starforge (6,6 Mio. € Pre-Seed).",
       "source_name": "Munich Startup / EU-Startups",
       "source_url": "https://www.munich-startup.de/news/olivaw-seed-finanzierung",
+      "sources": [
+        { "name": "Munich Startup (Olivaw)", "url": "https://www.munich-startup.de/news/olivaw-seed-finanzierung" },
+        { "name": "EU-Startups (Planet A €200M)", "url": "https://www.eu-startups.com/2026/12/from-energy-to-space-planet-a-launches-e200-million-second-fund-to-back-europes-foundational-technologies/" },
+        { "name": "Sifted (EU Robotics)", "url": "https://sifted.eu/articles/most-european-startups-will-be-locked-out-of-the-robotics-revolution/" },
+        { "name": "Quantum Systems Rekord", "url": "https://www.munich-startup.de/news/quantum-systems-2-drohnen-geschwindigkeitsrekorde-innerhalb-weniger-tage" }
+      ],
       "deep_dive_prompt": "Analysiere das Münchner Robotics-Startup Olivaw und die aktuelle europäische Robotics-Software-Landschaft: Welches konkrete Problem löst herstellerübergreifende KI-Roboter-Orchestrierung in der deutschen Industrie, wer sind die Wettbewerber, und welche angrenzenden Nischen sind noch unbesetzt?"
     },
     {
@@ -176,6 +231,11 @@
       "details": "Für europäische Unternehmen entsteht ein zweischneidiges Szenario: Einerseits steigen Compliance- und Exportkontroll-Risiken, andererseits wächst der politische Wille in Europa, eigene souveräne KI- und Chip-Kapazitäten massiv zu fördern.",
       "source_name": "CNBC / Manager Magazin / Tagesschau",
       "source_url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
+      "sources": [
+        { "name": "CNBC Live-Anhörung", "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html" },
+        { "name": "CNBC (Satelliten-AI)", "url": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html" },
+        { "name": "Tagesschau", "url": "https://www.tagesschau.de/wirtschaft/unternehmen/nvidia-chefjurist-us-kongress-100.html" }
+      ],
       "deep_dive_prompt": "Ordne Jensen Huangs Anhörung vor dem US-Senat und die verschärften US-Exportkontrollen ein: Welche wirtschaftlichen Folgen hat das für Nvidias Lieferkette, europäische KI-Startups und souveräne Compute-Anbieter in der EU?"
     },
     {
@@ -190,6 +250,11 @@
       "details": "Gleichzeitig zeigt eine neue UBS-Umfrage unter 111 Milliardären, dass trotz KI-Blasen-Debatte weiter massiv Kapital in Infrastruktur und Moonshots fließt. Und für die deutsche Startup-Szene relevant: Ab Januar 2027 greift die nächste Stufe der E-Rechnungspflicht, während die EU den digitalen Fahrzeugschein EU-weit einführt.",
       "source_name": "Manager Magazin / CNBC",
       "source_url": "https://www.manager-magazin.de/unternehmen/tech/kuenstliche-intelligenz-siemens-bmw-und-sap-beteiligen-sich-an-ki-allianz-in-europa-a-d64961ca-0d08-43b5-a82d-8cada8633219",
+      "sources": [
+        { "name": "Manager Magazin (KI-Allianz)", "url": "https://www.manager-magazin.de/unternehmen/tech/kuenstliche-intelligenz-siemens-bmw-und-sap-beteiligen-sich-an-ki-allianz-in-europa-a-d64961ca-0d08-43b5-a82d-8cada8633219" },
+        { "name": "CNBC (Salesforce −10%)", "url": "https://www.cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html" },
+        { "name": "CNBC (UBS Survey)", "url": "https://www.cnbc.com/2026/12/03/billionaires-plan-to-double-down-on-stocks-and-infrastructure.html" }
+      ],
       "deep_dive_prompt": "Was steckt hinter der neuen europäischen KI-Allianz von Siemens, BMW und SAP — und warum gerät klassisches SaaS wie Salesforce (−10 %) unter Druck? Wie positioniert man ein junges B2B-Startup als Zulieferer für solche Konzern-Allianzen?"
     },
     {
@@ -204,6 +269,10 @@
       "details": "Extreme Hitze- und Niederschlagsphasen betreffen Schlüsselregionen in Asien, Südamerika und Afrika. Für Gründer im Bereich ClimateTech, Agrar-Sensorik, Netzstabilität und parametrische Versicherungen steigt der unmittelbare ROI für Kunden spürbar.",
       "source_name": "Tagesschau / BBC World",
       "source_url": "https://www.tagesschau.de/wissen/klima/wmo-el-nino-100.html",
+      "sources": [
+        { "name": "Tagesschau", "url": "https://www.tagesschau.de/wissen/klima/wmo-el-nino-100.html" },
+        { "name": "BBC World", "url": "https://www.bbc.co.uk/news/articles/cklyexwdev96o" }
+      ],
       "deep_dive_prompt": "Welche konkreten wirtschaftlichen Auswirkungen (Agrar, Energie, Logistik, Versicherungen) hat der aktuelle Rekord-El-Niño 2026/27, und welche Climate-Adaptation-Startups profitieren am stärksten davon?"
     },
     {
@@ -218,6 +287,11 @@
       "details": "Parallel stellte Lockheed Martin heute eine halb so teure Langstreckenrakete (JASSM ACE GL) vor, um der hohen Nachfrage nach bezahlbarer Munition gerecht zu werden — genau derselbe Trend zu günstiger, skalierbarer Verteidigungstechnologie treibt auch europäische Startups wie Quantum Systems oder Helsing.",
       "source_name": "Tagesschau / CNBC / BBC",
       "source_url": "https://www.cnbc.com/2026/12/03/russia-ukraine-war-kyiv-germany-embassy-uk.html",
+      "sources": [
+        { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/03/russia-ukraine-war-kyiv-germany-embassy-uk.html" },
+        { "name": "BBC World", "url": "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o" },
+        { "name": "CNBC (Lockheed)", "url": "https://www.cnbc.com/2026/12/03/lockheed-martin-missile-patriots-defense.html" }
+      ],
       "deep_dive_prompt": "Fasse die aktuelle Sicherheitslage rund um die heutigen Ereignisse in Kiew und den NATO-Gipfel in Brüssel sachlich zusammen und ordne ein, wie sich dadurch die europäische Defense- & Dual-Use-Förderlandschaft verändert."
     }
   ],
@@ -231,7 +305,7 @@
     {
       "title": "Show HN: Warpspec",
       "tag": "Show HN · GPU",
-      "one_liner": "TLA+ Model Checking auf der GPU — 4.600× schneller als klassisches TLC (spannend für Agent-Verifikation!).",
+      "one_liner": "TLA+ Model Checking auf der GPU — 4.600× schneller als klassisches TLC (spannend für Agent-Verifikation).",
       "url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/"
     },
     {
@@ -248,13 +322,13 @@
     },
     {
       "title": "OpenAI × Cursor × SpaceX",
-      "tag": "DevTools",
+      "tag": "TechCrunch",
       "one_liner": "OpenAI macht nach neuem SpaceX-Deal die angekündigte Abschaltung für den AI-Editor Cursor doch rückgängig.",
       "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
     },
     {
       "title": "Flixtrain jetzt im DB Navigator",
-      "tag": "München",
+      "tag": "Munich Startup",
       "one_liner": "Das Münchner Unicorn Flix schließt Vertriebsdeal mit der Deutschen Bahn — Tickets ab 7. Dez. direkt auf bahn.de.",
       "url": "https://www.munich-startup.de/news/flixtrain-tickets-ueber-deutsche-bahn-buchbar"
     }
