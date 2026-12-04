@@ -1,0 +1,326 @@
+{
+  "schema": 2,
+  "date": "2026-12-04",
+  "weekday_de": "Freitag",
+  "generated_at": "2026-12-04T18:10:32+01:00",
+  "reading_time_min": 10,
+  "word_count": 1920,
+  "stats": {
+    "sources_ok": 19,
+    "sources_total": 20,
+    "items": 177
+  },
+  "headline_of_day": "Isar Aerospace geht in Serie, Cloudflare zieht beim Quantenschutz an und der US-Arbeitsmarkt schwächelt",
+  "in_60_seconds": [
+    {
+      "text": "Isar Aerospace aus Vaterstetten kann jetzt bis zu 40 Raketen pro Jahr bauen und plant eine wiederverwendbare Schwerlastrakete.",
+      "ref": "e1"
+    },
+    {
+      "text": "Cloudflare will schon 2027 komplett auf quantensichere Verschlüsselung umgestellt haben, zwei Jahre früher als geplant.",
+      "ref": "e2"
+    },
+    {
+      "text": "In den USA gingen im November überraschend 6.000 Jobs verloren. Das macht die Zinsentscheidung der Fed am Mittwoch schwieriger.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Biotech Catalym sammelt 140,8 Millionen Euro ein, die größte deutsche Biotech-Finanzierung des Jahres.",
+      "ref": "p1"
+    },
+    {
+      "text": "Nvidia verliert an einem Tag mehr als 8 Prozent an der Börse, KI-Aktien insgesamt stehen unter Druck.",
+      "ref": "b1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "munich_eu",
+      "kicker": "Raumfahrt",
+      "headline": "Isar Aerospace baut Raketen jetzt in Serie und plant eine wiederverwendbare Schwerlastrakete",
+      "gist": "Das Münchner Raumfahrtunternehmen Isar Aerospace hat in Vaterstetten eine Fabrik für bis zu 40 Raketen pro Jahr eröffnet. Außerdem kündigt es eine 101 Meter hohe Rakete an, die mehr als 40-mal so viel Last ins All bringen soll wie das bisherige Modell.",
+      "what_happened": "Isar Aerospace hat seinen neuen Hauptsitz in Vaterstetten bei München eröffnet. Auf 40.000 Quadratmetern sollen dort künftig bis zu 40 Trägerraketen vom Typ Spectrum pro Jahr entstehen. Zur Eröffnung kamen unter anderem Ministerpräsident Markus Söder, Bundesforschungsministerin Dorothee Bär und ESA-Chef Josef Aschbacher. Gleichzeitig kündigte das Unternehmen Spectrum Super Heavy an: eine 101 Meter hohe Rakete mit wiederverwendbarer erster Stufe, die bis zu 50 Tonnen in eine niedrige Erdumlaufbahn bringen soll. Die bisherige Spectrum schafft 1,2 Tonnen. Der erste Testflug ist innerhalb der nächsten fünf Jahre geplant. Der Freistaat Bayern will außerdem eigene Satelliten mit Isar ins All bringen.",
+      "backstory": "Satelliten sind heute die Infrastruktur für Internet, Navigation, Erdbeobachtung und Verteidigung, und es werden immer mehr. Plätze auf Raketen sind dagegen knapp. Isar Aerospace brachte im September 2026 beim zweiten Flug seiner Spectrum-Rakete erfolgreich Satelliten in die Umlaufbahn. Seitdem ist das Unternehmen nach eigenen Angaben bis einschließlich 2028 ausgebucht, und auch 2029 füllt sich. Gestartet wird vom norwegischen Andøya Spaceport, ein zweiter Startplatz entsteht in der kanadischen Provinz Nova Scotia.",
+      "why_it_matters": "Für Europa geht es um Unabhängigkeit: Wer eigene Raketen hat, muss für seine Satelliten nicht bei ausländischen Anbietern Schlange stehen. Isar setzt dabei auf Serienfertigung statt Einzelstücke, und die Schwerlastrakete zielt auf große Satellitenkonstellationen und Infrastruktur im Orbit, ein Markt, den bisher amerikanische Anbieter prägen. Für München heißt das: Rund um Isar wächst ein Raumfahrt-Umfeld. Allein im November sammelten vier deutsche SpaceTech-Firmen zusammen 39,1 Millionen Euro ein.",
+      "takeaway": "Isar zeigt, wie aus dem TUM-Umfeld ein Industrieunternehmen wird: harte Technik, früh eigene Fertigung und öffentliche Kunden als Anker. Für Software-Gründer ist vor allem das Umfeld interessant. Satellitenbetreiber, Zulieferer und Startplätze brauchen Software für Missionsplanung, Qualitätssicherung in der Fertigung und Datenauswertung, und die potenziellen Kunden sitzen in der Nachbarschaft.",
+      "who": {
+        "name": "Isar Aerospace",
+        "description": "Ein Raumfahrtunternehmen aus dem Umfeld der TU München, das Trägerraketen baut, also die Raketen, die Satelliten in eine Umlaufbahn bringen. Isar entwickelt und fertigt fast alles selbst, von den Triebwerken über die Flugsteuerung bis zur Tankstruktur.",
+        "facts": {
+          "founded": "2018",
+          "hq": "Vaterstetten bei München",
+          "founders": "u. a. Daniel Metzler (CEO)",
+          "business_model": "Verkauft Raketenstarts für Satelliten",
+          "employees": "rund 600 an fünf Standorten"
+        }
+      },
+      "terms": [
+        {
+          "term": "Trägerrakete",
+          "explanation": "Rakete, die eine Nutzlast wie einen Satelliten in eine Umlaufbahn bringt."
+        },
+        {
+          "term": "Niedrige Erdumlaufbahn",
+          "explanation": "Umlaufbahn bis etwa 2.000 Kilometer Höhe, in der die meisten Internet- und Erdbeobachtungssatelliten kreisen."
+        },
+        {
+          "term": "Wiederverwendbare erste Stufe",
+          "explanation": "Der untere, größte Teil der Rakete landet nach dem Start wieder und kann erneut fliegen, das senkt die Kosten pro Start."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/radi-und-rakete-isar-aerospace-startet-serienproduktion"
+        },
+        {
+          "name": "Deutsche Startups",
+          "url": "https://www.deutsche-startups.de/2026/12/04/ueber-800-millionen-euro-an-investments-und-robotik-dominiert/"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere Isar Aerospace (Spectrum, Spectrum Super Heavy, Serienfertigung in Vaterstetten): Wie verdient ein Raketen-Startup Geld, wer sind die Wettbewerber in Europa und den USA, und welche Software- oder Zuliefer-Chancen entstehen für ein junges Team aus München rund um das Raumfahrt-Umfeld?"
+    },
+    {
+      "id": "e2",
+      "category": "us_tech",
+      "kicker": "Verschlüsselung",
+      "headline": "Cloudflare zieht den Umstieg auf quantensichere Verschlüsselung um zwei Jahre vor",
+      "gist": "Cloudflare, über dessen Netz ein großer Teil aller Websites läuft, will schon 2027 statt 2029 komplett auf Post-Quanten-Kryptografie umgestellt haben. Grund ist eine Warnung der US-Sicherheitsbehörden, dass neue, auch KI-gestützte Forschung heutige Verschlüsselung schneller angreifbar machen könnte.",
+      "what_happened": "Cloudflare hat angekündigt, alle Systeme, die heute auf RSA oder elliptischen Kurven beruhen, bis Ende 2027 auf Post-Quanten-Verfahren umzustellen. Ursprünglich war 2029 das Ziel. Schon heute sind laut Cloudflare 73 Prozent der Verbindungen, die Browser zu seinem Netz aufbauen, quantensicher verschlüsselt. Der nächste Schritt betrifft die Authentifizierung, also den Nachweis, mit wem man eigentlich verbunden ist. Dafür setzt Cloudflare auf neue Zertifikate, sogenannte Merkle Tree Certificates. Außerdem will das Unternehmen von wichtigen Zulieferern verlangen, dass sie ebenfalls quantensichere Verfahren einsetzen.",
+      "backstory": "Heutige Verschlüsselung im Internet beruht auf Rechenaufgaben, die normale Computer praktisch nicht lösen können. Ein ausreichend starker Quantencomputer könnte sie knacken. Deshalb forscht Cloudflare seit 2016 an Ersatzverfahren und bietet quantensichere Verbindungen seit drei Jahren allen Kunden kostenlos an. Kurz vor der Ankündigung warnten die NSA, die Cybersicherheitsbehörde CISA und das Büro des Nationalen Cyber-Direktors gemeinsam, neue Entdeckungen beträfen die Sicherheit mancher heute genutzter Verfahren. Laut Cloudflare ist KI-beschleunigte Forschung damit ein zweiter Grund, schneller umzustellen.",
+      "why_it_matters": "Wenn ein Anbieter dieser Größe umstellt, sind auf einen Schlag sehr viele Websites und Firmennetze besser geschützt, auch solche, die selbst noch nichts getan haben. Gleichzeitig steigt der Druck auf alle anderen: Banken, Behörden und Mittelständler mit eigenen Servern, VPNs und Geräten müssen nachziehen, und das dauert Jahre. Dazu kommt das Risiko, dass Angreifer verschlüsselten Verkehr heute mitschneiden und später entschlüsseln. Auch der VPN-Anbieter Tailscale hat in dieser Woche quantensicheren Schlüsselaustausch eingeführt.",
+      "takeaway": "Die Umstellung ist ein riesiges, unspektakuläres Infrastruktur-Projekt, und genau dort entstehen Firmen. Es fehlen Werkzeuge, die zeigen, wo in einem Unternehmen überall alte Verschlüsselung steckt, etwa in Servern, VPNs, Maschinensteuerungen und Firmware, und die den Umstieg planbar machen. Deutsche Industriekunden mit langlebigen Maschinen sind dafür eine naheliegende Zielgruppe.",
+      "who": {
+        "name": "Cloudflare",
+        "description": "Ein US-Unternehmen, das zwischen Websites und ihren Besuchern sitzt: Es beschleunigt Seiten, wehrt Angriffe ab und verschlüsselt den Datenverkehr. Wer seine Website hinter Cloudflare betreibt, bekommt diese Schutzfunktionen automatisch mit, auch wenn die eigenen Server noch veraltet sind.",
+        "facts": {
+          "business_model": "Netzwerk- und Sicherheitsdienste für Websites und Firmennetze"
+        }
+      },
+      "terms": [
+        {
+          "term": "Post-Quanten-Kryptografie",
+          "explanation": "Verschlüsselungsverfahren, die nach heutigem Wissen auch ein leistungsfähiger Quantencomputer nicht knacken kann."
+        },
+        {
+          "term": "RSA und elliptische Kurven",
+          "explanation": "Die heute üblichen Verfahren, auf denen fast jede sichere Internetverbindung beruht."
+        },
+        {
+          "term": "Authentifizierung",
+          "explanation": "Der Nachweis, dass die Gegenseite wirklich die ist, die sie vorgibt zu sein, zum Beispiel per Zertifikat."
+        }
+      ],
+      "sources": [
+        {
+          "name": "blog.cloudflare.com",
+          "url": "https://blog.cloudflare.com/project-quantum-leap/",
+          "discussion_url": "https://news.ycombinator.com/item?id=50744609"
+        },
+        {
+          "name": "tailscale.com",
+          "url": "https://tailscale.com/blog/pqc-key-exchange",
+          "discussion_url": "https://news.ycombinator.com/item?id=50750276"
+        }
+      ],
+      "deep_dive_prompt": "Erkläre den Umstieg auf Post-Quanten-Kryptografie aus Sicht eines deutschen Mittelständlers: Welche Systeme sind betroffen (TLS, VPN, Firmware, Zertifikate), was kostet eine Migration, welche Werkzeuge gibt es schon, und wo liegt eine Lücke für ein B2B-Startup aus München?"
+    },
+    {
+      "id": "e3",
+      "category": "economy",
+      "kicker": "US-Konjunktur",
+      "headline": "Überraschung am US-Arbeitsmarkt: 6.000 Jobs weniger statt 86.000 mehr",
+      "gist": "Die US-Wirtschaft hat im November unerwartet Stellen abgebaut. Das macht die Entscheidung der US-Notenbank Fed nächste Woche schwieriger, die eigentlich die Zinsen erhöhen wollte, weil die Inflation seit Jahren über ihrem Ziel liegt.",
+      "what_happened": "Laut der US-Arbeitsstatistikbehörde BLS sank die Zahl der Beschäftigten außerhalb der Landwirtschaft im November um 6.000. Analysten hatten mit einem Plus von etwa 86.000 gerechnet. Zusätzlich wurden die Zahlen für September und Oktober um zusammen 78.000 Stellen nach unten korrigiert. Im Schnitt der letzten drei Monate entstanden nur noch 47.000 Jobs pro Monat. Gleichzeitig fiel die Arbeitslosenquote leicht auf 4,0 Prozent, auch weil weniger Menschen überhaupt Arbeit suchen. Die Stundenlöhne stiegen im Jahresvergleich um 3 Prozent. Nach der Veröffentlichung fielen die Aktienkurse, ebenso die Renditen von US-Staatsanleihen.",
+      "backstory": "Die Inflation in den USA liegt seit etwa fünfeinhalb Jahren über dem Ziel der Fed von 2 Prozent, zuletzt bei 3,7 Prozent. Solange der Arbeitsmarkt stabil wirkte, konnte sich die Fed auf die Inflation konzentrieren. An den Märkten galt deshalb eine Zinserhöhung um 0,25 Prozentpunkte bei der Sitzung am Mittwoch als sehr wahrscheinlich, manche rechneten sogar mit mehr. Der Arbeitsmarktbericht war die letzte wichtige Zahl vor dieser Entscheidung.",
+      "why_it_matters": "Die Fed hat zwei Aufträge, und die zeigen jetzt in verschiedene Richtungen: Hohe Inflation spricht für höhere Zinsen, ein schwächerer Arbeitsmarkt eher für niedrigere. Höhere Zinsen machen Kredite teurer und lassen Investoren eher sichere Anleihen kaufen als riskante Wetten. Das trifft Startups direkt, weil Wagniskapital dann knapper wird. Viele Ökonomen erwarten trotzdem eine Erhöhung nächste Woche, aber die Unsicherheit ist deutlich größer geworden.",
+      "takeaway": "Zinsen sind der Wasserhahn für Startup-Finanzierung, auch in Europa. Steigen sie in den USA, werden Investoren weltweit vorsichtiger. Wer 2027 eine erste Finanzierungsrunde plant, sollte mit längeren Gesprächen und strengeren Fragen nach Umsatz rechnen und früh zeigen können, dass Kunden zahlen. Die Fed-Entscheidung am Mittwoch ist deshalb auch für Gründer in München relevant.",
+      "who": {
+        "name": "US-Notenbank Fed",
+        "description": "Die Federal Reserve ist die Zentralbank der USA. Sie legt den Leitzins fest und soll gleichzeitig für stabile Preise und möglichst viel Beschäftigung sorgen. Ihre Entscheidungen bewegen Börsen und Kapitalmärkte weltweit.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Nonfarm Payrolls",
+          "explanation": "Die monatliche Zahl neu geschaffener Stellen in den USA ohne Landwirtschaft, eine der wichtigsten Konjunkturzahlen für die Börse."
+        },
+        {
+          "term": "Leitzins",
+          "explanation": "Der Zinssatz, zu dem sich Banken bei der Zentralbank Geld leihen; er bestimmt, wie teuer Kredite insgesamt sind."
+        }
+      ],
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
+        },
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "deep_dive_prompt": "Erkläre mir einfach, wie US-Leitzinsen, Arbeitsmarktdaten und Wagniskapital zusammenhängen: Warum werden Startup-Finanzierungen schwieriger, wenn die Fed die Zinsen erhöht, und was bedeutet die aktuelle Lage für eine Seed-Runde in Deutschland 2027?"
+    }
+  ],
+  "profile": {
+    "name": "Catalym",
+    "one_liner": "Münchner Biotech-Firma, die mit einem Antikörper Krebs-Immuntherapien wieder wirksam machen will",
+    "category": "munich_eu",
+    "problem": "Immuntherapien gehören zu den wichtigsten Fortschritten der Krebsmedizin: Sie bringen das eigene Immunsystem dazu, Tumore anzugreifen. Bei vielen Patienten wirken sie aber nicht oder nicht mehr, weil Tumore resistent werden. Ein Grund ist das Protein GDF-15, das viele Tumore produzieren und das die Immunabwehr unterdrückt. So können Krebszellen dem Immunsystem entgehen.",
+    "product": "Catalym entwickelt den Antikörper Visugromab. Er greift den Tumor nicht selbst an, sondern neutralisiert GDF-15, damit bestehende Immuntherapien wieder besser wirken. Ende Oktober zeigte das Unternehmen auf dem europäischen Krebskongress ESMO vielversprechende Ergebnisse bei Blasenkrebs, in Kombination mit dem zugelassenen Medikament Opdivo von Bristol Myers Squibb. Getestet wird außerdem bei Lungen- und Leberkrebs sowie bei Kachexie, dem krankheitsbedingten Muskel- und Gewichtsverlust.",
+    "customers_and_money": "Wie die meisten Biotech-Firmen in diesem Stadium verdient Catalym noch kein Geld mit Medikamenten. Die teuren klinischen Studien werden mit Wagniskapital finanziert, insgesamt bisher rund 380 Millionen Euro in sechs Runden. Einnahmen kommen typischerweise erst später, etwa nach einer Zulassung oder über Partnerschaften mit großen Pharmakonzernen. Dass der Novartis Venture Fund zu den Investoren gehört, zeigt, dass die Branche den Ansatz ernst nimmt.",
+    "why_now": "Die neue Runde über 140,8 Millionen Euro ist laut Handelsblatt die größte Wagniskapitalrunde der deutschen Biotech-Branche im Jahr 2026. Angeführt wird sie vom US-Investor Pacific Bridge NY. Nach den positiven Daten auf der ESMO haben Investoren einen konkreten Grund, die weitere klinische Entwicklung zu finanzieren.",
+    "open_questions": "Ob Visugromab in größeren Studien wirkt, ist offen; viele Krebsmedikamente scheitern auf dem Weg zur Zulassung. Bis zu einem Produkt auf dem Markt dürften noch Jahre vergehen, und dafür wird weiteres Kapital nötig sein.",
+    "id": "p1",
+    "facts": {
+      "founded": "2016, Ausgründung der Uni Würzburg",
+      "hq": "Martinsried bei München, Büro in San Francisco",
+      "funding": "rund 380 Mio. €, zuletzt 140,8 Mio. € (Series E)"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/catalym-series-e-finanzierung"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "economy",
+      "headline": "Nvidia-Aktie fällt an einem Tag um mehr als 8 Prozent",
+      "text": "Der Chiphersteller Nvidia, dessen Grafikprozessoren fast alle großen KI-Modelle antreiben, verlor am Freitag mehr als 8 Prozent an der Börse. Am Vortag hatten Senatoren beider Parteien Konzernchef Jensen Huang zu einer Affäre mit einer Frau befragt, der US-Behörden Verbindungen zum chinesischen Geheimdienst vorwerfen. Zudem soll Nvidia seinen Quartalsbericht verspätet einreichen, und ein Bericht über schleppende Umsätze bei OpenAI drückte die ganze KI-Branche.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-wall-street-notiert-im-minus-nvidia-aktie-faellt/100275073.html"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "economy",
+      "headline": "Bitcoin rutscht Richtung 50.000 Dollar",
+      "text": "Die größte Kryptowährung ist auf den tiefsten Stand seit zwei Jahren gefallen und steht kurz davor, unter 50.000 Dollar zu rutschen. Laut der Datenplattform Glassnode erlebte Bitcoin am Donnerstag den größten Kapitulationstag seiner Geschichte: Anleger verkauften mit zusammen 4 Milliarden Dollar Verlust. Auslöser sind Sorgen, dass Fortschritte beim Knacken von Verschlüsselung auch Bitcoin gefährden könnten, auch wenn Fachleute die Gefahr nicht als akut einschätzen.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html"
+        },
+        {
+          "name": "t3n Tech & Startups",
+          "url": "https://t3n.de/news/bitcoin-unter-druck-warum-sicherheitsaengste-jetzt-anleger-beunruhigen-1776987/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "economy",
+      "headline": "Anthropic kommt einen Monat nach dem Börsengang in den Nasdaq 100",
+      "text": "Das KI-Unternehmen Anthropic, Entwickler des Chatbots Claude, wird am 21. Dezember in den US-Technologieindex Nasdaq 100 aufgenommen. Möglich macht das eine Schnellregel für besonders wertvolle Firmen: Anthropic war beim Börsengang vor gut einem Monat rund zwei Billionen Dollar wert, es war der größte Börsengang aller Zeiten. Weil Indexfonds die Aktie nun kaufen müssen, dürften zusätzlich Milliarden Dollar in das Papier fließen.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/finanzen/mb-mittag-anthropic-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "munich_eu",
+      "headline": "Europäisches KI-Projekt OpenEuroLLM veröffentlicht sein erstes offenes Modell",
+      "text": "Der europäische Forschungsverbund OpenEuroLLM hat mit Prelude 9B sein erstes Sprachmodell veröffentlicht. Es wurde auf dem europäischen Supercomputer Leonardo mit rund 10 Billionen Tokens (Textbausteinen) aus 35 Sprachen trainiert und ist samt Trainingsdaten und Code frei nutzbar. In mehrsprachigen Tests gehört es laut den Entwicklern zu den stärksten offenen Modellen; für Deutsch gibt es eigene Auswertungen.",
+      "sources": [
+        {
+          "name": "openeurollm.eu",
+          "url": "https://openeurollm.eu/blog/prelude-announcement",
+          "discussion_url": "https://news.ycombinator.com/item?id=50749376"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "us_tech",
+      "headline": "Hacker greifen DoorDash mit automatisierten KI-Werkzeugen an",
+      "text": "Der US-Lieferdienst DoorDash meldet einen Datendiebstahl aus dem November. Die Angreifer nutzten laut Unternehmen automatisierte KI-Tools und erbeuteten vor allem Namen, E-Mail-Adressen, Telefonnummern und Lieferadressen, aber keine Passwörter oder Bankdaten. Der Fall passt zu Warnungen aus der Sicherheitsbranche, dass KI-gestützte Angriffe die Verteidiger zunehmend überfordern.",
+      "sources": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach"
+        },
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/03/ai-cybersecurity-post-quantum-encryption.html"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "economy",
+      "headline": "EU will sich stärker gegen subventionierte Importe aus China schützen",
+      "text": "Die EU plant laut Handelsblatt einen grundlegenden Umbau ihrer Handelspolitik, um die heimische Industrie vor staatlich subventionierter Konkurrenz aus China zu schützen. Betroffen wären Branchen wie Autos, Maschinenbau und Chemie. Schon in den kommenden Wochen könnten neue Schutzzölle auf Chemieprodukte folgen. Für deutsche Hersteller bedeutet das mehr Schutz, könnte aber Gegenmaßnahmen aus China auslösen.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/international/handel-eu-plant-neue-ausgleichszoelle-gegen-billig-exporte-aus-china/100274111.html"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "munich_eu",
+      "headline": "Über 800 Millionen Euro für deutsche Startups im November, München vorn",
+      "text": "Laut dem Monatsrückblick von Deutsche Startups flossen im November über 800 Millionen Euro in mehr als 40 Finanzierungsrunden deutscher Startups. Größter Deal: Das Münchner Robotik-Unternehmen Agile Robots erhielt 500 Millionen Dollar, unter anderem von SoftBank und Nvidia, und ist jetzt 8,5 Milliarden Dollar wert. Fünf der neun größten Runden gingen an Firmen aus München und Umgebung.",
+      "sources": [
+        {
+          "name": "Deutsche Startups",
+          "url": "https://www.deutsche-startups.de/2026/12/04/ueber-800-millionen-euro-an-investments-und-robotik-dominiert/"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Krypto-Inventar für den Mittelstand",
+    "problem": "Mittelständische Maschinenbauer und Zulieferer wissen meist nicht, wo in ihren Produkten und Netzen überall alte Verschlüsselung steckt: in Servern, VPNs, Steuerungen und der Firmware ausgelieferter Maschinen, die oft viele Jahre im Einsatz sind. Ohne diese Übersicht lässt sich der Umstieg auf quantensichere Verfahren weder planen noch budgetieren.",
+    "why_now": "US-Behörden drängen auf einen schnellen Umstieg, große Anbieter wie Cloudflare ziehen ihre Pläne vor, und KI-gestützte Angriffe wie bei DoorDash zeigen, wie schnell Lücken ausgenutzt werden. Kunden und Prüfer werden bald nach einem Migrationsplan fragen.",
+    "first_test": "Fünf IT-Leiter von Münchner Mittelständlern anrufen und fragen, ob sie wissen, wo bei ihnen RSA im Einsatz ist. Wer nein sagt, bekommt ein Angebot: ein manuelles Inventar für einen Standort zum Festpreis. Zwei Zusagen sind ein erstes echtes Signal.",
+    "based_on": [
+      "e2",
+      "b5"
+    ]
+  },
+  "radar": [
+    {
+      "title": "Lyra",
+      "one_liner": "Ein Sprachmodell mit 326 Millionen Parametern, komplett auf einer einzigen RTX-3060-Ti-Grafikkarte trainiert, inklusive vollständiger Trainings-Pipeline.",
+      "url": "https://github.com/luka0x12/Lyra",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "misa77",
+      "one_liner": "Komprimierung, die bis zu dreimal schneller entpackt als zstd und dabei kleinere Dateien erzeugt.",
+      "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
+      "via": "Show HN"
+    },
+    {
+      "title": "ArkType 3.0",
+      "one_liner": "Validierungsbibliothek für TypeScript, die Prüfregeln vorab kompiliert und dadurch sehr schnell ist.",
+      "url": "https://arktype.io/docs/blog/3.0",
+      "via": "Show HN"
+    },
+    {
+      "title": "Doodle 1.0 für Windows",
+      "one_liner": "In jede App hineinsprechen und automatisch Meetingnotizen bekommen.",
+      "url": "https://www.producthunt.com/products/doodle-5",
+      "via": "Product Hunt"
+    },
+    {
+      "title": "Nixorium",
+      "one_liner": "Verwaltet viele NixOS-Rechner zentral, im Alltag in den Computerräumen einer Schule erprobt.",
+      "url": "https://github.com/giovantenne/nixorium",
+      "via": "Show HN"
+    }
+  ]
+}
