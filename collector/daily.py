@@ -124,43 +124,61 @@ def git(*args: str) -> subprocess.CompletedProcess:
 RECENT_ISSUES = 4
 
 
+def _issue_stories(issue: dict) -> list[tuple[str, str, str | None]]:
+    """(id, headline, anchor_url) per story. Only the main (first) source counts as "covered":
+    a side mention in another story is not a reason to block a story later."""
+    def anchor(srcs, fallback=None):
+        if isinstance(fallback, str) and fallback:
+            return fallback
+        if isinstance(srcs, list) and srcs and isinstance(srcs[0], dict) and isinstance(srcs[0].get("url"), str):
+            return srcs[0]["url"]
+        return None
+
+    stories = []
+    if issue.get("schema") == 2:
+        groups = [issue.get("explainers"), [issue.get("profile")], issue.get("briefs")]
+        for group in groups:
+            for s in group if isinstance(group, list) else []:
+                if not isinstance(s, dict):
+                    continue
+                sid = s.get("id") or ("p1" if s is issue.get("profile") else None)
+                head = s.get("headline") or (f"Profil: {s.get('name')}" if s.get("name") else None)
+                stories.append((sid, head, anchor(s.get("sources"))))
+    else:  # schema 1: source_url is the main source
+        for s in issue.get("stories") if isinstance(issue.get("stories"), list) else []:
+            if isinstance(s, dict):
+                stories.append((s.get("id"), s.get("headline"), anchor(s.get("sources"), s.get("source_url"))))
+    return [(sid, head, url) for sid, head, url in stories if isinstance(sid, str) and isinstance(head, str)]
+
+
 def recent_coverage(date: str, n: int = RECENT_ISSUES) -> dict:
-    """Stories of the last `n` published issues before `date` (never the same day, so re-running publish works).
-    Returns {"lines": feed lines, "urls": normalized source URLs, "keys": {"DATE/ID": {date, id, headline}}}."""
+    """Stories of the last `n` readable issues before `date` (never the same day, so re-running publish works).
+    Returns {"lines", "urls" (normalized anchor URLs), "keys" {"DATE/ID": {date,id,headline}}, "url_keys"}.
+    Broken issue files are skipped and do not use up one of the n slots."""
     out = {"lines": [], "urls": set(), "keys": {}, "url_keys": {}}
     if not DAILY_DIR.exists():
         return out
-    files = sorted((p for p in DAILY_DIR.glob("*.json") if p.stem < date), reverse=True)[:n]
-    for path in files:
+    used = 0
+    for path in sorted((p for p in DAILY_DIR.glob("*.json") if p.stem < date), reverse=True):
+        if used >= n:
+            break
         try:
             issue = load_json(path)
+            if not isinstance(issue, dict):
+                continue
+            stories = _issue_stories(issue)
         except Exception:
             continue
-        day = issue.get("date", path.stem)
-        if issue.get("schema") == 2:
-            stories = [(e.get("id"), e.get("headline"), e.get("sources")) for e in issue.get("explainers") or []]
-            prof = issue.get("profile")
-            if isinstance(prof, dict):
-                stories.append(("p1", f"Profil: {prof.get('name', '')}", prof.get("sources")))
-            stories += [(b.get("id"), b.get("headline"), b.get("sources")) for b in issue.get("briefs") or []]
-        else:  # schema 1
-            stories = []
-            for s in issue.get("stories") or []:
-                srcs = list(s.get("sources") or [])
-                if s.get("source_url"):
-                    srcs.insert(0, {"url": s["source_url"]})
-                stories.append((s.get("id"), s.get("headline"), srcs))
-        for sid, headline, srcs in stories:
-            if not sid or not headline:
-                continue
+        used += 1
+        day = issue.get("date") if isinstance(issue.get("date"), str) else path.stem
+        for sid, headline, url in stories:
             key = f"{day}/{sid}"
             out["keys"][key] = {"date": day, "id": sid, "headline": headline}
             out["lines"].append(f"{key} | {headline}")
-            for src in srcs or []:
-                if isinstance(src, dict) and src.get("url"):
-                    norm = fetch_daily.normalize_url(src["url"])
-                    out["urls"].add(norm)
-                    out["url_keys"].setdefault(norm, key)
+            if url:
+                norm = fetch_daily.normalize_url(url)
+                out["urls"].add(norm)
+                out["url_keys"].setdefault(norm, key)
     return out
 
 
@@ -172,7 +190,8 @@ def cmd_prepare(date: str) -> int:
     feed = RAW_DIR / f"{date}.compact.md"
     if rc == 0 and feed.exists():
         size = feed.stat().st_size
-        lines = sum(1 for ln in feed.read_text(encoding="utf-8").splitlines() if " | " in ln)
+        lines = sum(1 for ln in feed.read_text(encoding="utf-8").splitlines()
+                    if " | " in ln and not re.match(r"\d{4}-\d{2}-\d{2}/", ln))
         print(f"\nFeed für den Agenten: {feed.relative_to(ROOT)}  ({lines} Meldungen, {size / 1024:.0f} KB, ~{size // 4:,} Tokens)")
         print(f"Nächster Schritt: Feed lesen, Stories wählen, Auswahl speichern in data/drafts/{date}.picks.json\n"
               '  {"full": ["ID", ...], "brief": ["ID", ...]}\n'
@@ -408,7 +427,7 @@ def validate(draft, date: str) -> Report:
             counterpoints += 1
             check_text(rep, f"{lab}.counterpoint", ex.get("counterpoint"), "explainer.counterpoint")
             srcs = ex.get("sources") if isinstance(ex.get("sources"), list) else []
-            backed = [s for s in srcs if isinstance(s, str) and cache.get(s, {}).get("ok")]
+            backed = {s for s in srcs if isinstance(s, str) and cache.get(s, {}).get("ok")}
             if len(backed) < 2:
                 rep.err(f"{lab}.counterpoint: nur mit mindestens zwei geholten Quellen-Texten erlaubt, sonst null")
         anchor = check_sources(rep, lab, ex.get("sources"), index, cache, need_fulltext=True)
@@ -435,6 +454,9 @@ def validate(draft, date: str) -> Report:
         for field in ("one_liner", "problem", "product", "customers_and_money", "why_now", "open_questions"):
             check_text(rep, f"profile.{field}", prof.get(field), f"profile.{field}")
         check_facts(rep, "profile", prof.get("facts"))
+        for field in ("follow_up", "counterpoint"):
+            if prof.get(field) is not None:
+                rep.err(f"profile.{field}: gibt es nur bei Erklär-Stories, hier weglassen")
         anchor = check_sources(rep, "profile", prof.get("sources"), index, cache, need_fulltext=True)
         if anchor:
             anchors.append(anchor)
@@ -458,6 +480,9 @@ def validate(draft, date: str) -> Report:
             rep.err(f"{lab}.category: eins von {', '.join(CATEGORIES)}")
         check_text(rep, f"{lab}.headline", br.get("headline"), "brief.headline")
         check_text(rep, f"{lab}.text", br.get("text"), "brief.text")
+        for field in ("follow_up", "counterpoint"):
+            if br.get(field) is not None:
+                rep.err(f"{lab}.{field}: gibt es nur bei Erklär-Stories, hier weglassen")
         anchor = check_sources(rep, lab, br.get("sources"), index, cache, need_fulltext=False)
         if anchor:
             anchors.append(anchor)

@@ -93,28 +93,51 @@ def local_tag(tag: str) -> str:
 HREF_RE = re.compile(r"""href=["']?([^"' >]+)""", re.I)
 
 
+TRACKING_PARAMS = {"at_medium", "at_campaign", "at_custom1", "at_custom2", "at_custom3", "at_custom4", "ref",
+                   "fbclid", "gclid", "accesstoken", "leadsource", "cmpid", "smid", "sref", "taid", "src", "guccounter",
+                   "rss", "feed", "mod", "cid"}
+HEADLINE_LINK_RE = re.compile(r"""<b>\s*<a\s+href=["']?([^"' >]+)""", re.I)
+HEADLINE_END_RE = re.compile(r"</b>\s*</span>", re.I)
+LEAD_JUNK = " —–-:·•|� "
+
+
 def normalize_url(url: str) -> str:
-    """Comparable form of a URL: no scheme, no www, no query/fragment, no trailing slash."""
+    """Comparable form of a URL: no scheme, no www, no fragment, no trailing slash, no tracking parameters.
+    Meaningful query parameters (e.g. ?id= on HN, ?v= on YouTube) are kept."""
     parts = urllib.parse.urlsplit((url or "").strip())
     host = parts.netloc.lower().removeprefix("www.")
-    return f"{host}{parts.path.rstrip('/')}".lower()
+    query = sorted((k, v) for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+                   if not k.lower().startswith("utm_") and k.lower() not in TRACKING_PARAMS)
+    tail = f"?{urllib.parse.urlencode(query)}" if query else ""
+    return f"{host}{parts.path.rstrip('/')}".lower() + tail
 
 
 def techmeme_original(desc_html: str, fallback: str) -> tuple[str, str]:
-    """Techmeme items link to techmeme.com permalinks; the original article is the first external link.
-    Returns (article_url, outlet_name)."""
-    article, outlet = fallback, ""
-    for href in HREF_RE.findall(html.unescape(desc_html or "")):
+    """Techmeme items link to techmeme.com permalinks. The original article is the bold headline link
+    (<B><A HREF=...>), with the first external link that has a path as fallback. Returns (article_url, outlet_name)."""
+    desc_html = desc_html or ""
+    article, outlet = "", ""
+    m = HEADLINE_LINK_RE.search(desc_html)
+    if m and "techmeme.com" not in urllib.parse.urlsplit(html.unescape(m.group(1))).netloc:
+        article = html.unescape(m.group(1))
+    for href in HREF_RE.findall(html.unescape(desc_html)):
         parsed = urllib.parse.urlsplit(href)
         if not parsed.netloc or "techmeme.com" in parsed.netloc:
             continue
         if parsed.path.strip("/"):
-            if article == fallback:
-                article = href
+            article = article or href
         elif not outlet:
-            m = re.search(r"""href=["']?""" + re.escape(href) + r"""["']?[^>]*>([^<]+)</a>""", desc_html, re.I)
-            outlet = clean_text(m.group(1), 40) if m else ""
-    return article, outlet
+            om = re.search(r"""href=["']?""" + re.escape(href) + r"""["']?[^>]*>([^<]+)</a>""", desc_html, re.I)
+            outlet = clean_text(om.group(1), 40) if om else ""
+    return article or fallback, outlet
+
+
+def techmeme_lead(desc_html: str) -> str:
+    """The lead paragraph after the bold headline, independent of quote styles in the title."""
+    desc_html = desc_html or ""
+    parts = HEADLINE_END_RE.split(desc_html, maxsplit=1)
+    text = clean_text(parts[1] if len(parts) == 2 else desc_html, 600)
+    return text.lstrip(LEAD_JUNK)
 
 
 def fetch_rss(source: dict, settings: dict, now_utc: dt.datetime) -> list[dict]:
@@ -170,14 +193,7 @@ def fetch_rss(source: dict, settings: dict, now_utc: dt.datetime) -> list[dict]:
         outlet = ""
         if source.get("type") == "techmeme":
             link, outlet = techmeme_original(summary, link)
-            # Description reads "Author / Outlet: Headline  Lead paragraph"; keep only the lead.
-            text = clean_text(summary, 600)
-            text = text.split(":", 1)[1].strip() if ":" in text[:80] else text
-            # RSS titles end with "(Author/Outlet)"; the description repeats the headline without it.
-            base = re.sub(r"\s*\([^)]*\)\s*$", "", title)
-            if base and text.lower().startswith(base.lower()):
-                text = text[len(base):]
-            summary = re.sub(r"^[^A-Za-z0-9ÄÖÜäöü„\"]+", "", text)
+            summary = techmeme_lead(summary)
 
         pub_dt = parse_date(pub_raw)
         if pub_dt and pub_dt < cutoff:

@@ -1,16 +1,16 @@
 {
   "date": "2026-12-05",
-  "collected_at": "2026-12-05T13:26:30.739836+01:00",
+  "collected_at": "2026-12-05T13:42:10.225951+01:00",
   "stats": {
     "sources_total": 21,
     "sources_ok": 21,
     "sources_failed": 0,
-    "total_fetched": 195,
+    "total_fetched": 194,
     "after_dedup": 192,
     "per_category": {
-      "us_tech": 86,
+      "us_tech": 85,
       "munich_eu": 52,
-      "economy": 26,
+      "economy": 27,
       "world": 28
     }
   },
@@ -120,7 +120,7 @@
     {
       "id": "techcrunch",
       "ok": true,
-      "count": 12,
+      "count": 11,
       "error": null
     },
     {
@@ -146,39 +146,39 @@
     "us_tech": [
       {
         "id": "gh_1481116531",
-        "title": "wrong-nebula/forma (8,622 ★ · Rust)",
+        "title": "wrong-nebula/forma (8,651 ★ · Rust)",
         "url": "https://github.com/wrong-nebula/forma",
         "source": "GitHub Trending",
         "source_id": "github_trending",
         "category": "us_tech",
         "published": "2026-12-02T18:09:07Z",
         "summary": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-        "score": 8622,
-        "comments": 697
+        "score": 8651,
+        "comments": 699
       },
       {
         "id": "gh_1480450111",
-        "title": "mxhm11cr/WSM (3,496 ★ · C++)",
+        "title": "mxhm11cr/WSM (3,497 ★ · C++)",
         "url": "https://github.com/mxhm11cr/WSM",
         "source": "GitHub Trending",
         "source_id": "github_trending",
         "category": "us_tech",
         "published": "2026-12-02T08:36:55Z",
         "summary": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
-        "score": 3496,
+        "score": 3497,
         "comments": 217
       },
       {
         "id": "gh_1481287807",
-        "title": "luka0x12/Lyra (1,571 ★ · Python)",
+        "title": "luka0x12/Lyra (1,572 ★ · Python)",
         "url": "https://github.com/luka0x12/Lyra",
         "source": "GitHub Trending",
         "source_id": "github_trending",
         "category": "us_tech",
         "published": "2026-12-02T20:52:39Z",
         "summary": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
-        "score": 1571,
-        "comments": 163
+        "score": 1572,
+        "comments": 164
       },
       {
         "id": "gh_1479234983",
@@ -206,14 +206,14 @@
       },
       {
         "id": "gh_1477246405",
-        "title": "EchoStretch/kstuff-ng (1,140 ★ · C)",
+        "title": "EchoStretch/kstuff-ng (1,142 ★ · C)",
         "url": "https://github.com/EchoStretch/kstuff-ng",
         "source": "GitHub Trending",
         "source_id": "github_trending",
         "category": "us_tech",
         "published": "2026-11-30T01:52:39Z",
         "summary": "Neues stark wachsendes Open-Source-Repository auf GitHub.",
-        "score": 1140,
+        "score": 1142,
         "comments": 43
       },
       {
@@ -226,18 +226,18 @@
         "published": "2026-11-30T11:52:19Z",
         "summary": "去你妈的限速，百度网盘不限速下载！",
         "score": 1033,
-        "comments": 277
+        "comments": 278
       },
       {
         "id": "gh_1481773725",
-        "title": "MiniMax-AI/MiniMax-M4 (981 ★ · Multi)",
+        "title": "MiniMax-AI/MiniMax-M4 (989 ★ · Multi)",
         "url": "https://github.com/MiniMax-AI/MiniMax-M4",
         "source": "GitHub Trending",
         "source_id": "github_trending",
         "category": "us_tech",
         "published": "2026-12-03T07:05:26Z",
         "summary": "Neues stark wachsendes Open-Source-Repository auf GitHub.",
-        "score": 981,
+        "score": 989,
         "comments": 37
       },
       {
@@ -261,21 +261,21 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-04T16:00:11+00:00",
-        "summary": "HN Diskussion: 918 Punkte, 629 Kommentare.",
-        "score": 918,
-        "comments": 629
+        "summary": "HN Diskussion: 922 Punkte, 630 Kommentare.",
+        "score": 922,
+        "comments": 630
       },
       {
-        "id": "gh_1477542128",
-        "title": "antfu/img-auto-parallax (906 ★ · TypeScript)",
-        "url": "https://github.com/antfu/img-auto-parallax",
+        "id": "gh_1479797392",
+        "title": "seeARMS/keystone (907 ★ · Python)",
+        "url": "https://github.com/seeARMS/keystone",
         "source": "GitHub Trending",
         "source_id": "github_trending",
         "category": "us_tech",
-        "published": "2026-11-30T07:59:14Z",
-        "summary": "An drop-in WebComponent that brings any photo to life with depth and parallax effects, right on the device.",
-        "score": 906,
-        "comments": 38
+        "published": "2026-12-01T19:40:17Z",
+        "summary": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.",
+        "score": 907,
+        "comments": 103
       },
       {
         "id": "hn_50759957",
@@ -286,8 +286,8 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-04T12:37:52+00:00",
-        "summary": "HN Diskussion: 688 Punkte, 276 Kommentare.",
-        "score": 688,
+        "summary": "HN Diskussion: 689 Punkte, 276 Kommentare.",
+        "score": 689,
         "comments": 276
       },
       {
@@ -299,9 +299,9 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-05T00:32:42+00:00",
-        "summary": "HN Diskussion: 652 Punkte, 315 Kommentare.",
-        "score": 652,
-        "comments": 315
+        "summary": "HN Diskussion: 657 Punkte, 320 Kommentare.",
+        "score": 657,
+        "comments": 320
       },
       {
         "id": "hn_50757517",
@@ -312,8 +312,8 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-04T07:24:44+00:00",
-        "summary": "HN Diskussion: 600 Punkte, 407 Kommentare.",
-        "score": 600,
+        "summary": "HN Diskussion: 606 Punkte, 407 Kommentare.",
+        "score": 606,
         "comments": 407
       },
       {
@@ -325,9 +325,9 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-04T15:44:29+00:00",
-        "summary": "HN Diskussion: 543 Punkte, 181 Kommentare.",
-        "score": 543,
-        "comments": 181
+        "summary": "HN Diskussion: 545 Punkte, 182 Kommentare.",
+        "score": 545,
+        "comments": 182
       },
       {
         "id": "hn_50764235",
@@ -338,9 +338,9 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-04T17:48:54+00:00",
-        "summary": "HN Diskussion: 510 Punkte, 362 Kommentare.",
-        "score": 510,
-        "comments": 362
+        "summary": "HN Diskussion: 512 Punkte, 366 Kommentare.",
+        "score": 512,
+        "comments": 366
       },
       {
         "id": "hn_50767100",
@@ -351,9 +351,9 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-04T21:25:29+00:00",
-        "summary": "HN Diskussion: 463 Punkte, 198 Kommentare.",
-        "score": 463,
-        "comments": 198
+        "summary": "HN Diskussion: 465 Punkte, 199 Kommentare.",
+        "score": 465,
+        "comments": 199
       },
       {
         "id": "hn_50764475",
@@ -364,22 +364,9 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-04T18:03:19+00:00",
-        "summary": "HN Diskussion: 372 Punkte, 221 Kommentare.",
-        "score": 372,
+        "summary": "HN Diskussion: 373 Punkte, 221 Kommentare.",
+        "score": 373,
         "comments": 221
-      },
-      {
-        "id": "hn_50758542",
-        "title": "An OS with no threads: The Actor Model",
-        "url": "https://www.timdbg.com/posts/dbgos-actor-model/",
-        "hn_url": "https://news.ycombinator.com/item?id=50758542",
-        "source": "Hacker News (Top)",
-        "source_id": "hackernews_top",
-        "category": "us_tech",
-        "published": "2026-12-04T09:34:13+00:00",
-        "summary": "HN Diskussion: 340 Punkte, 151 Kommentare.",
-        "score": 340,
-        "comments": 151
       },
       {
         "id": "hn_50770970",
@@ -390,21 +377,34 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-05T06:44:19+00:00",
-        "summary": "HN Diskussion: 329 Punkte, 126 Kommentare.",
-        "score": 329,
-        "comments": 126
+        "summary": "HN Diskussion: 348 Punkte, 131 Kommentare.",
+        "score": 348,
+        "comments": 131
+      },
+      {
+        "id": "hn_50758542",
+        "title": "An OS with no threads: The Actor Model",
+        "url": "https://www.timdbg.com/posts/dbgos-actor-model/",
+        "hn_url": "https://news.ycombinator.com/item?id=50758542",
+        "source": "Hacker News (Top)",
+        "source_id": "hackernews_top",
+        "category": "us_tech",
+        "published": "2026-12-04T09:34:13+00:00",
+        "summary": "HN Diskussion: 341 Punkte, 151 Kommentare.",
+        "score": 341,
+        "comments": 151
       },
       {
         "id": "hn_50762625",
         "title": "Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX",
         "url": "https://github.com/weavon/weavon",
         "hn_url": "https://news.ycombinator.com/item?id=50762625",
-        "source": "Hacker News (Top)",
-        "source_id": "hackernews_top",
+        "source": "Show HN (Launches)",
+        "source_id": "hackernews_show",
         "category": "us_tech",
         "published": "2026-12-04T16:03:19+00:00",
         "summary": "Hi HN, I built Weavon, a drop-in Pandoc 3.13 replacement written in safe Rust. Pandoc ships as a 195 MB binary, and producing PDFs usually requires installing gigabytes of TeX Live. Weavon is a single 9.3 MB stripped…",
-        "score": 319,
+        "score": 321,
         "comments": 138
       },
       {
@@ -416,8 +416,8 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-04T22:28:51+00:00",
-        "summary": "HN Diskussion: 286 Punkte, 109 Kommentare.",
-        "score": 286,
+        "summary": "HN Diskussion: 290 Punkte, 109 Kommentare.",
+        "score": 290,
         "comments": 109
       },
       {
@@ -442,9 +442,22 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-04T18:12:51+00:00",
-        "summary": "HN Diskussion: 228 Punkte, 152 Kommentare.",
-        "score": 228,
+        "summary": "HN Diskussion: 229 Punkte, 152 Kommentare.",
+        "score": 229,
         "comments": 152
+      },
+      {
+        "id": "hn_50772169",
+        "title": "Attention Costs $100k",
+        "url": "https://tornikeo.com/your-attention-costs-100k/",
+        "hn_url": "https://news.ycombinator.com/item?id=50772169",
+        "source": "Hacker News (Top)",
+        "source_id": "hackernews_top",
+        "category": "us_tech",
+        "published": "2026-12-05T10:41:53+00:00",
+        "summary": "HN Diskussion: 220 Punkte, 93 Kommentare.",
+        "score": 220,
+        "comments": 93
       },
       {
         "id": "hn_50769342",
@@ -456,7 +469,7 @@
         "category": "us_tech",
         "published": "2026-12-05T01:56:13+00:00",
         "summary": "https://github.com/openai/math/tree/main/preprints/Exotic-fo...",
-        "score": 212,
+        "score": 215,
         "comments": 136
       },
       {
@@ -468,35 +481,22 @@
         "source_id": "hackernews_top",
         "category": "us_tech",
         "published": "2026-12-04T16:33:53+00:00",
-        "summary": "HN Diskussion: 212 Punkte, 120 Kommentare.",
-        "score": 212,
+        "summary": "HN Diskussion: 214 Punkte, 120 Kommentare.",
+        "score": 214,
         "comments": 120
       },
       {
-        "id": "hn_50763308",
-        "title": "I pen plotted secp256k1 (Bitcoin's elliptic curve)",
-        "url": "https://harmonique.one/posts/i-pen-plotted-secp256k1-bitcoin-s-elliptic-curve",
-        "hn_url": "https://news.ycombinator.com/item?id=50763308",
+        "id": "hn_50767519",
+        "title": "OpenAI's matrix multiplication paper solved a harder problem in computer science",
+        "url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/",
+        "hn_url": "https://news.ycombinator.com/item?id=50767519",
         "source": "Hacker News (Top)",
         "source_id": "hackernews_top",
         "category": "us_tech",
-        "published": "2026-12-04T16:47:29+00:00",
-        "summary": "HN Diskussion: 208 Punkte, 50 Kommentare.",
+        "published": "2026-12-04T22:01:24+00:00",
+        "summary": "https://archive.ph/vNsW4",
         "score": 208,
-        "comments": 50
-      },
-      {
-        "id": "hn_50761885",
-        "title": "Wax: A User-Friendly Syntax for WebAssembly",
-        "url": "https://tarides.com/blog/2026-11-26-wax/",
-        "hn_url": "https://news.ycombinator.com/item?id=50761885",
-        "source": "Hacker News (Top)",
-        "source_id": "hackernews_top",
-        "category": "us_tech",
-        "published": "2026-12-04T15:12:21+00:00",
-        "summary": "HN Diskussion: 205 Punkte, 50 Kommentare.",
-        "score": 205,
-        "comments": 50
+        "comments": 40
       },
       {
         "id": "hn_50766754",
@@ -570,7 +570,7 @@
         "category": "us_tech",
         "published": "2026-11-23T19:00:00.000Z",
         "summary": "Embodied Spatial Reasoning (ESR) is central to deploying Vision-Language Models (VLMs) in real-world embodied tasks, yet remains inadequately evaluated. Existing benchmarks primarily assess spatial reasoning in static images or synthetic…",
-        "score": 3,
+        "score": 4,
         "comments": 2
       },
       {
@@ -582,8 +582,20 @@
         "category": "us_tech",
         "published": "2026-12-02T19:00:00.000Z",
         "summary": "We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to each scene. While static visual cues…",
-        "score": 1,
+        "score": 2,
         "comments": 2
+      },
+      {
+        "id": "hf_2612.04936",
+        "title": "Copanion: Towards a Trustworthy Autonomous Research Agent",
+        "url": "https://huggingface.co/papers/2612.04936",
+        "source": "Hugging Face Daily Papers",
+        "source_id": "hf_papers",
+        "category": "us_tech",
+        "published": "2026-12-02T19:00:00.000Z",
+        "summary": "Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or…",
+        "score": 1,
+        "comments": 1
       },
       {
         "id": "hf_2612.02295",
@@ -760,7 +772,7 @@
         "source_id": "techmeme",
         "category": "us_tech",
         "published": "2026-12-05T01:51:17+00:00",
-        "summary": "The House Foreign Affairs Committee says Jensen Huang “claims to lack basic knowledge of Megaspeed” and refuses to repeat previous denials of AI chip smuggling — House members on Friday released a 253-page transcript of the Nvidia CEO's…",
+        "summary": "House members on Friday released a 253-page transcript of the Nvidia CEO's closed-door testimony earlier this week.",
         "score": null,
         "comments": null,
         "outlet": "NBC News"
@@ -798,7 +810,7 @@
         "source_id": "techmeme",
         "category": "us_tech",
         "published": "2026-12-05T00:51:06+00:00",
-        "summary": "Transcript summary: Jensen Huang said “I do not recall” 138 times and “I don't know” 122 times during his closed-door testimony on December 1 — Nvidia CEO Jensen Huang testified that he did not know or could not recall more than 200 times…",
+        "summary": "Nvidia CEO Jensen Huang testified that he did not know or could not recall more than 200 times during his private interview …",
         "score": null,
         "comments": null,
         "outlet": "Associated Press"
@@ -1163,30 +1175,6 @@
         "summary": "Scaling intelligence under compute constraints Discussion | Link",
         "score": null,
         "comments": null
-      },
-      {
-        "id": "6382ff5194",
-        "title": "T. Rowe Price raises $880M for late-stage startups",
-        "url": "https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/",
-        "source": "TechCrunch",
-        "source_id": "techcrunch",
-        "category": "us_tech",
-        "published": "2026-12-04T00:38:56+00:00",
-        "summary": "T. Rowe Price, the 89-year-old firm best known for mutual funds, just raised about $880 million to buy into big startups like Anthropic and Databricks before they go public.",
-        "score": null,
-        "comments": null
-      },
-      {
-        "id": "hf_2612.04936",
-        "title": "Copanion: Towards a Trustworthy Autonomous Research Agent",
-        "url": "https://huggingface.co/papers/2612.04936",
-        "source": "Hugging Face Daily Papers",
-        "source_id": "hf_papers",
-        "category": "us_tech",
-        "published": "2026-12-02T19:00:00.000Z",
-        "summary": "Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or…",
-        "score": 0,
-        "comments": 1
       },
       {
         "id": "hf_2612.02599",
@@ -1841,6 +1829,18 @@
     ],
     "economy": [
       {
+        "id": "72b8c0671d",
+        "title": "Parteitag in Berlin: Grünen-Chefin Brantner: „Klimaschutz ist Preisschutz“",
+        "url": "https://www.handelsblatt.com/politik/deutschland/parteitag-in-berlin-gruenen-chefin-brantner-klimaschutz-ist-preisschutz/100275252.html",
+        "source": "Handelsblatt",
+        "source_id": "handelsblatt",
+        "category": "economy",
+        "published": "2026-12-05T12:16:00+00:00",
+        "summary": "Wie viel Klassenkampf darf es denn sein? Die Grünen diskutieren über ihren Kurs in der Wirtschaftspolitik. Handwerkspräsident Jörg Dittrich gibt der Partei mahnende Worte mit.",
+        "score": null,
+        "comments": null
+      },
+      {
         "id": "29e76ea742",
         "title": "BSW-Krise: Mehrere namhafte BSW-Mitglieder erklären Austritt",
         "url": "https://www.handelsblatt.com/politik/deutschland/bsw-krise-mehrere-namhafte-bsw-mitglieder-erklaeren-austritt/100275323.html",
@@ -2155,6 +2155,18 @@
     ],
     "world": [
       {
+        "id": "ccc5097901",
+        "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+        "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
+        "source": "BBC World",
+        "source_id": "bbc_world",
+        "category": "world",
+        "published": "2026-12-05T12:28:39+00:00",
+        "summary": "Donald Trump says the pilot \"is in great shape\" and \"nobody knows exactly what happened to the plane\".",
+        "score": null,
+        "comments": null
+      },
+      {
         "id": "b3e6e2eeda",
         "title": "Zwischen Chanukka, Advent und Kriegsnarben - \"Fest der Feste\" in Haifa",
         "url": "https://www.tagesschau.de/ausland/haifia-chanukka-fest-100.html",
@@ -2199,18 +2211,6 @@
         "category": "world",
         "published": "2026-12-05T11:24:02+00:00",
         "summary": "Victims trapped in tunnel in Fujian province after truck tyre catches fire and ignites cargo, state media reports Twenty-six people have died after being trapped in a burning tunnel on an expressway in China after a truck caught fire,…",
-        "score": null,
-        "comments": null
-      },
-      {
-        "id": "ccc5097901",
-        "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
-        "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC World",
-        "source_id": "bbc_world",
-        "category": "world",
-        "published": "2026-12-05T11:20:56+00:00",
-        "summary": "Donald Trump says the pilot \"is in great shape\" and \"nobody knows exactly what happened to the plane\".",
         "score": null,
         "comments": null
       },

@@ -9,7 +9,7 @@ Arbeitsordner: `c:\Users\elena\Antigravity\founder-pulse`. Datum = heute (YYYY-M
 ## Ablauf (genau diese Befehle, nichts anderes)
 
 1. `python collector/daily.py prepare`
-2. Lies `data/raw/DATUM.compact.md`. Jede Zeile: `ID | Quelle | Signal | Titel :: Kurzinfo`. Ganz oben steht **„Bereits berichtet“**: Stories der letzten Ausgaben. Diese nicht wiederholen. Nur wenn es eine echte Fortsetzung gibt (neue Zahlen, neue Entscheidung), darfst du darüber schreiben und den Schlüssel (z. B. `2026-12-04/e2`) als `follow_up` angeben.
+2. Lies `data/raw/DATUM.compact.md`. Jede Zeile: `ID | Quelle | Signal | Titel :: Kurzinfo`. Ganz oben steht **„Bereits berichtet“**: Stories der letzten Ausgaben. Diese nicht wiederholen. Nur wenn es eine echte Fortsetzung gibt (neue Zahlen, neue Entscheidung), darfst du darüber eine Erklär-Story schreiben und den Schlüssel (z. B. `2026-12-04/e2`) als `follow_up` angeben. Die Hauptquelle muss dann eine neue Meldung sein.
 3. Wähle aus. Maßstab ist **Bedeutung, nicht Popularität**: HN-Punkte und Sterne zeigen Interesse, nicht Wichtigkeit. Reißerische Überschriften nicht belohnen. Techmeme-Meldungen sind von Redakteuren ausgewählt und ein gutes Signal für US-Tech.
    - **3 Erklär-Stories**: die drei Ereignisse mit der größten Bedeutung für Tech, Startups und Wirtschaft. Mindestens eine aus `munich_eu`. Höchstens eine aus `world`.
    - **1 Startup-Profil**: ein junges Unternehmen aus den Meldungen (Funding-Runde, Launch, Übernahme), am liebsten aus München/DACH/EU. Nicht dieselbe Firma wie in einer Erklär-Story.
@@ -21,6 +21,7 @@ Arbeitsordner: `c:\Users\elena\Antigravity\founder-pulse`. Datum = heute (YYYY-M
    ```
    - `full`: die Haupt-ID jeder Erklär-Story und des Profils, gern 1 bis 2 Ersatz-IDs dazu (insgesamt höchstens 8, auch nach dem Nachtragen von Ersatz).
    - `brief`: Kurzmeldungen, bei denen die Kurzinfo nicht verrät, wer die Firma ist (max. 6).
+   - Willst du bei einer Erklär-Story eine Gegenposition (`counterpoint`) schreiben, hol eine zweite Quelle dazu (in `full` oder `brief`).
 5. Lies `data/raw/DATUM.articles.md`. **Steht bei einer Story `FEHLGESCHLAGEN`, schreib dazu keine Erklär-Story und kein Profil**, sondern nimm eine Ersatz-Story: ID in `picks.json` ergänzen und `python collector/daily.py articles` erneut ausführen (bereits geholte Texte bleiben erhalten).
 6. Schreib den Entwurf nach `data/drafts/DATUM.json` (Schema unten).
 7. `python collector/daily.py check`. Bei Fehlern: Entwurf korrigieren, erneut prüfen. Höchstens 4 Runden.
@@ -118,7 +119,7 @@ Regeln, die `check` außerdem prüft:
 - Jede Erklär-Story und das Profil braucht mindestens eine Quelle mit erfolgreich geholtem Volltext.
 - Dieselbe Hauptquelle (erste ID in `sources`) darf nicht zwei Stories tragen, auch nicht Profil und Erklär-Story.
 - Keine Wiederholung: Eine Hauptquelle, die in den letzten Ausgaben schon Quelle war, wird abgelehnt.
-- `follow_up`: `null` oder ein Schlüssel aus „Bereits berichtet“ (z. B. `2026-12-04/e2`).
+- `follow_up`: nur bei Erklär-Stories; `null` oder ein Schlüssel aus „Bereits berichtet“ (z. B. `2026-12-04/e2`).
 - `counterpoint` (Gegenposition, 15-70 Wörter): normalerweise `null`. Nur wenn das Thema wirklich umstritten ist und ein Text eine Gegenstimme nennt. Höchstens eine Erklär-Story pro Ausgabe, und nur mit mindestens zwei geholten Quellen-Texten.
 - Fehlermeldungen nennen die Position im JSON ab 0 plus die erwartete ID, z. B. `explainers[0] (e1)`.
 
