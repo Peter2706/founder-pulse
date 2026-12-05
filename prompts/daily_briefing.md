@@ -19,7 +19,7 @@ Arbeitsordner: `c:\Users\elena\Antigravity\founder-pulse`. Datum = heute (YYYY-M
    ```json
    { "full": ["ID", "ID", "ID", "ID"], "brief": ["ID", "ID"] }
    ```
-   - `full`: die Haupt-ID jeder Erklär-Story und des Profils (max. 6, gern 1 bis 2 Ersatz-IDs dazu).
+   - `full`: die Haupt-ID jeder Erklär-Story und des Profils, gern 1 bis 2 Ersatz-IDs dazu (insgesamt höchstens 8, auch nach dem Nachtragen von Ersatz).
    - `brief`: Kurzmeldungen, bei denen die Kurzinfo nicht verrät, wer die Firma ist (max. 6).
 5. Lies `data/raw/DATUM.articles.md`. **Steht bei einer Story `FEHLGESCHLAGEN`, schreib dazu keine Erklär-Story und kein Profil**, sondern nimm eine Ersatz-Story: ID in `picks.json` ergänzen und `python collector/daily.py articles` erneut ausführen (bereits geholte Texte bleiben erhalten).
 6. Schreib den Entwurf nach `data/drafts/DATUM.json` (Schema unten).

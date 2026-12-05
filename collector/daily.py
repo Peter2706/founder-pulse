@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import re
 import subprocess
 import sys
@@ -53,7 +54,7 @@ WEEKDAYS_DE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samst
 FACT_KEYS = ("founded", "hq", "founders", "funding", "business_model", "employees")
 ARTICLE_WORDS = 900
 BRIEF_ARTICLE_WORDS = 220
-MAX_ARTICLES = 6
+MAX_ARTICLES = 8  # 4 picks + spares + replacements after a failed fetch
 MAX_BRIEF_ARTICLES = 6
 
 # (min_words, max_words) per text field. Below min = error, above max = error.
@@ -100,7 +101,7 @@ def load_json(path: Path):
 def raw_index(date: str) -> dict[str, dict]:
     path = RAW_DIR / f"{date}.json"
     if not path.exists():
-        sys.exit(f"[FEHLER] {path} fehlt. Erst `python collector/daily.py prepare {date}` ausführen.")
+        sys.exit(f"[FEHLER] {path} fehlt. Erst `python collector/daily.py prepare` ausführen.")
     payload = load_json(path)
     return {it["id"]: it for items in payload.get("by_category", {}).values() for it in items}
 
@@ -177,6 +178,12 @@ def cmd_articles(ids: list[str], brief_ids: list[str], date: str) -> int:
     jobs = [(i, ARTICLE_WORDS) for i in ids] + [(i, BRIEF_ARTICLE_WORDS) for i in brief_ids]
     for item_id, max_words in jobs:
         item = index[item_id]
+        role = "brief" if max_words == BRIEF_ARTICLE_WORDS else "full"
+        cached = cache.get(item_id)
+        if cached and cached.get("ok") and cached.get("role") == role:
+            # Already fetched successfully: keep it (a re-run must never replace a good text with a failure).
+            print(f"  [OK  ] {item_id:14s} {cached['words']:5d} Wörter  {cached['source']:22s} (bereits geholt)")
+            continue
         res = article_mod.fetch_article(item["url"], max_words=max_words, user_agent=ua)
         res.update({"id": item_id, "url": item["url"], "feed_title": item["title"],
                     "source": fetch_daily.display_source(item), "role": "brief" if max_words == BRIEF_ARTICLE_WORDS else "full"})
@@ -277,7 +284,7 @@ def check_sources(rep: Report, label: str, sources, index: dict, cache: dict, ne
             ok = False
     if need_fulltext and not any(isinstance(s, str) and cache.get(s, {}).get("ok") and cache[s].get("role") == "full"
                                  for s in sources):
-        rep.err(f"{label}: keine Quelle mit Volltext. Erst `articles <ID>` holen oder andere Story wählen.")
+        rep.err(f"{label}: keine Quelle mit Volltext. ID in data/drafts/DATUM.picks.json unter \"full\" eintragen und `python collector/daily.py articles` ausführen, oder andere Story wählen.")
     return sources[0] if ok else None
 
 
@@ -649,7 +656,7 @@ def validate_weekly(w) -> list[str]:
     for key in ("teardowns", "startup_ideas"):
         if not w.get(key):
             errs.append(f"{key}: fehlt oder ist leer")
-    for i, ch in enumerate(w.get("charts") or []):
+    for i, ch in enumerate(w.get("charts") if isinstance(w.get("charts"), list) else []):
         if not isinstance(ch, dict):
             continue
         labels = ch.get("labels")
@@ -663,10 +670,10 @@ def validate_weekly(w) -> list[str]:
         for j, ds in enumerate(sets):
             data = ds.get("data") if isinstance(ds, dict) else None
             if not isinstance(data, list) or len(data) != len(labels) or not all(
-                    isinstance(v, (int, float)) and not isinstance(v, bool) for v in data):
+                    isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in data):
                 errs.append(f"charts[{i}].datasets[{j}].data: {len(labels)} Zahlen (eine pro Label)")
     for key in ("teardowns", "deep_reads"):
-        for i, item in enumerate(w.get(key) or []):
+        for i, item in enumerate(w.get(key) if isinstance(w.get(key), list) else []):
             url = item.get("url") if isinstance(item, dict) else None
             if url is not None and not (isinstance(url, str) and url.startswith(("http://", "https://"))):
                 errs.append(f"{key}[{i}].url: muss mit https:// beginnen")

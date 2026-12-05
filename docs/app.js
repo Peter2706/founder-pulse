@@ -868,9 +868,13 @@ function bindEvents() {
     if (ev.target.closest?.('input, textarea, select') || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     if ((ev.key === 'j' || ev.key === 'k') && state.view === 'daily') {
       const stories = $$('#dailyIssue .story');
-      const y = window.scrollY + 120;
+      // A story we jumped to sits exactly `offset` px below the viewport top (html scroll-padding-top).
+      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 84;
+      const line = window.scrollY + offset;
       const tops = stories.map((s) => s.getBoundingClientRect().top + window.scrollY);
-      const next = ev.key === 'j' ? stories.find((_, i) => tops[i] > y + 4) : [...stories].reverse().find((_, i) => tops[stories.length - 1 - i] < y - 4);
+      const next = ev.key === 'j'
+        ? stories.find((_, i) => tops[i] > line + 8)
+        : [...stories].reverse().find((_, i) => tops[stories.length - 1 - i] < line - 8);
       if (next) {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         next.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
