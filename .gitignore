@@ -4,3 +4,9 @@ __pycache__/
 Thumbs.db
 data/raw/*.compact.md
 data/weekly_inputs/
+
+# Full article texts are fetched for the agent only. Never publish them (copyright).
+data/raw/*.articles.md
+data/raw/*.articles.json
+# Agent drafts (sources as IDs); the compiled issue lives in docs/data/daily/
+data/drafts/

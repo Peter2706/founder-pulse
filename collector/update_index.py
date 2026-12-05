@@ -24,13 +24,20 @@ def main() -> int:
     for p in sorted(DAILY_DIR.glob("*.json"), reverse=True):
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
+            if d.get("schema") == 2:
+                headline = d.get("headline_of_day", "")
+                count = len(d.get("explainers", [])) + len(d.get("briefs", [])) + (1 if d.get("profile") else 0)
+            else:
+                headline = d.get("mood_tag", "")
+                count = len(d.get("stories", []))
             daily_entries.append(
                 {
                     "date": d.get("date", p.stem),
                     "weekday_de": d.get("weekday_de", ""),
-                    "mood_tag": d.get("mood_tag", ""),
+                    "headline": headline,
                     "reading_time_min": d.get("reading_time_min", 5),
-                    "story_count": len(d.get("stories", [])),
+                    "story_count": count,
+                    "schema": d.get("schema", 1),
                     "path": f"data/daily/{p.name}",
                 }
             )

@@ -45,9 +45,10 @@ def norm_title(title: str) -> str:
     return re.sub(r"[^a-z0-9äöüß ]+", " ", title.lower()).strip()
 
 
-def main() -> int:
+def main(days_back: int | None = None) -> int:
     now_local = dt.datetime.now().astimezone()
-    days_back = int(sys.argv[1]) if len(sys.argv) > 1 else 7
+    if days_back is None:
+        days_back = int(sys.argv[1]) if __name__ == "__main__" and len(sys.argv) > 1 else 7
     iso_year, iso_week, _ = now_local.isocalendar()
     week_id = f"{iso_year}-W{iso_week:02d}"
 
@@ -122,7 +123,11 @@ def main() -> int:
         dp = DAILY_DIR / f"{d}.json"
         if dp.exists():
             dj = json.loads(dp.read_text(encoding="utf-8"))
-            pulses = [p.get("text", "") for p in dj.get("executive_pulse", [])]
+            if dj.get("schema") == 2:
+                pulses = [p.get("text", "") for p in dj.get("in_60_seconds", [])]
+                pulses += [f"Erklärt: {e.get('headline', '')}" for e in dj.get("explainers", [])]
+            else:
+                pulses = [p.get("text", "") for p in dj.get("executive_pulse", [])]
             if pulses:
                 daily_pulses.append(f"- **{d}**: " + " | ".join(pulses))
 
@@ -155,7 +160,7 @@ def main() -> int:
         for idx, it in enumerate(entries, 1):
             badge = f"[{it['collected_date']} · {it['source']}]"
             if it["mentions"] > 1:
-                badge += f" [🔥 {it['mentions']}x erwähnt]"
+                badge += f" [{it['mentions']}x erwähnt]"
             if it.get("score"):
                 badge += f" [Score: {it['score']}]"
             summary = f" — {it['summary']}" if it.get("summary") else ""

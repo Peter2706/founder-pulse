@@ -1,1029 +1,904 @@
-/* Founder Pulse — Editorial Intelligence Controller */
+/* Founder Pulse v3: reader app.
+   Schema 2 issues (explainers, profile, briefs) render natively; schema 1 issues still render in a simpler form. */
 
-const CAT_META = {
-  us_tech: { label: 'US Tech & AI', short: 'US Tech & AI' },
-  munich_eu: { label: 'München & EU', short: 'München / EU' },
-  economy: { label: 'Wirtschaft', short: 'Wirtschaft' },
-  world: { label: 'Welt & Politik', short: 'Welt & Politik' },
+'use strict';
+
+const CAT = {
+  us_tech: 'US-Tech & KI',
+  munich_eu: 'München & Europa',
+  economy: 'Wirtschaft',
+  world: 'Welt',
 };
 
-const ICO = {
-  ext: `<svg class="ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`,
-  copy: `<svg class="util-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>`,
-  bookmark: `<svg class="util-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
-  check: `<svg class="util-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
-  chevron: `<svg class="util-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
+const FACT_LABELS = {
+  founded: 'Gegründet',
+  hq: 'Sitz',
+  founders: 'Gründer',
+  funding: 'Finanzierung',
+  business_model: 'Geschäftsmodell',
+  employees: 'Mitarbeitende',
 };
 
-const STORE_KEYS = {
-  theme: 'fp_theme',
-  read: 'fp_read_ids',
-  bookmarks: 'fp_bookmarks',
-  ideas: 'fp_ideas',
-  density: 'fp_density_v2',
+/* Reusable spot illustrations (generated once with ChatGPT, two-ink screen-print style).
+   Leave a key out and the page simply shows no image. */
+const SPOTS = {
+  us_tech: 'assets/spots/us_tech.webp',
+  munich_eu: 'assets/spots/munich_eu.webp',
+  economy: 'assets/spots/economy.webp',
+  world: 'assets/spots/world.webp',
+  profile: 'assets/spots/profile.webp',
 };
+
+const ICON = {
+  bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4.5L6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg>',
+  chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>',
+  left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
+};
+
+/* ------------------------------------------------------------ storage (never fatal) */
+const KEYS = { theme: 'fp_theme', read: 'fp_read_ids', bookmarks: 'fp_bookmarks', ideas: 'fp_ideas' };
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+function saveJSON(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode: keep in memory */ }
+}
 
 const state = {
   manifest: null,
+  cache: new Map(),
   view: 'daily',
-  currentDailyDate: null,
-  currentDaily: null,
-  currentWeeklyId: null,
-  currentWeekly: null,
-  categoryFilter: 'all',
-  highSignalOnly: false,
-  searchQuery: '',
-  density: localStorage.getItem(STORE_KEYS.density) || 'editorial',
-  readIds: new Set(JSON.parse(localStorage.getItem(STORE_KEYS.read) || '[]')),
-  bookmarks: JSON.parse(localStorage.getItem(STORE_KEYS.bookmarks) || '[]'),
-  ideas: JSON.parse(localStorage.getItem(STORE_KEYS.ideas) || '[]'),
-  charts: [],
+  daily: null,
+  weekly: null,
+  read: new Set(loadJSON(KEYS.read, [])),
+  bookmarks: loadJSON(KEYS.bookmarks, []),
+  ideas: loadJSON(KEYS.ideas, []),
+  observers: [],
 };
 
-const $ = (sel) => document.querySelector(sel);
-const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-function esc(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+/* ------------------------------------------------------------ helpers */
+function esc(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-function showToast(msg) {
+function paras(text) {
+  return String(text || '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p>${esc(p)}</p>`)
+    .join('');
+}
+
+function safeUrl(url) {
+  return /^https?:\/\//i.test(url || '') ? url : '#';
+}
+
+function parseDate(iso) {
+  const [y, m, d] = String(iso).split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+function longDate(iso) {
+  return parseDate(iso).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+function shortDate(iso) {
+  return parseDate(iso).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+function numberWord(n) {
+  return ['null', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'][n] ?? String(n);
+}
+
+let toastTimer;
+function toast(msg) {
   const el = $('#toast');
   el.textContent = msg;
-  el.classList.remove('hidden');
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
 }
 
-async function copyText(text, toastMsg = 'Kopiert') {
+async function copyText(text, msg) {
   try {
     await navigator.clipboard.writeText(text);
-    showToast(toastMsg);
-  } catch {
+  } catch (e) {
     const ta = document.createElement('textarea');
     ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    document.execCommand('copy');
+    try { document.execCommand('copy'); } catch (err) { /* ignore */ }
     ta.remove();
-    showToast(toastMsg);
   }
+  toast(msg);
 }
 
-function saveStore() {
-  localStorage.setItem(STORE_KEYS.read, JSON.stringify([...state.readIds]));
-  localStorage.setItem(STORE_KEYS.bookmarks, JSON.stringify(state.bookmarks));
-  localStorage.setItem(STORE_KEYS.ideas, JSON.stringify(state.ideas));
-  localStorage.setItem(STORE_KEYS.density, state.density);
-  updateVaultBadge();
+function setStatus(msg) {
+  $('#status').textContent = msg || '';
 }
 
-function updateVaultBadge() {
-  $('#vaultCountBadge').textContent = state.bookmarks.length + state.ideas.length;
+/* ------------------------------------------------------------ theme */
+function effectiveTheme() {
+  const set = document.documentElement.dataset.theme;
+  if (set === 'light' || set === 'dark') return set;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
-
-function getStorySources(story) {
-  if (Array.isArray(story.sources) && story.sources.length) return story.sources;
-  if (story.source_url) return [{ name: story.source_name || 'Originalquelle', url: story.source_url }];
-  return [];
-}
-
-function storyUid(story) {
-  return `${state.currentDailyDate || 'd'}_${story.id}`;
-}
-
-/* ==================== THEME ==================== */
 function initTheme() {
-  const saved = localStorage.getItem(STORE_KEYS.theme) || 'dark';
-  applyTheme(saved);
   $('#themeToggle').addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    localStorage.setItem(STORE_KEYS.theme, next);
-    if (state.view === 'daily' && state.currentDaily) renderDailyChart(state.currentDaily.chart);
-    if (state.view === 'weekly' && state.currentWeekly) renderWeeklyCharts(state.currentWeekly.charts);
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem(KEYS.theme, next); } catch (e) { /* ignore */ }
   });
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  $('#themeLabel').textContent = theme === 'dark' ? 'Paper' : 'Obsidian';
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0C0E' : '#F5F2EB');
+/* ------------------------------------------------------------ data */
+async function fetchJSON(path) {
+  if (state.cache.has(path)) return state.cache.get(path);
+  const res = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  const data = await res.json();
+  state.cache.set(path, data);
+  return data;
 }
 
-/* ==================== SCROLL & KEYBOARD ==================== */
-function initScrollAndKeys() {
-  window.addEventListener('scroll', () => {
-    const docH = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-    $('#readingProgress').style.width = `${pct}%`;
-  }, { passive: true });
-
-  window.addEventListener('keydown', (e) => {
-    const tag = (document.activeElement?.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-    if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
-      if (state.view === 'daily') {
-        e.preventDefault();
-        $('#storySearch').focus();
-      }
-    }
-  });
+/* ------------------------------------------------------------ shared fragments */
+function catLabel(cat) {
+  return `<span class="cat"><span class="dot dot--${esc(cat)}" aria-hidden="true"></span>${esc(CAT[cat] || cat || 'Meldung')}</span>`;
 }
 
-/* ==================== CHARTS (RESTRAINED SWISS PALETTE) ==================== */
-function destroyCharts() {
-  state.charts.forEach((c) => { try { c.destroy(); } catch {} });
-  state.charts = [];
+function spotImg(key, size = 64) {
+  const src = SPOTS[key];
+  return src ? `<img class="spot" src="${esc(src)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">` : '';
 }
 
-function buildChart(canvas, chartSpec) {
-  if (!canvas || !chartSpec || typeof Chart === 'undefined') return null;
-  const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-  const ink = isDark ? '#A0A3AC' : '#4B4841';
-  const grid = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(20,20,19,0.08)';
-  const accent = isDark ? '#E06D43' : '#B83B1D';
-  const muted = isDark ? '#3A404D' : '#BEB6A7';
-  const secondary = isDark ? '#7EA6E0' : '#2F5AA8';
-
-  const type = chartSpec.type === 'horizontalBar' ? 'bar' : (chartSpec.type || 'bar');
-  const isHorizontal = chartSpec.type === 'horizontalBar';
-
-  const datasets = (chartSpec.datasets || []).map((ds, idx) => {
-    if (type === 'radar') {
-      const col = idx === 0 ? accent : secondary;
-      return {
-        label: ds.label || '',
-        data: ds.data || [],
-        borderColor: col,
-        backgroundColor: col + '26',
-        pointBackgroundColor: col,
-        borderWidth: 1.75,
-      };
-    }
-    if (type === 'doughnut' || type === 'pie') {
-      const cols = [accent, secondary, '#4BB58A', '#D6A654', muted, '#6B7280'];
-      return {
-        label: ds.label || '',
-        data: ds.data || [],
-        backgroundColor: (ds.data || []).map((_, i) => cols[i % cols.length]),
-        borderColor: isDark ? '#0B0C0E' : '#F5F2EB',
-        borderWidth: 2,
-      };
-    }
-    return {
-      label: ds.label || '',
-      data: ds.data || [],
-      backgroundColor: (ds.data || []).map((_, i) => (i === 0 ? accent : muted)),
-      hoverBackgroundColor: accent,
-      borderWidth: 0,
-      borderRadius: 2,
-      barThickness: isHorizontal ? 16 : 24,
-    };
-  });
-
-  const scales =
-    type === 'doughnut' || type === 'pie'
-      ? {}
-      : type === 'radar'
-        ? {
-            r: {
-              grid: { color: grid },
-              angleLines: { color: grid },
-              pointLabels: { color: ink, font: { family: 'JetBrains Mono', size: 10 } },
-              ticks: { display: false, beginAtZero: true },
-            },
-          }
-        : {
-            x: {
-              beginAtZero: true,
-              grid: { display: isHorizontal, color: grid },
-              border: { display: false },
-              ticks: { color: ink, font: { family: 'JetBrains Mono', size: 10 } },
-            },
-            y: {
-              beginAtZero: true,
-              grid: { display: !isHorizontal, color: grid },
-              border: { display: false },
-              ticks: { color: ink, font: { family: 'Inter', size: 11 } },
-            },
-          };
-
-  const chart = new Chart(canvas, {
-    type,
-    data: { labels: chartSpec.labels || [], datasets },
-    options: {
-      indexAxis: isHorizontal ? 'y' : 'x',
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: {
-          display: datasets.length > 1 || type === 'doughnut' || type === 'pie',
-          labels: { color: ink, font: { family: 'JetBrains Mono', size: 10 }, boxWidth: 10 },
-        },
-        tooltip: {
-          backgroundColor: isDark ? '#161920' : '#141413',
-          titleColor: '#F1EEE8',
-          bodyColor: '#D1D5DB',
-          borderColor: isDark ? '#363B47' : '#141413',
-          borderWidth: 1,
-          padding: 9,
-          cornerRadius: 2,
-          titleFont: { family: 'JetBrains Mono', size: 11 },
-          bodyFont: { family: 'JetBrains Mono', size: 11 },
-        },
-      },
-      scales,
-    },
-  });
-  state.charts.push(chart);
-  return chart;
+function factsHtml(facts) {
+  const rows = Object.entries(facts || {}).filter(([k, v]) => FACT_LABELS[k] && v);
+  if (!rows.length) return '';
+  return `<dl class="facts">${rows.map(([k, v]) => `<div${k === 'business_model' || v.length > 70 ? ' class="wide"' : ''}><dt>${FACT_LABELS[k]}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 }
 
-/* ==================== DAILY BROADSHEET RENDER ==================== */
-function renderDaily(data) {
-  state.currentDaily = data;
-  destroyCharts();
-
-  $('#dailyEdition').textContent = data.edition ? `AUSGABE ${data.edition}` : 'DAILY EDITION';
-  $('#dailyDateLabel').textContent = data.weekday_de ? `${data.weekday_de}, ${data.date}` : data.date;
-  $('#dailyReadTime').textContent = `~${data.reading_time_min || 5} MIN. LESEZEIT`;
-  $('#dailyMoodTag').textContent = data.mood_tag || '';
-
-  // Telemetry strip
-  $('#metricsStrip').innerHTML = (data.metrics_strip || [])
-    .map(
-      (m) => `
-      <div class="telemetry-cell">
-        <span class="telemetry-label">${esc(m.label)}</span>
-        <div class="telemetry-val-row">
-          <span class="telemetry-val ${esc(m.tone || '')}">${esc(m.value)}</span>
-          <span class="telemetry-delta">${esc(m.delta || '')}</span>
-        </div>
-      </div>`
-    )
-    .join('');
-
-  // Executive pulse with direct inline source link
-  $('#executivePulseList').innerHTML = (data.executive_pulse || [])
-    .map(
-      (p, i) => `
-      <li class="pulse-item">
-        <span class="pulse-num">0${i + 1}</span>
-        <div class="pulse-text">
-          <span class="pulse-tag">${esc(p.tag || 'Signal')}</span>
-          ${esc(p.text)}
-          ${
-            p.source_url
-              ? `<a class="inline-source" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">${esc(p.source_name || 'Quelle')}${ICO.ext}</a>`
-              : ''
-          }
-        </div>
-      </li>`
-    )
-    .join('');
-
-  // Chart
-  if (data.chart) {
-    $('#dailyChartTitle').textContent = data.chart.title || 'Signal-Daten';
-    $('#dailyChartSubtitle').textContent = data.chart.subtitle || '';
-    renderDailyChart(data.chart);
-  }
-
-  // Founder Lens Memo
-  const fl = data.founder_lens || {};
-  const cc = fl.cross_connection || {};
-  const opp = fl.opportunity_radar || {};
-  $('#founderLensBody').innerHTML = `
-    <div class="memo-entry">
-      <span class="memo-label">Querverbindung des Tages</span>
-      <h3 class="memo-title">${esc(cc.title || '')}</h3>
-      <p class="memo-body">${esc(cc.analysis || '')}</p>
-    </div>
-    <div class="memo-entry" style="padding-top:16px;border-top:1px solid var(--rule)">
-      <span class="memo-label">Opportunity Radar</span>
-      <h3 class="memo-title">${esc(opp.title || '')}</h3>
-      <div class="memo-dl">
-        ${opp.problem ? `<div class="memo-dl-row"><strong>Problem</strong>${esc(opp.problem)}</div>` : ''}
-        ${opp.enabler ? `<div class="memo-dl-row"><strong>Tech-Enabler</strong>${esc(opp.enabler)}</div>` : ''}
-        ${opp.hypothesis ? `<div class="memo-dl-row"><strong>Gründer-Hypothese</strong>${esc(opp.hypothesis)}</div>` : ''}
-      </div>
-    </div>
-  `;
-
-  renderCategoryFilters(data.stories || []);
-  renderDispatches();
-  renderQuickRadar(data.quick_radar || []);
-  updateReadTracker();
-}
-
-function renderDailyChart(chartSpec) {
-  destroyCharts();
-  const canvas = $('#dailyChartCanvas');
-  if (canvas && chartSpec) buildChart(canvas, chartSpec);
-}
-
-function renderCategoryFilters(stories) {
-  const counts = { all: stories.length, us_tech: 0, munich_eu: 0, economy: 0, world: 0 };
-  stories.forEach((s) => { if (counts[s.category] !== undefined) counts[s.category]++; });
-
-  const defs = [
-    { key: 'all', label: 'Alle' },
-    { key: 'us_tech', label: CAT_META.us_tech.label },
-    { key: 'munich_eu', label: CAT_META.munich_eu.label },
-    { key: 'economy', label: CAT_META.economy.label },
-    { key: 'world', label: CAT_META.world.label },
-  ];
-
-  $('#categoryFilters').innerHTML = defs
-    .map(
-      (d) => `
-      <button class="cat-tab ${state.categoryFilter === d.key ? 'active' : ''}" data-cat="${d.key}">
-        ${d.key !== 'all' ? `<span class="cat-dot dot-${d.key}"></span>` : ''}
-        ${d.label} <span class="cnt">${counts[d.key] || 0}</span>
-      </button>`
-    )
-    .join('');
-
-  $$('#categoryFilters .cat-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.categoryFilter = btn.dataset.cat;
-      renderCategoryFilters(state.currentDaily?.stories || []);
-      renderDispatches();
-    });
-  });
-}
-
-function renderSourcesHtml(story) {
-  const list = getStorySources(story);
+function sourcesHtml(sources) {
+  const list = (sources || []).filter((s) => s && s.url);
   if (!list.length) return '';
-  return `
-    <div class="sources-row">
-      <span class="sources-label">Quellen:</span>
-      ${list
-        .map(
-          (src) =>
-            `<a class="source-link" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${esc(src.name)}${ICO.ext}</a>`
-        )
-        .join('')}
-    </div>`;
+  const links = list.map((s) => {
+    const disc = s.discussion_url
+      ? ` <a class="disc" href="${esc(safeUrl(s.discussion_url))}" target="_blank" rel="noopener noreferrer">(Diskussion)</a>`
+      : '';
+    return `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.name || 'Quelle')}</a>${disc}`;
+  });
+  return `<div class="sources"><span class="sources-label">${list.length > 1 ? 'Quellen' : 'Quelle'}</span>${links.join('<span class="sep" aria-hidden="true">/</span>')}</div>`;
 }
 
-function renderStoryActionsHtml(story, uid, isRead, isSaved) {
-  return `
-    <div class="dispatch-actions">
-      ${story.details ? `<button class="util-btn btn-expand" data-target="${esc(uid)}">${ICO.chevron}<span>Kontext</span></button>` : ''}
-      <button class="util-btn btn-deepdive" data-id="${esc(story.id)}">${ICO.copy}<span>Deep-Dive Prompt</span></button>
-      <button class="util-btn btn-bookmark ${isSaved ? 'active' : ''}" data-id="${esc(story.id)}">${ICO.bookmark}<span>${isSaved ? 'Gemerkt' : 'Merken'}</span></button>
-      <button class="util-btn btn-read ${isRead ? 'done' : ''}" data-uid="${esc(uid)}">${ICO.check}<span>${isRead ? 'Gelesen' : 'Abhaken'}</span></button>
-    </div>`;
+function actionsHtml(uid, { prompt = '', compact = false } = {}) {
+  const saved = state.bookmarks.some((b) => b.uid === uid);
+  const read = state.read.has(uid);
+  return `<div class="actions">
+    <button class="btn" data-act="save" data-uid="${esc(uid)}" aria-pressed="${saved}">${ICON.bookmark}<span>${saved ? 'Gemerkt' : 'Merken'}</span></button>
+    ${prompt ? `<button class="btn" data-act="prompt" data-uid="${esc(uid)}">${ICON.copy}<span>${compact ? 'Prompt' : 'Recherche-Prompt kopieren'}</span></button>` : ''}
+    <button class="btn" data-act="read" data-uid="${esc(uid)}" aria-pressed="${read}">${ICON.check}<span>${read ? 'Gelesen' : 'Als gelesen markieren'}</span></button>
+  </div>`;
 }
 
-function bindStoryInteractions(rootEl, allStories) {
-  rootEl.querySelectorAll('.btn-expand').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const box = rootEl.querySelector(`[data-details="${CSS.escape(btn.dataset.target)}"]`);
-      if (!box) return;
-      const hidden = box.classList.toggle('hidden');
-      const span = btn.querySelector('span');
-      if (span) span.textContent = hidden ? 'Kontext' : 'Weniger';
-    });
-  });
+/* A registry of the stories on the current page, so buttons can find their data. */
+let storyIndex = new Map();
+function register(uid, data) {
+  storyIndex.set(uid, data);
+}
 
-  rootEl.querySelectorAll('.btn-deepdive').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const s = allStories.find((x) => x.id === btn.dataset.id);
-      if (!s) return;
-      const prompt =
-        s.deep_dive_prompt ||
-        `Analysiere "${s.headline}" (${s.source_url}): Tech-Architektur, Geschäftsmodell, Wettbewerb in Europa und mögliche Startup-Ideen.`;
-      copyText(prompt, 'Deep-Dive-Prompt kopiert');
-    });
-  });
+/* ------------------------------------------------------------ daily: schema 2 */
+function renderIssueV2(d) {
+  const date = d.date;
+  const ex = d.explainers || [];
+  const briefs = d.briefs || [];
+  const profile = d.profile;
 
-  rootEl.querySelectorAll('.btn-bookmark').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const s = allStories.find((x) => x.id === btn.dataset.id);
-      if (!s) return;
-      const uid = storyUid(s);
-      const idx = state.bookmarks.findIndex((b) => b.uid === uid);
-      if (idx >= 0) {
-        state.bookmarks.splice(idx, 1);
-        showToast('Aus Merkliste entfernt');
+  const parts = [];
+  const counts = [`${numberWord(ex.length)} Themen ausführlich erklärt`];
+  if (profile) counts.push('ein Startup im Profil');
+  counts.push(`${numberWord(briefs.length)} kurze Meldungen`);
+  const countText = counts.length > 2 ? `${counts.slice(0, -1).join(', ')} und ${counts.at(-1)}` : counts.join(' und ');
+
+  parts.push(`<header class="issue-head">
+    <p class="issue-date">${esc(longDate(date))}</p>
+    <h1 class="issue-title">${esc(d.headline_of_day)}</h1>
+    <p class="issue-meta">Etwa ${d.reading_time_min || 8} Minuten Lesezeit: ${esc(countText)}.</p>
+  </header>`);
+
+  const titleOf = (ref) => {
+    const hit = ex.find((e) => e.id === ref) || briefs.find((b) => b.id === ref);
+    if (hit) return hit.headline;
+    if (profile && ref === 'p1') return `Profil: ${profile.name}`;
+    return '';
+  };
+
+  if ((d.in_60_seconds || []).length) {
+    const items = d.in_60_seconds.map((pt) => {
+      const target = pt.ref ? (ex.find((e) => e.id === pt.ref) || briefs.find((b) => b.id === pt.ref)) : null;
+      const cat = target?.category || (pt.ref === 'p1' ? profile?.category : '') || '';
+      const jump = pt.ref && titleOf(pt.ref) ? ` <button class="jump" data-jump="s-${esc(pt.ref)}">Mehr dazu</button>` : '';
+      return `<li><span class="dot dot--${esc(cat)}" aria-hidden="true"></span><p>${esc(pt.text)}${jump}</p></li>`;
+    }).join('');
+    parts.push(`<section class="sixty section" id="s-sixty" aria-labelledby="h-sixty">
+      <h2 class="block-title" id="h-sixty">Der Tag in 60 Sekunden</h2><ul>${items}</ul></section>`);
+  }
+
+  if (ex.length) {
+    parts.push(`<section class="section" id="s-explained" aria-labelledby="h-explained">
+      <h2 class="section-title" id="h-explained">Ausführlich erklärt</h2>
+      <p class="section-lede">Drei Themen des Tages, jeweils mit Hintergrund: wer dahintersteckt, wie es dazu kam und warum es zählt.</p>
+      ${ex.map((e) => explainerHtml(e, date)).join('')}
+    </section>`);
+  }
+
+  if (profile) parts.push(profileHtml(profile, date));
+
+  if (briefs.length) {
+    parts.push(`<section class="section" id="s-briefs" aria-labelledby="h-briefs">
+      <h2 class="section-title" id="h-briefs">Kurz notiert</h2>
+      <p class="section-lede">Weitere Meldungen, jeweils mit dem Wichtigsten in zwei, drei Sätzen.</p>
+      <ol class="briefs">${briefs.map((b) => briefHtml(b, date)).join('')}</ol>
+    </section>`);
+  }
+
+  if (d.idea) {
+    const basis = (d.idea.based_on || [])
+      .filter((ref) => titleOf(ref))
+      .map((ref) => `<button class="jump" data-jump="s-${esc(ref)}">${esc(titleOf(ref))}</button>`);
+    parts.push(`<section class="section" id="s-idea" aria-labelledby="h-idea">
+      <h2 class="section-title" id="h-idea">Idee des Tages</h2>
+      <p class="section-lede">Eine Gründungsidee, die sich aus den heutigen Meldungen ableiten lässt.</p>
+      <div class="idea">
+        <h3 class="idea-title">${esc(d.idea.title)}</h3>
+        <dl>
+          <div><dt>Das Problem</dt><dd>${esc(d.idea.problem)}</dd></div>
+          <div><dt>Warum gerade jetzt</dt><dd>${esc(d.idea.why_now)}</dd></div>
+          <div><dt>So testest du es diese Woche</dt><dd>${esc(d.idea.first_test)}</dd></div>
+        </dl>
+        ${basis.length ? `<p class="idea-basis">Abgeleitet aus: ${basis.join(', ')}</p>` : ''}
+      </div>
+    </section>`);
+  }
+
+  if ((d.radar || []).length) parts.push(radarHtml(d.radar));
+  parts.push(issueEnd(date));
+
+  const toc = [
+    { group: 'Überblick' },
+    { id: 's-sixty', text: 'Der Tag in 60 Sekunden', when: (d.in_60_seconds || []).length },
+    { group: 'Ausführlich erklärt', when: ex.length },
+    ...ex.map((e) => ({ id: `s-${e.id}`, text: e.headline, cat: e.category, uid: `${date}:${e.id}` })),
+    { group: 'Startup im Profil', when: profile },
+    ...(profile ? [{ id: 's-p1', text: profile.name, cat: profile.category, uid: `${date}:p1` }] : []),
+    { group: 'Kurz notiert', when: briefs.length },
+    ...briefs.map((b) => ({ id: `s-${b.id}`, text: b.headline, cat: b.category, uid: `${date}:${b.id}` })),
+    { group: 'Zum Schluss', when: d.idea || (d.radar || []).length },
+    { id: 's-idea', text: 'Idee des Tages', when: d.idea },
+    { id: 's-radar', text: 'Fundstücke für Builder', when: (d.radar || []).length },
+  ].filter((t) => t.when === undefined || t.when);
+
+  return { html: parts.join(''), toc };
+}
+
+function explainerHtml(e, date) {
+  const uid = `${date}:${e.id}`;
+  register(uid, { date, headline: e.headline, summary: e.gist, url: e.sources?.[0]?.url, prompt: e.deep_dive_prompt });
+  const terms = (e.terms || []).filter((t) => t.term && t.explanation);
+  return `<article class="explainer story" id="s-${esc(e.id)}" data-uid="${esc(uid)}">
+    <div class="ex-head">${spotImg(e.category)}
+      <div class="ex-labels">${catLabel(e.category)}${e.kicker ? `<span class="ex-topic">${esc(e.kicker)}</span>` : ''}</div>
+    </div>
+    <h2 class="ex-title">${esc(e.headline)}</h2>
+    <p class="ex-gist"><strong>Kurz gesagt:</strong> ${esc(e.gist)}</p>
+    <h3>Was ist passiert?</h3>
+    ${paras(e.what_happened)}
+    ${e.who ? `<aside class="who" aria-label="Wer steckt dahinter">
+      <span class="who-label">Wer steckt dahinter?</span>
+      <h3>${esc(e.who.name)}</h3>
+      ${paras(e.who.description)}
+      ${factsHtml(e.who.facts)}
+    </aside>` : ''}
+    <h3>Wie kam es dazu?</h3>
+    ${paras(e.backstory)}
+    <h3>Warum ist das wichtig?</h3>
+    ${paras(e.why_it_matters)}
+    <div class="takeaway"><h3>${ICON.bulb}Was du daraus mitnehmen kannst</h3>${paras(e.takeaway)}</div>
+    ${terms.length ? `<div class="terms"><h3>Begriffe kurz erklärt</h3><dl>${terms.map((t) => `<div><dt>${esc(t.term)}</dt><dd>${esc(t.explanation)}</dd></div>`).join('')}</dl></div>` : ''}
+    <footer class="story-foot">${sourcesHtml(e.sources)}${actionsHtml(uid, { prompt: e.deep_dive_prompt })}</footer>
+  </article>`;
+}
+
+function profileHtml(p, date) {
+  const uid = `${date}:p1`;
+  const prompt = `Mach ein Startup-Teardown von ${p.name}: Problem, Produkt, Kunden, Geschäftsmodell, Wettbewerb in Europa und den USA, Risiken. Was kann ein junger Gründer in München davon lernen?`;
+  register(uid, { date, headline: `Profil: ${p.name}`, summary: p.one_liner, url: p.sources?.[0]?.url, prompt });
+  const block = (title, text) => (text ? `<h3>${title}</h3>${paras(text)}` : '');
+  return `<section class="section" id="s-p1" aria-labelledby="h-profile">
+    <h2 class="section-title" id="h-profile">Startup im Profil</h2>
+    <p class="section-lede">Ein Unternehmen aus den heutigen Meldungen, einmal von Grund auf erklärt.</p>
+    <article class="profile story" data-uid="${esc(uid)}">
+      <div class="profile-head">${spotImg('profile', 64)}
+        <div><div style="margin-bottom:6px">${catLabel(p.category)}</div>
+          <h3 class="profile-name" style="margin:0 0 6px">${esc(p.name)}</h3>
+          <p class="profile-oneliner">${esc(p.one_liner)}</p></div>
+      </div>
+      ${factsHtml(p.facts)}
+      ${block('Das Problem', p.problem)}
+      ${block('Was sie bauen', p.product)}
+      ${block('Wer zahlt und womit sie Geld verdienen', p.customers_and_money)}
+      ${block('Warum das gerade jetzt funktioniert', p.why_now)}
+      ${block('Offene Fragen', p.open_questions)}
+      <footer class="story-foot">${sourcesHtml(p.sources)}${actionsHtml(uid, { prompt })}</footer>
+    </article>
+  </section>`;
+}
+
+function briefHtml(b, date) {
+  const uid = `${date}:${b.id}`;
+  register(uid, { date, headline: b.headline, summary: b.text, url: b.sources?.[0]?.url, prompt: '' });
+  return `<li class="brief story" id="s-${esc(b.id)}" data-uid="${esc(uid)}">
+    ${catLabel(b.category)}
+    <h3 class="brief-title">${esc(b.headline)}</h3>
+    ${paras(b.text)}
+    <div class="story-foot">${sourcesHtml(b.sources)}${actionsHtml(uid, { compact: true })}</div>
+  </li>`;
+}
+
+function radarHtml(items) {
+  return `<section class="section" id="s-radar" aria-labelledby="h-radar">
+    <h2 class="section-title" id="h-radar">Fundstücke für Builder</h2>
+    <p class="section-lede">Neue Werkzeuge, Repos und Launches, die heute auffielen.</p>
+    <ul class="radar">${items.map((r) => `<li>
+      <a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>
+      ${r.via || r.tag ? `<span class="radar-via">${esc(r.via || r.tag)}</span>` : ''}
+      <p>${esc(r.one_liner)}</p>
+    </li>`).join('')}</ul>
+  </section>`;
+}
+
+function issueEnd(date) {
+  const list = state.manifest?.daily || [];
+  const idx = list.findIndex((e) => e.date === date);
+  const older = idx >= 0 ? list[idx + 1] : null;
+  return `<footer class="issue-end">
+    <p>Das war die Ausgabe vom ${esc(longDate(date))}.</p>
+    <div class="actions">
+      ${older ? `<a class="btn" href="#/heute/${esc(older.date)}">${ICON.left}<span>Vorherige Ausgabe</span></a>` : ''}
+      <button class="btn" data-act="top">${ICON.up}<span>Nach oben</span></button>
+    </div>
+  </footer>`;
+}
+
+/* ------------------------------------------------------------ daily: schema 1 (legacy) */
+function renderIssueV1(d) {
+  const date = d.date;
+  const stories = d.stories || [];
+  const parts = [`<header class="issue-head">
+    <p class="issue-date">${esc(longDate(date))}</p>
+    <h1 class="issue-title">${esc(d.mood_tag || 'Tagesausgabe')}</h1>
+    <p class="issue-meta">Etwa ${d.reading_time_min || 6} Minuten Lesezeit: ${numberWord(stories.length)} Meldungen.</p>
+    <p class="legacy-note">Diese Ausgabe stammt aus dem alten Format, deshalb fehlen hier die ausführlichen Erklärungen.</p>
+  </header>`];
+
+  if ((d.executive_pulse || []).length) {
+    parts.push(`<section class="sixty section" id="s-sixty" aria-labelledby="h-sixty">
+      <h2 class="block-title" id="h-sixty">Der Tag in 60 Sekunden</h2>
+      <ul>${d.executive_pulse.map((p) => `<li><span class="dot dot--${esc(p.category)}" aria-hidden="true"></span><p>${esc(p.text)}${p.source_url ? ` <a href="${esc(safeUrl(p.source_url))}" target="_blank" rel="noopener noreferrer">${esc(p.source_name || 'Quelle')}</a>` : ''}</p></li>`).join('')}</ul>
+    </section>`);
+  }
+
+  parts.push(`<section class="section" id="s-briefs" aria-labelledby="h-briefs">
+    <h2 class="section-title" id="h-briefs">Meldungen</h2>
+    <ol class="briefs">${stories.map((s) => {
+      const uid = `${date}:${s.id}`;
+      const sources = s.sources?.length ? s.sources : (s.source_url ? [{ name: s.source_name, url: s.source_url }] : []);
+      register(uid, { date, headline: s.headline, summary: s.tldr, url: sources[0]?.url, prompt: s.deep_dive_prompt });
+      return `<li class="brief story" id="s-${esc(s.id)}" data-uid="${esc(uid)}">
+        ${catLabel(s.category)}
+        <h3 class="brief-title">${esc(s.headline)}</h3>
+        ${paras(s.tldr)}
+        ${s.why_it_matters ? `<p class="brief-legacy-why"><strong>Warum wichtig:</strong> ${esc(s.why_it_matters)}</p>` : ''}
+        ${s.details ? `<details class="more"><summary>Mehr Kontext ${ICON.chevron}</summary>${paras(s.details)}</details>` : ''}
+        <div class="story-foot">${sourcesHtml(sources)}${actionsHtml(uid, { prompt: s.deep_dive_prompt, compact: true })}</div>
+      </li>`;
+    }).join('')}</ol>
+  </section>`);
+
+  const lens = d.founder_lens || {};
+  if (lens.opportunity_radar) {
+    const o = lens.opportunity_radar;
+    parts.push(`<section class="section" id="s-idea" aria-labelledby="h-idea">
+      <h2 class="section-title" id="h-idea">Idee des Tages</h2>
+      ${lens.cross_connection ? `<p class="section-lede">${esc(lens.cross_connection.analysis)}</p>` : ''}
+      <div class="idea"><h3 class="idea-title">${esc(o.title)}</h3><dl>
+        <div><dt>Das Problem</dt><dd>${esc(o.problem)}</dd></div>
+        <div><dt>Was es jetzt möglich macht</dt><dd>${esc(o.enabler)}</dd></div>
+        <div><dt>Ansatz</dt><dd>${esc(o.hypothesis)}</dd></div>
+      </dl></div>
+    </section>`);
+  }
+  if ((d.quick_radar || []).length) parts.push(radarHtml(d.quick_radar));
+  parts.push(issueEnd(date));
+
+  const toc = [
+    { id: 's-sixty', text: 'Der Tag in 60 Sekunden', when: (d.executive_pulse || []).length },
+    { group: 'Meldungen' },
+    ...stories.map((s) => ({ id: `s-${s.id}`, text: s.headline, cat: s.category, uid: `${date}:${s.id}` })),
+    { group: 'Zum Schluss' },
+    { id: 's-idea', text: 'Idee des Tages', when: lens.opportunity_radar },
+    { id: 's-radar', text: 'Fundstücke für Builder', when: (d.quick_radar || []).length },
+  ].filter((t) => t.when === undefined || t.when);
+  return { html: parts.join(''), toc };
+}
+
+/* ------------------------------------------------------------ table of contents + reading progress */
+function tocHtml(toc) {
+  return toc.map((t) => {
+    if (t.group) return `<div class="toc-group">${esc(t.group)}</div>`;
+    const read = t.uid && state.read.has(t.uid) ? ' is-read' : '';
+    return `<a class="toc-link${read}" href="#" data-jump="${esc(t.id)}" ${t.uid ? `data-uid="${esc(t.uid)}"` : ''}>
+      ${t.cat ? `<span class="dot dot--${esc(t.cat)}" aria-hidden="true"></span>` : ''}
+      <span class="toc-text">${esc(t.text)}</span>
+      ${t.uid ? `<svg class="tick" viewBox="0 0 24 24" aria-label="gelesen"><path d="M20 6 9 17l-5-5"/></svg>` : ''}
+    </a>`;
+  }).join('') + '<p class="toc-progress-label" data-progress-label></p>';
+}
+
+function updateProgress() {
+  const uids = $$('#dailyIssue .story').map((el) => el.dataset.uid);
+  const done = uids.filter((u) => state.read.has(u)).length;
+  const pct = uids.length ? Math.round((done / uids.length) * 100) : 0;
+  const bar = $('[data-progress-bar]');
+  if (bar) bar.style.width = `${pct}%`;
+  const label = `${done} von ${uids.length} gelesen`;
+  $$('[data-progress-text], [data-progress-label]').forEach((el) => { el.textContent = label; });
+  $$('#dailyToc .toc-link[data-uid]').forEach((a) => a.classList.toggle('is-read', state.read.has(a.dataset.uid)));
+}
+
+function setRead(uid, value) {
+  if (value) state.read.add(uid); else state.read.delete(uid);
+  const arr = [...state.read].slice(-800);
+  state.read = new Set(arr);
+  saveJSON(KEYS.read, arr);
+  $$(`[data-act="read"][data-uid="${CSS.escape(uid)}"]`).forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(value));
+    btn.querySelector('span').textContent = value ? 'Gelesen' : 'Als gelesen markieren';
+  });
+  updateProgress();
+}
+
+function disconnectObservers() {
+  state.observers.forEach((o) => o.disconnect());
+  state.observers = [];
+}
+
+function observe(issueEl, tocEl) {
+  disconnectObservers();
+  if (!('IntersectionObserver' in window)) return;
+
+  // Highlight the section currently being read.
+  const links = new Map($$('.toc-link', tocEl).map((a) => [a.dataset.jump, a]));
+  const targets = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  const visible = new Set();
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => (en.isIntersecting ? visible.add(en.target.id) : visible.delete(en.target.id)));
+    const current = [...targets].reverse().find((t) => visible.has(t.id));
+    links.forEach((a, id) => a.classList.toggle('is-active', current?.id === id));
+  }, { rootMargin: '-25% 0px -60% 0px' });
+  targets.forEach((t) => spy.observe(t));
+  state.observers.push(spy);
+
+  // A story counts as read once its last line stays on screen for a moment (fast scrolling past does not count).
+  const ends = $$('.story', issueEl).map((story) => {
+    let marker = story.querySelector(':scope > .read-marker');
+    if (!marker) {
+      marker = document.createElement('span');
+      marker.className = 'read-marker';
+      marker.setAttribute('aria-hidden', 'true');
+      marker.dataset.uid = story.dataset.uid;
+      story.appendChild(marker);
+    }
+    return marker;
+  });
+  const timers = new Map();
+  const reader = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      const uid = en.target.dataset.uid;
+      if (en.isIntersecting && !state.read.has(uid)) {
+        timers.set(uid, setTimeout(() => { setRead(uid, true); reader.unobserve(en.target); }, 1500));
       } else {
-        state.bookmarks.unshift({
-          uid,
-          date: state.currentDailyDate,
-          headline: s.headline,
-          why_it_matters: s.why_it_matters,
-          category: s.category,
-          source_url: s.source_url,
-          sources: getStorySources(s),
-          deep_dive_prompt: s.deep_dive_prompt,
-        });
-        showToast('In Merkliste gespeichert');
+        clearTimeout(timers.get(uid));
+        timers.delete(uid);
       }
-      saveStore();
-      renderDispatches();
     });
-  });
-
-  rootEl.querySelectorAll('.btn-read').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const uid = btn.dataset.uid;
-      if (state.readIds.has(uid)) state.readIds.delete(uid);
-      else state.readIds.add(uid);
-      saveStore();
-      renderDispatches();
-      updateReadTracker();
-    });
-  });
+  }, { rootMargin: '0px 0px -15% 0px' });
+  ends.forEach((m) => reader.observe(m));
+  state.observers.push({ disconnect: () => { reader.disconnect(); timers.forEach(clearTimeout); } });
 }
 
-function renderDispatches() {
-  const leadMount = $('#leadStoryMount');
-  const container = $('#storiesContainer');
-  const empty = $('#storiesEmpty');
-  const allStories = state.currentDaily?.stories || [];
-
-  container.classList.toggle('wire-mode', state.density === 'wire');
-
-  const q = state.searchQuery.trim().toLowerCase();
-  const isUnfiltered = state.categoryFilter === 'all' && !state.highSignalOnly && !q;
-
-  const filtered = allStories.filter((s) => {
-    if (state.categoryFilter !== 'all' && s.category !== state.categoryFilter) return false;
-    if (state.highSignalOnly && s.signal !== 'high') return false;
-    if (q) {
-      const hay = `${s.headline} ${s.tldr} ${s.why_it_matters} ${(s.tags || []).join(' ')} ${s.source_name}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  // Render Lead Story on top when unfiltered
-  let listStories = filtered;
-  if (isUnfiltered && filtered.length > 0) {
-    const lead = filtered[0];
-    listStories = filtered.slice(1);
-    const uid = storyUid(lead);
-    const isRead = state.readIds.has(uid);
-    const isSaved = state.bookmarks.some((b) => b.uid === uid);
-    const cat = CAT_META[lead.category] || { short: lead.category };
-    const primaryUrl = getStorySources(lead)[0]?.url || lead.source_url;
-
-    leadMount.classList.remove('hidden');
-    leadMount.classList.toggle('is-read', isRead);
-    leadMount.innerHTML = `
-      <div class="dispatch-meta">
-        <span class="dispatch-cat">
-          <span class="cat-dot dot-${esc(lead.category)}"></span>
-          <span class="signal-flag">LEAD STORY</span>
-          <span class="sep">/</span>
-          ${esc(cat.short)}
-        </span>
-        <span class="score-mono">IMPACT ${esc(lead.impact_score || 9)}/10</span>
-      </div>
-
-      ${
-        state.currentDaily?.hero_image
-          ? `<figure class="lead-figure">
-              <img src="${esc(state.currentDaily.hero_image)}" alt="${esc(state.currentDaily.hero_caption || lead.headline)}" loading="eager" />
-              <figcaption class="lead-figcaption">
-                <span>${esc(state.currentDaily.hero_caption || 'Titelgrafik')}</span>
-                <span>${esc(state.currentDaily.date)}</span>
-              </figcaption>
-            </figure>`
-          : ''
-      }
-
-      <h1 class="lead-headline">
-        ${
-          primaryUrl
-            ? `<a class="headline-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${esc(lead.headline)}${ICO.ext}</a>`
-            : esc(lead.headline)
-        }
-      </h1>
-      <p class="lead-deck">${esc(lead.tldr)}</p>
-      ${lead.why_it_matters ? `<div class="why-note"><span>Einordnung</span>${esc(lead.why_it_matters)}</div>` : ''}
-      ${lead.details ? `<div class="dispatch-details hidden" data-details="${esc(uid)}" style="margin-top:12px">${esc(lead.details)}</div>` : ''}
-      <div style="margin-top:14px">${renderSourcesHtml(lead)}</div>
-      <div style="margin-top:10px">${renderStoryActionsHtml(lead, uid, isRead, isSaved)}</div>
-    `;
-    bindStoryInteractions(leadMount, allStories);
-  } else {
-    leadMount.classList.add('hidden');
-    leadMount.innerHTML = '';
-  }
-
-  if (!listStories.length && !isUnfiltered) {
-    container.innerHTML = '';
-    empty.classList.remove('hidden');
-    return;
-  }
-  empty.classList.add('hidden');
-
-  container.innerHTML = listStories
-    .map((s) => {
-      const uid = storyUid(s);
-      const isRead = state.readIds.has(uid);
-      const isSaved = state.bookmarks.some((b) => b.uid === uid);
-      const cat = CAT_META[s.category] || { short: s.category };
-      const primaryUrl = getStorySources(s)[0]?.url || s.source_url;
-
-      return `
-      <article class="dispatch ${isRead ? 'is-read' : ''}" data-uid="${esc(uid)}">
-        <div class="dispatch-meta">
-          <span class="dispatch-cat">
-            <span class="cat-dot dot-${esc(s.category)}"></span>
-            ${esc(cat.short)}
-            ${s.signal === 'high' ? `<span class="sep">·</span><span class="signal-flag">HIGH SIGNAL</span>` : ''}
-          </span>
-          <span class="score-mono">${esc(s.impact_score || 8)}/10</span>
-        </div>
-
-        <h3 class="dispatch-headline">
-          ${
-            primaryUrl
-              ? `<a class="headline-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${esc(s.headline)}${ICO.ext}</a>`
-              : esc(s.headline)
-          }
-        </h3>
-
-        <p class="dispatch-tldr">${esc(s.tldr)}</p>
-        ${s.why_it_matters ? `<div class="why-note"><span>Warum wichtig</span>${esc(s.why_it_matters)}</div>` : ''}
-        ${s.details ? `<div class="dispatch-details hidden" data-details="${esc(uid)}">${esc(s.details)}</div>` : ''}
-        ${renderSourcesHtml(s)}
-        ${renderStoryActionsHtml(s, uid, isRead, isSaved)}
-      </article>`;
-    })
-    .join('');
-
-  bindStoryInteractions(container, allStories);
+/* Desktop: the contents list is a permanent sidebar. Narrow screens: a collapsible bar. */
+const wideToc = window.matchMedia('(min-width: 1081px)');
+function syncTocMode() {
+  $$('.toc-box').forEach((box) => { box.open = wideToc.matches; });
 }
 
-function updateReadTracker() {
-  const stories = state.currentDaily?.stories || [];
-  const total = stories.length;
-  const done = stories.filter((s) => state.readIds.has(storyUid(s))).length;
-  $('#readProgressText').textContent = `${done} / ${total} gelesen`;
-  $('#readProgressFill').style.width = total ? `${Math.round((done / total) * 100)}%` : '0%';
+function jumpTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  if (!wideToc.matches) $$('.toc-box').forEach((box) => { box.open = false; });
 }
 
-function renderQuickRadar(items) {
-  const sec = $('#quickRadarSection');
-  if (!items.length) {
-    sec.classList.add('hidden');
-    return;
-  }
-  sec.classList.remove('hidden');
-  $('#quickRadarList').innerHTML = items
-    .map(
-      (r) => `
-      <a class="radar-row" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="radar-title">${esc(r.title)}${ICO.ext}</div>
-          <div class="radar-desc">${esc(r.one_liner)}</div>
-        </div>
-        <span class="radar-tag">${esc(r.tag || 'Link')}</span>
-      </a>`
-    )
-    .join('');
+/* ------------------------------------------------------------ weekly */
+function barsHtml(chart) {
+  const labels = chart.labels || [];
+  const sets = (chart.datasets || []).slice(0, 2);
+  const max = Math.max(1, ...sets.flatMap((s) => (s.data || []).map(Number).filter((n) => !Number.isNaN(n))));
+  const rows = labels.map((label, i) => `<div class="bar-row">
+    <span class="bar-label">${esc(label)}</span>
+    <span class="bar-tracks">${sets.map((s, si) => {
+      const v = Number(s.data?.[i] ?? 0);
+      return `<span class="bar-track"><span class="bar-fill${si ? ' alt' : ''}" style="width:${Math.max(0, (v / max) * 82)}%"></span><span class="bar-val">${esc(v.toLocaleString('de-DE'))}</span></span>`;
+    }).join('')}</span>
+  </div>`).join('');
+  const legend = sets.length > 1
+    ? `<div class="legend">${sets.map((s, si) => `<span><i class="${si ? 'alt' : ''}"></i>${esc(s.label)}</span>`).join('')}</div>`
+    : '';
+  return `<div class="w-card"><h3>${esc(chart.title)}</h3>${chart.subtitle ? `<p class="meta">${esc(chart.subtitle)}</p>` : ''}
+    <div class="bars" role="img" aria-label="${esc(chart.title)}">${rows}</div>${legend}</div>`;
 }
 
-/* ==================== WEEKLY MAGAZINE RENDER ==================== */
-function renderWeekly(w) {
-  state.currentWeekly = w;
-  destroyCharts();
+function renderWeeklyIssue(w) {
+  const parts = [`<header class="issue-head">
+    <p class="issue-date">Wochenbericht ${esc(w.week_id)}${w.date_range ? `, ${esc(w.date_range)}` : ''}</p>
+    <h1 class="issue-title">${esc(w.title)}</h1>
+    <p class="issue-meta">${esc(w.subtitle || '')}</p>
+    <p class="issue-meta" style="margin-top:8px;color:var(--ink-3);font-size:15px">Etwa ${w.reading_time_min || 45} Minuten Lesezeit${w.raw_items_analyzed ? `, aus ${Number(w.raw_items_analyzed).toLocaleString('de-DE')} Meldungen der Woche` : ''}.</p>
+  </header>`];
+  const toc = [];
+  const add = (id, title, html) => {
+    if (!html) return;
+    toc.push({ id, text: title });
+    parts.push(`<section class="weekly-block" id="${id}"><h2 class="section-title">${esc(title)}</h2>${html}</section>`);
+  };
 
-  if (!w) {
-    $('#weeklyEmptyState').classList.remove('hidden');
-    $('#weeklyContentWrap').classList.add('hidden');
-    return;
-  }
-
-  $('#weeklyEmptyState').classList.add('hidden');
-  $('#weeklyContentWrap').classList.remove('hidden');
-
-  const sections = [
-    { id: 'sec-synth', label: '01 · Executive Synthese' },
-    { id: 'sec-charts', label: '02 · Daten & Charts' },
-    { id: 'sec-shifts', label: '03 · Makro- & Tech-Shifts' },
-    { id: 'sec-teardowns', label: '04 · Startup-Teardowns' },
-    { id: 'sec-gaps', label: '05 · US vs. München/EU' },
-    { id: 'sec-ideas', label: '06 · Startup-Ideen & MVPs' },
-    { id: 'sec-reads', label: '07 · Deep-Reads' },
-  ];
-
-  $('#weeklyTocLinks').innerHTML = sections
-    .map((s) => `<a class="toc-link" href="#${s.id}">${s.label}</a>`)
-    .join('');
-
-  $('#weeklyTocMeta').innerHTML = `
-    <span>AUSGABE · ${esc(w.week_id)}</span>
-    <span>LESEZEIT · ~${esc(w.reading_time_min || 50)} MIN.</span>
-    <span>ROHDATEN · ${esc(w.raw_items_analyzed || '—')} ITEMS</span>
-  `;
-
-  $('#weeklyArticle').innerHTML = `
-    <header class="weekly-section">
-      <div class="mono-kicker accent">WEEKLY DEEP DIVE · ${esc(w.week_id)} · ${esc(w.date_range || '')}</div>
-      <h1 class="display-title">${esc(w.title)}</h1>
-      <p class="lead-copy" style="margin-bottom:0">${esc(w.subtitle || '')}</p>
-    </header>
-
-    <section id="sec-synth" class="weekly-section weekly-prose">
-      <h2>01 · Executive Synthese der Woche</h2>
-      ${(w.executive_synthesis || []).map((p) => `<p>${esc(p)}</p>`).join('')}
-    </section>
-
-    <section id="sec-charts" class="weekly-section">
-      <h2>02 · Daten &amp; Signal-Visualisierung</h2>
-      <div class="weekly-charts-grid">
-        ${(w.charts || [])
-          .map(
-            (c, i) => `
-            <div>
-              <h3 class="rail-heading">${esc(c.title)}</h3>
-              <p class="rail-sub">${esc(c.subtitle || '')}</p>
-              <div class="chart-wrap"><canvas id="weeklyChart_${i}"></canvas></div>
-            </div>`
-          )
-          .join('')}
-      </div>
-    </section>
-
-    <section id="sec-shifts" class="weekly-section">
-      <h2>03 · Tektonische Makro- &amp; Tech-Shifts</h2>
-      ${(w.macro_shifts || [])
-        .map(
-          (m) => `
-          <div class="dossier-card">
-            <span class="mono-kicker accent">${esc(m.category || 'Shift')}</span>
-            <h3>${esc(m.title)}</h3>
-            <p><strong>These:</strong> ${esc(m.thesis)}</p>
-            ${m.deep_analysis ? `<p style="color:var(--ink-2);line-height:1.7">${esc(m.deep_analysis)}</p>` : ''}
-            ${(m.evidence || []).length ? `<ul class="memo-dl" style="padding-left:16px">${m.evidence.map((e) => `<li class="memo-dl-row">${esc(e)}</li>`).join('')}</ul>` : ''}
-            ${m.implication ? `<div class="why-note" style="margin-top:12px"><span>12–24 Monate</span>${esc(m.implication)}</div>` : ''}
-          </div>`
-        )
-        .join('')}
-    </section>
-
-    <section id="sec-teardowns" class="weekly-section">
-      <h2>04 · Breakthrough- &amp; Startup-Teardowns</h2>
-      ${(w.teardowns || [])
-        .map(
-          (t) => `
-          <div class="dossier-card">
-            <div class="dispatch-meta">
-              <span class="mono-kicker accent">${esc(t.category || 'Teardown')}</span>
-              ${t.url ? `<a class="source-link" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Originalquelle${ICO.ext}</a>` : ''}
-            </div>
-            <h3>${esc(t.name)}</h3>
-            <p style="color:var(--ink-2)">${esc(t.tagline || '')}</p>
-            <div class="kv-grid">
-              <div class="kv-cell"><strong>Problem</strong>${esc(t.problem)}</div>
-              <div class="kv-cell"><strong>Mechanik / Tech</strong>${esc(t.how_it_works)}</div>
-              <div class="kv-cell"><strong>Business Model &amp; Moat</strong>${esc(t.business_model_and_moat)}</div>
-              <div class="kv-cell"><strong>Risiken &amp; Kritik</strong>${esc(t.risks_and_critique || '—')}</div>
-            </div>
-            ${t.founder_lesson ? `<div class="why-note" style="margin-top:12px"><span>Gründer-Lektion</span>${esc(t.founder_lesson)}</div>` : ''}
-          </div>`
-        )
-        .join('')}
-    </section>
-
-    <section id="sec-gaps" class="weekly-section">
-      <h2>05 · US vs. München &amp; EU Gap Analysis</h2>
-      ${(w.us_vs_eu_gaps || [])
-        .map(
-          (g) => `
-          <div class="dossier-card">
-            <span class="mono-kicker accent">OPPORTUNITY SCORE · ${esc(g.opportunity_score || 8)}/10</span>
-            <div class="kv-grid">
-              <div class="kv-cell"><strong>US-Trend</strong>${esc(g.trend_us)}</div>
-              <div class="kv-cell"><strong>DACH / EU Realität</strong>${esc(g.eu_dach_reality)}</div>
-            </div>
-            <div class="why-note" style="margin-top:12px"><span>München / TUM-Winkel</span>${esc(g.munich_angle)}</div>
-          </div>`
-        )
-        .join('')}
-    </section>
-
-    <section id="sec-ideas" class="weekly-section">
-      <h2>06 · Konkrete Startup-Ideen &amp; 48h-MVPs</h2>
-      ${(w.startup_ideas || [])
-        .map(
-          (idea, idx) => `
-          <div class="dossier-card">
-            <div class="dispatch-meta">
-              <span class="mono-kicker accent">${esc(idea.sector || 'Startup-Idee')}</span>
-              <button class="util-btn btn-weekly-idea" data-idx="${idx}">${ICO.copy}<span>Deep-Dive Prompt</span></button>
-            </div>
-            <h3>${esc(idea.title)}</h3>
-            <div class="kv-grid">
-              <div class="kv-cell"><strong>Zielkunde</strong>${esc(idea.target_customer)}</div>
-              <div class="kv-cell"><strong>Schmerzpunkt</strong>${esc(idea.pain_point)}</div>
-              <div class="kv-cell"><strong>Why Now?</strong>${esc(idea.why_now)}</div>
-              <div class="kv-cell"><strong>48h-MVP Test</strong>${esc(idea.mvp_48h)}</div>
-            </div>
-            ${idea.moat_potential ? `<div class="why-note" style="margin-top:12px"><span>Moat-Potenzial</span>${esc(idea.moat_potential)}</div>` : ''}
-          </div>`
-        )
-        .join('')}
-    </section>
-
-    <section id="sec-reads" class="weekly-section">
-      <h2>07 · Kuratierte Deep-Reads</h2>
-      <div class="radar-wire">
-        ${(w.deep_reads || [])
-          .map(
-            (r) => `
-            <a class="radar-row" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="radar-title">${esc(r.title)}${ICO.ext}</div>
-                <div class="radar-desc">${esc(r.why_read)}</div>
-              </div>
-              <span class="radar-tag">${esc(r.source)} · ${esc(r.est_min || 10)}m</span>
-            </a>`
-          )
-          .join('')}
-      </div>
-    </section>
-  `;
-
-  renderWeeklyCharts(w.charts || []);
-
-  $$('.btn-weekly-idea').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idea = (w.startup_ideas || [])[Number(btn.dataset.idx)];
-      if (!idea) return;
-      copyText(
-        idea.deep_dive_prompt || `Validiere und entwirf einen konkreten Prototyp & Go-To-Market-Plan in München/DACH für: "${idea.title}" (${idea.pain_point}).`,
-        'Startup-Ideen-Prompt kopiert'
-      );
-    });
-  });
+  add('w-summary', 'Die Woche im Überblick', (w.executive_synthesis || []).map((p) => `<p>${esc(p)}</p>`).join(''));
+  add('w-shifts', 'Die großen Verschiebungen', (w.macro_shifts || []).length ? `<div class="card-list">${w.macro_shifts.map((m) => `<article class="w-card">
+      <h3>${esc(m.title)}</h3>${m.category ? `<p class="meta">${esc(m.category)}</p>` : ''}
+      <p><strong>${esc(m.thesis)}</strong></p>${paras(m.deep_analysis)}
+      ${(m.evidence || []).length ? `<h3>Belege</h3><ul>${m.evidence.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
+      ${m.implication ? `<h3>Was das in den nächsten 12 bis 24 Monaten heißt</h3>${paras(m.implication)}` : ''}
+    </article>`).join('')}</div>` : '');
+  add('w-charts', 'In Zahlen', (w.charts || []).length ? `<div class="card-list">${w.charts.map(barsHtml).join('')}</div>` : '');
+  add('w-teardowns', 'Startups erklärt', (w.teardowns || []).length ? `<div class="card-list">${w.teardowns.map((t) => `<article class="w-card">
+      <h3>${esc(t.name)}</h3><p class="meta">${esc([t.category, t.tagline].filter(Boolean).join(': '))}</p>
+      <dl>
+        ${t.problem ? `<div><dt>Das Problem</dt><dd>${esc(t.problem)}</dd></div>` : ''}
+        ${t.how_it_works ? `<div><dt>So funktioniert es</dt><dd>${esc(t.how_it_works)}</dd></div>` : ''}
+        ${t.business_model_and_moat ? `<div><dt>Geschäftsmodell und Schutz vor Nachahmern</dt><dd>${esc(t.business_model_and_moat)}</dd></div>` : ''}
+        ${t.risks_and_critique ? `<div><dt>Risiken</dt><dd>${esc(t.risks_and_critique)}</dd></div>` : ''}
+        ${t.founder_lesson ? `<div><dt>Was du lernen kannst</dt><dd>${esc(t.founder_lesson)}</dd></div>` : ''}
+      </dl>
+      ${t.url ? `<p style="margin:16px 0 0"><a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener noreferrer">Zur Quelle</a></p>` : ''}
+    </article>`).join('')}</div>` : '');
+  add('w-gaps', 'USA gegen Europa: wo Lücken sind', (w.us_vs_eu_gaps || []).length ? `<div class="card-list">${w.us_vs_eu_gaps.map((g) => `<article class="w-card"><dl>
+      <div><dt>In den USA</dt><dd>${esc(g.trend_us)}</dd></div>
+      <div><dt>In Deutschland und Europa</dt><dd>${esc(g.eu_dach_reality)}</dd></div>
+      <div><dt>Die Chance aus München</dt><dd>${esc(g.munich_angle)}</dd></div>
+      ${g.opportunity_score ? `<div><dt>Einschätzung</dt><dd><span class="score">${esc(g.opportunity_score)} von 10</span></dd></div>` : ''}
+    </dl></article>`).join('')}</div>` : '');
+  add('w-ideas', 'Ideen zum Gründen', (w.startup_ideas || []).length ? `<div class="card-list">${w.startup_ideas.map((s) => `<article class="w-card">
+      <h3>${esc(s.title)}</h3>${s.sector ? `<p class="meta">${esc(s.sector)}</p>` : ''}
+      <dl>
+        <div><dt>Wer zahlt</dt><dd>${esc(s.target_customer)}</dd></div>
+        <div><dt>Was heute wehtut</dt><dd>${esc(s.pain_point)}</dd></div>
+        <div><dt>Warum jetzt</dt><dd>${esc(s.why_now)}</dd></div>
+        <div><dt>Test am Wochenende</dt><dd>${esc(s.mvp_48h)}</dd></div>
+        <div><dt>Was es langfristig schützt</dt><dd>${esc(s.moat_potential)}</dd></div>
+      </dl>
+      ${s.deep_dive_prompt ? `<div class="actions" style="margin-top:16px"><button class="btn" data-act="copy-text" data-text="${esc(s.deep_dive_prompt)}">${ICON.copy}<span>Prompt kopieren</span></button></div>` : ''}
+    </article>`).join('')}</div>` : '');
+  add('w-reads', 'Lesenswert', (w.deep_reads || []).length ? `<ul class="radar">${w.deep_reads.map((r) => `<li>
+      <a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>
+      <span class="radar-via">${esc([r.source, r.est_min ? `${r.est_min} Min.` : ''].filter(Boolean).join(', '))}</span>
+      <p>${esc(r.why_read)}</p></li>`).join('')}</ul>` : '');
+  return { html: parts.join(''), toc };
 }
 
-function renderWeeklyCharts(charts) {
-  destroyCharts();
-  (charts || []).forEach((c, i) => {
-    const canvas = $(`#weeklyChart_${i}`);
-    if (canvas) buildChart(canvas, c);
-  });
+function weeklyEmptyHtml() {
+  return `<div class="empty">
+    <p class="issue-date">Wochenbericht</p>
+    <h1 class="issue-title">Der erste Wochenbericht erscheint am Sonntag</h1>
+    <p>Jeden Tag sammelt Founder Pulse alle Rohmeldungen. Am Sonntag wertet der Agent die ganze Woche aus: die großen Verschiebungen, drei bis vier Startups von Grund auf erklärt, wo Europa den USA hinterherläuft, und Ideen, die man aus München heraus angehen könnte.</p>
+    <p>Manuell starten kannst du ihn in Antigravity mit:</p>
+    <ol><li><code>python collector/daily.py weekly-prepare</code></li><li>Prompt aus <code>prompts/weekly_deep_dive.md</code> ausführen</li><li><code>python collector/daily.py weekly-publish</code></li></ol>
+  </div>`;
 }
 
-/* ==================== VAULT RENDER ==================== */
+/* ------------------------------------------------------------ vault */
 function renderVault() {
-  const ideasEl = $('#ideasList');
-  if (!state.ideas.length) {
-    ideasEl.innerHTML = '<p style="color:var(--ink-3);font-size:0.86rem">Noch keine Ideen notiert.</p>';
-  } else {
-    ideasEl.innerHTML = state.ideas
-      .map(
-        (idea, idx) => `
-        <div class="vault-item">
-          <div class="vault-item-head">
-            <div>
-              <strong>${esc(idea.title)}</strong>
-              ${idea.tag ? `<span class="mono-kicker" style="margin-left:8px">${esc(idea.tag)}</span>` : ''}
-            </div>
-            <button class="util-btn btn-del-idea" data-idx="${idx}">Entfernen</button>
-          </div>
-          ${idea.notes ? `<p style="margin:0;font-size:0.84rem;color:var(--ink-2)">${esc(idea.notes)}</p>` : ''}
-          <span class="mono-kicker">${esc(idea.created)}</span>
-        </div>`
-      )
-      .join('');
-    ideasEl.querySelectorAll('.btn-del-idea').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.ideas.splice(Number(btn.dataset.idx), 1);
-        saveStore();
-        renderVault();
-      });
-    });
-  }
+  const saved = $('#savedList');
+  saved.innerHTML = state.bookmarks.length
+    ? state.bookmarks.map((b, i) => `<article class="vault-item">
+        <p class="vault-item-meta">${b.date ? esc(shortDate(b.date)) : ''}</p>
+        <h3><a href="${esc(b.date ? `#/heute/${b.date}` : safeUrl(b.url || b.source_url))}">${esc(b.headline)}</a></h3>
+        ${b.summary || b.why_it_matters ? `<p>${esc(b.summary || b.why_it_matters)}</p>` : ''}
+        <div class="actions">
+          ${b.url || b.source_url ? `<a class="btn" href="${esc(safeUrl(b.url || b.source_url))}" target="_blank" rel="noopener noreferrer">Originalquelle</a>` : ''}
+          ${b.deep_dive_prompt || b.prompt ? `<button class="btn" data-act="vault-prompt" data-idx="${i}">${ICON.copy}<span>Prompt kopieren</span></button>` : ''}
+          <button class="btn" data-act="vault-del" data-idx="${i}">Entfernen</button>
+        </div>
+      </article>`).join('')
+    : '<p class="vault-empty">Noch nichts gemerkt. Unter jeder Story gibt es einen Merken-Knopf.</p>';
 
-  const savedEl = $('#savedStoriesList');
-  if (!state.bookmarks.length) {
-    savedEl.innerHTML = '<p style="color:var(--ink-3);font-size:0.86rem">Noch keine Meldungen gemerkt.</p>';
-  } else {
-    savedEl.innerHTML = state.bookmarks
-      .map(
-        (b, idx) => `
-        <div class="vault-item">
-          <div class="vault-item-head">
-            <span class="mono-kicker">${esc(b.date || '')}</span>
-            <button class="util-btn btn-del-bm" data-idx="${idx}">Entfernen</button>
-          </div>
-          <a class="headline-link" style="font-family:var(--font-serif);font-size:1.05rem;font-weight:600" href="${esc(b.source_url || '#')}" target="_blank" rel="noopener noreferrer">
-            ${esc(b.headline)}${ICO.ext}
-          </a>
-          ${b.why_it_matters ? `<p style="margin:0;font-size:0.83rem;color:var(--ink-2)">${esc(b.why_it_matters)}</p>` : ''}
-          <div class="dispatch-actions" style="padding-top:4px">
-            <button class="util-btn btn-bm-prompt" data-idx="${idx}">${ICO.copy}<span>Deep-Dive Prompt</span></button>
-          </div>
-        </div>`
-      )
-      .join('');
-    savedEl.querySelectorAll('.btn-del-bm').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.bookmarks.splice(Number(btn.dataset.idx), 1);
-        saveStore();
-        renderVault();
-      });
-    });
-    savedEl.querySelectorAll('.btn-bm-prompt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const b = state.bookmarks[Number(btn.dataset.idx)];
-        copyText(b.deep_dive_prompt || `Analysiere "${b.headline}" (${b.source_url}) aus Gründer-Perspektive.`, 'Prompt kopiert');
-      });
-    });
-  }
+  const ideas = $('#ideasList');
+  ideas.innerHTML = state.ideas.length
+    ? state.ideas.map((idea, i) => `<article class="vault-item">
+        <p class="vault-item-meta">${esc(idea.created || '')}</p>
+        <h3>${esc(idea.title)}</h3>
+        ${idea.notes ? `<p>${esc(idea.notes)}</p>` : ''}
+        <div class="actions"><button class="btn" data-act="idea-del" data-idx="${i}">Entfernen</button></div>
+      </article>`).join('')
+    : '<p class="vault-empty">Noch keine eigenen Ideen notiert.</p>';
+
+  const count = state.bookmarks.length;
+  $$('[data-vault-count]').forEach((el) => { el.textContent = count; el.hidden = !count; });
 }
 
-/* ==================== NAVIGATION & LOADING ==================== */
-function populateArchivePicker() {
-  const sel = $('#archiveSelect');
-  const wrap = $('#archivePickerWrap');
-
-  if (state.view === 'daily') {
-    wrap.classList.remove('hidden');
-    const items = state.manifest?.daily || [];
-    sel.innerHTML = items
-      .map((d) => `<option value="${esc(d.date)}" ${d.date === state.currentDailyDate ? 'selected' : ''}>${esc(d.date)} · ${esc(d.weekday_de || '')}</option>`)
-      .join('');
-  } else if (state.view === 'weekly') {
-    const items = state.manifest?.weekly || [];
-    if (!items.length) {
-      wrap.classList.add('hidden');
-      return;
-    }
-    wrap.classList.remove('hidden');
-    sel.innerHTML = items
-      .map((w) => `<option value="${esc(w.week_id)}" ${w.week_id === state.currentWeeklyId ? 'selected' : ''}>${esc(w.week_id)} · ${esc(w.date_range || '')}</option>`)
-      .join('');
-  } else {
-    wrap.classList.add('hidden');
+function vaultMarkdown() {
+  const lines = ['# Founder Pulse: Gemerktes', ''];
+  if (state.bookmarks.length) {
+    lines.push('## Stories', '');
+    state.bookmarks.forEach((b) => {
+      lines.push(`- **${b.headline}** (${b.date || ''})`);
+      if (b.summary || b.why_it_matters) lines.push(`  ${b.summary || b.why_it_matters}`);
+      if (b.url || b.source_url) lines.push(`  Quelle: ${b.url || b.source_url}`);
+    });
+    lines.push('');
   }
+  if (state.ideas.length) {
+    lines.push('## Eigene Ideen', '');
+    state.ideas.forEach((i) => lines.push(`- **${i.title}**${i.notes ? `: ${i.notes}` : ''}`));
+  }
+  return lines.join('\n');
 }
 
-async function loadDaily(dateStr) {
-  const entry = (state.manifest?.daily || []).find((d) => d.date === dateStr) || state.manifest?.daily?.[0];
-  if (!entry) return;
-  state.currentDailyDate = entry.date;
-  const res = await fetch(`${entry.path}?t=${Date.now()}`);
-  const data = await res.json();
-  renderDaily(data);
-  populateArchivePicker();
+function toggleBookmark(uid, btn) {
+  const idx = state.bookmarks.findIndex((b) => b.uid === uid);
+  if (idx >= 0) {
+    state.bookmarks.splice(idx, 1);
+    toast('Aus „Gemerkt“ entfernt');
+  } else {
+    const s = storyIndex.get(uid) || {};
+    state.bookmarks.unshift({ uid, date: s.date, headline: s.headline, summary: s.summary, url: s.url, deep_dive_prompt: s.prompt });
+    toast('Gemerkt');
+  }
+  saveJSON(KEYS.bookmarks, state.bookmarks);
+  const savedNow = idx < 0;
+  $$(`[data-act="save"][data-uid="${CSS.escape(uid)}"]`).forEach((b) => {
+    b.setAttribute('aria-pressed', String(savedNow));
+    b.querySelector('span').textContent = savedNow ? 'Gemerkt' : 'Merken';
+  });
+  renderVault();
 }
 
-async function loadWeekly(weekId) {
-  const entry = (state.manifest?.weekly || []).find((w) => w.week_id === weekId) || state.manifest?.weekly?.[0];
-  if (!entry) {
-    renderWeekly(null);
-    populateArchivePicker();
+/* ------------------------------------------------------------ issue picker + date nav */
+function pickerEntries() {
+  if (state.view === 'weekly') {
+    return (state.manifest?.weekly || []).map((w) => ({ key: w.week_id, href: `#/woche/${w.week_id}`, label: w.week_id, sub: w.title }));
+  }
+  return (state.manifest?.daily || []).map((d) => ({ key: d.date, href: `#/heute/${d.date}`, label: longDate(d.date), sub: d.headline || d.mood_tag || '' }));
+}
+
+function currentKey() {
+  return state.view === 'weekly' ? state.weekly?.week_id : state.daily?.date;
+}
+
+function updateDateNav() {
+  const nav = $('#dateNav');
+  const entries = pickerEntries();
+  const key = currentKey();
+  if (state.view === 'vault' || !entries.length || !key) {
+    nav.hidden = true;
     return;
   }
-  state.currentWeeklyId = entry.week_id;
-  const res = await fetch(`${entry.path}?t=${Date.now()}`);
-  const data = await res.json();
-  renderWeekly(data);
-  populateArchivePicker();
+  nav.hidden = false;
+  const idx = entries.findIndex((e) => e.key === key);
+  $('#issueLabel').textContent = state.view === 'weekly' ? key : shortDate(key);
+  $('#prevIssue').disabled = idx < 0 || idx >= entries.length - 1;
+  $('#nextIssue').disabled = idx <= 0;
+  $('#prevIssue').onclick = () => { if (entries[idx + 1]) location.hash = entries[idx + 1].href; };
+  $('#nextIssue').onclick = () => { if (entries[idx - 1]) location.hash = entries[idx - 1].href; };
 }
 
-async function switchView(view) {
-  state.view = view;
-  $$('.nav-tab').forEach((b) => {
-    const active = b.dataset.view === view;
-    b.classList.toggle('active', active);
-    b.setAttribute('aria-selected', String(active));
-  });
-
-  $('#dailyView').classList.toggle('hidden', view !== 'daily');
-  $('#weeklyView').classList.toggle('hidden', view !== 'weekly');
-  $('#vaultView').classList.toggle('hidden', view !== 'vault');
-
-  populateArchivePicker();
-  window.scrollTo({ top: 0, behavior: 'instant' });
-
-  if (view === 'daily') {
-    if (!state.currentDaily) await loadDaily(state.manifest?.latest_daily);
-    else renderDailyChart(state.currentDaily.chart);
-  } else if (view === 'weekly') {
-    await loadWeekly(state.currentWeeklyId || state.manifest?.latest_weekly);
-  } else if (view === 'vault') {
-    renderVault();
+function openPicker(open) {
+  const picker = $('#issuePicker');
+  const btn = $('#issuePickerBtn');
+  if (open) {
+    const key = currentKey();
+    const entries = pickerEntries();
+    picker.innerHTML = entries.length
+      ? entries.map((e) => `<a role="menuitem" href="${esc(e.href)}" aria-current="${e.key === key}"><span class="picker-date">${esc(e.label)}</span>${e.sub ? `<span class="picker-head">${esc(e.sub)}</span>` : ''}</a>`).join('')
+      : '<p class="picker-empty">Noch keine Ausgaben.</p>';
   }
+  picker.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
 }
 
-/* ==================== INIT ==================== */
-async function init() {
-  initTheme();
-  initScrollAndKeys();
-  updateVaultBadge();
+/* ------------------------------------------------------------ routing */
+function parseRoute() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const map = { heute: 'daily', woche: 'weekly', gemerkt: 'vault' };
+  return { view: map[parts[0]] || 'daily', key: parts[1] || null };
+}
 
-  $$('.density-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.density === state.density);
-    btn.addEventListener('click', () => {
-      state.density = btn.dataset.density;
-      $$('.density-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      saveStore();
-      renderDispatches();
-    });
+function showView(view) {
+  state.view = view;
+  ['daily', 'weekly', 'vault'].forEach((v) => { $(`#${v}View`).hidden = v !== view; });
+  $$('[data-view]').forEach((a) => {
+    if (a.dataset.view === view) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
   });
+}
 
-  $$('.nav-tab').forEach((btn) => btn.addEventListener('click', () => switchView(btn.dataset.view)));
-  $('#brandHome').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+function mountIssue(container, tocEl, rendered) {
+  storyIndex = storyIndex || new Map();
+  container.innerHTML = rendered.html;
+  tocEl.innerHTML = tocHtml(rendered.toc);
+  container.classList.remove('is-entering');
+  void container.offsetWidth;
+  container.classList.add('is-entering');
+}
 
-  $('#archiveSelect').addEventListener('change', (e) => {
-    if (state.view === 'daily') loadDaily(e.target.value);
-    else if (state.view === 'weekly') loadWeekly(e.target.value);
-  });
-
-  $('#storySearch').addEventListener('input', (e) => {
-    state.searchQuery = e.target.value;
-    renderDispatches();
-  });
-
-  $('#highSignalToggle').addEventListener('click', (e) => {
-    state.highSignalOnly = !state.highSignalOnly;
-    e.currentTarget.classList.toggle('active', state.highSignalOnly);
-    e.currentTarget.setAttribute('aria-pressed', String(state.highSignalOnly));
-    renderDispatches();
-  });
-
-  $('#resetFiltersBtn').addEventListener('click', () => {
-    state.categoryFilter = 'all';
-    state.highSignalOnly = false;
-    state.searchQuery = '';
-    $('#storySearch').value = '';
-    $('#highSignalToggle').classList.remove('active');
-    renderCategoryFilters(state.currentDaily?.stories || []);
-    renderDispatches();
-  });
-
-  $('#copyWeeklyPromptBtn').addEventListener('click', () => {
-    copyText(
-      'Erstelle bitte jetzt den Founder Pulse Weekly Deep Dive gemäß prompts/weekly_deep_dive.md im Ordner c:\\Users\\elena\\Antigravity\\founder-pulse.',
-      'Weekly Deep-Dive Befehl kopiert'
-    );
-  });
-
-  $('#ideaForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const title = $('#ideaTitle').value.trim();
-    if (!title) return;
-    state.ideas.unshift({
-      title,
-      notes: $('#ideaNotes').value.trim(),
-      tag: $('#ideaTag').value.trim(),
-      created: new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }),
-    });
-    $('#ideaTitle').value = '';
-    $('#ideaNotes').value = '';
-    $('#ideaTag').value = '';
-    saveStore();
-    renderVault();
-    showToast('Idee gespeichert');
-  });
-
-  $('#exportVaultBtn').addEventListener('click', () => {
-    const lines = ['# Founder Pulse — Ideen & Merkliste\n'];
-    if (state.ideas.length) {
-      lines.push('## Eigene Startup-Ideen');
-      state.ideas.forEach((i) => lines.push(`- **${i.title}** ${i.tag ? `(${i.tag})` : ''}: ${i.notes || '—'}`));
-      lines.push('');
-    }
-    if (state.bookmarks.length) {
-      lines.push('## Gemerkte Meldungen');
-      state.bookmarks.forEach((b) => lines.push(`- [${b.date}] **${b.headline}** — ${b.why_it_matters || ''} (${b.source_url || ''})`));
-    }
-    copyText(lines.join('\n'), 'Merkliste als Markdown kopiert');
-  });
+async function route() {
+  const { view, key } = parseRoute();
+  showView(view);
+  openPicker(false);
+  disconnectObservers();
 
   try {
-    const res = await fetch(`data/index.json?t=${Date.now()}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    state.manifest = await res.json();
-    $('#loadingState').classList.add('hidden');
-    if (state.manifest.updated_at) {
-      const dt = new Date(state.manifest.updated_at);
-      $('#footerUpdated').textContent = `STAND ${dt.toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }).toUpperCase()}`;
+    if (view === 'daily') {
+      const list = state.manifest.daily || [];
+      if (!list.length) {
+        setStatus('Noch keine Ausgabe vorhanden. Der erste Daily-Lauf füllt diese Seite.');
+        $('#dailyView').hidden = true;
+        updateDateNav();
+        return;
+      }
+      const entry = list.find((e) => e.date === key) || list[0];
+      if (state.daily?.date !== entry.date) {
+        setStatus('Ausgabe wird geladen …');
+        state.daily = await fetchJSON(entry.path);
+        storyIndex = new Map();
+        const rendered = state.daily.schema === 2 ? renderIssueV2(state.daily) : renderIssueV1(state.daily);
+        mountIssue($('#dailyIssue'), $('#dailyToc'), rendered);
+        window.scrollTo(0, 0);
+      }
+      setStatus('');
+      document.title = `Founder Pulse, ${shortDate(state.daily.date)}`;
+      observe($('#dailyIssue'), $('#dailyToc'));
+      updateProgress();
+    } else if (view === 'weekly') {
+      const list = state.manifest.weekly || [];
+      setStatus('');
+      $('#weeklyView .layout').classList.toggle('no-toc', !list.length);
+      if (!list.length) {
+        state.weekly = null;
+        $('#weeklyIssue').innerHTML = weeklyEmptyHtml();
+        $('#weeklyToc').innerHTML = '';
+        $('#weeklyView .toc').hidden = true;
+      } else {
+        $('#weeklyView .toc').hidden = false;
+        const entry = list.find((e) => e.week_id === key) || list[0];
+        if (state.weekly?.week_id !== entry.week_id) {
+          state.weekly = await fetchJSON(entry.path);
+          mountIssue($('#weeklyIssue'), $('#weeklyToc'), renderWeeklyIssue(state.weekly));
+          window.scrollTo(0, 0);
+        }
+        observe($('#weeklyIssue'), $('#weeklyToc'));
+      }
+      document.title = 'Founder Pulse, Woche';
+    } else {
+      setStatus('');
+      renderVault();
+      document.title = 'Founder Pulse, Gemerkt';
     }
-    await switchView('daily');
   } catch (err) {
-    $('#loadingState').classList.add('hidden');
-    $('#errorState').classList.remove('hidden');
-    $('#errorMsg').textContent = `Manifest data/index.json konnte nicht geladen werden (${err.message}).`;
+    console.error(err);
+    setStatus(`Die Ausgabe konnte nicht geladen werden (${err.message}). Seite neu laden oder später noch einmal versuchen.`);
   }
+  updateDateNav();
+}
+
+/* ------------------------------------------------------------ events */
+function bindEvents() {
+  document.addEventListener('click', (ev) => {
+    const jump = ev.target.closest('[data-jump]');
+    if (jump) {
+      ev.preventDefault();
+      jumpTo(jump.dataset.jump);
+      return;
+    }
+    const act = ev.target.closest('[data-act]');
+    if (act) {
+      const { act: action, uid, idx } = act.dataset;
+      if (action === 'save') toggleBookmark(uid, act);
+      if (action === 'read') setRead(uid, act.getAttribute('aria-pressed') !== 'true');
+      if (action === 'prompt') copyText(storyIndex.get(uid)?.prompt || '', 'Prompt kopiert. In Antigravity oder Claude einfügen.');
+      if (action === 'copy-text') copyText(act.dataset.text || '', 'Prompt kopiert');
+      if (action === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (action === 'vault-del') { state.bookmarks.splice(Number(idx), 1); saveJSON(KEYS.bookmarks, state.bookmarks); renderVault(); }
+      if (action === 'vault-prompt') { const b = state.bookmarks[Number(idx)]; copyText(b.deep_dive_prompt || b.prompt || '', 'Prompt kopiert'); }
+      if (action === 'idea-del') { state.ideas.splice(Number(idx), 1); saveJSON(KEYS.ideas, state.ideas); renderVault(); }
+      return;
+    }
+    if (!ev.target.closest('#dateNav')) openPicker(false);
+  });
+
+  $('#issuePickerBtn').addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    openPicker($('#issuePicker').hidden);
+  });
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') openPicker(false);
+    if (ev.target.closest('input, textarea, select') || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if ((ev.key === 'j' || ev.key === 'k') && state.view === 'daily') {
+      const stories = $$('#dailyIssue .story');
+      const y = window.scrollY + 120;
+      const tops = stories.map((s) => s.getBoundingClientRect().top + window.scrollY);
+      const next = ev.key === 'j' ? stories.find((_, i) => tops[i] > y + 4) : [...stories].reverse().find((_, i) => tops[stories.length - 1 - i] < y - 4);
+      if (next) jumpTo(next.id);
+    }
+  });
+
+  $('#ideaForm').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const title = $('#ideaTitle').value.trim();
+    if (!title) return;
+    state.ideas.unshift({ title, notes: $('#ideaNotes').value.trim(), created: new Date().toLocaleDateString('de-DE') });
+    saveJSON(KEYS.ideas, state.ideas);
+    ev.target.reset();
+    renderVault();
+    toast('Idee gespeichert');
+  });
+
+  $('#exportVault').addEventListener('click', () => copyText(vaultMarkdown(), 'Als Markdown kopiert'));
+  window.addEventListener('hashchange', route);
+}
+
+/* ------------------------------------------------------------ init */
+async function init() {
+  initTheme();
+  bindEvents();
+  syncTocMode();
+  wideToc.addEventListener('change', syncTocMode);
+  renderVault();
+  try {
+    state.manifest = await fetchJSON('data/index.json');
+  } catch (err) {
+    console.error(err);
+    setStatus('Das Ausgabenverzeichnis konnte nicht geladen werden. Bitte Seite neu laden.');
+    return;
+  }
+  if (!location.hash) history.replaceState(null, '', '#/heute');
+  route();
 }
 
 document.addEventListener('DOMContentLoaded', init);

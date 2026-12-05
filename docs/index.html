@@ -1,256 +1,138 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Founder Pulse — Daily &amp; Weekly Intelligence</title>
-  <meta name="description" content="Editorial Daily Briefing &amp; Weekly Founder Deep Dive: US Tech, AI, München/EU Startups, Wirtschaft &amp; Welt." />
-  <meta name="theme-color" content="#0B0C0E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Founder Pulse</title>
+  <meta name="description" content="Jeden Morgen die wichtigsten Tech-, Startup- und Wirtschaftsnachrichten, so erklärt, dass man sie wirklich versteht." />
+  <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171B22" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Founder Pulse" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <script>
+    /* Apply the saved theme before first paint to avoid a flash. */
+    try { const t = localStorage.getItem('fp_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script src="app.js?v=9" defer></script>
 </head>
 <body>
-  <!-- Fine Hairline Scroll Progress -->
-  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-  <!-- Editorial Masthead Header -->
-  <header class="masthead">
-    <div class="masthead-inner">
-      <div class="brand" id="brandHome" role="button" tabindex="0" title="Nach oben scrollen">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <div class="brand-stack">
-          <span class="brand-title">Founder Pulse</span>
-          <span class="brand-meta">MÜNCHEN · SILICON VALLEY · MAKRO</span>
-        </div>
-      </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="#/heute" aria-label="Founder Pulse, zur aktuellen Ausgabe">
+        <svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h6l3-9 5 15 4-10 2 4h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Founder Pulse</span>
+      </a>
 
-      <nav class="nav-tabs" role="tablist" aria-label="Ansicht">
-        <button class="nav-tab active" data-view="daily" role="tab" aria-selected="true">Daily Briefing</button>
-        <button class="nav-tab" data-view="weekly" role="tab" aria-selected="false">Weekly Deep Dive</button>
-        <button class="nav-tab" data-view="vault" role="tab" aria-selected="false">
-          Merkliste <span id="vaultCountBadge" class="tab-count">0</span>
-        </button>
+      <nav class="views" aria-label="Bereiche">
+        <a href="#/heute" data-view="daily">Heute</a>
+        <a href="#/woche" data-view="weekly">Woche</a>
+        <a href="#/gemerkt" data-view="vault">Gemerkt <span class="count" data-vault-count hidden></span></a>
       </nav>
 
-      <div class="masthead-tools">
-        <div id="archivePickerWrap" class="select-wrap">
-          <label for="archiveSelect" class="sr-only">Ausgabe wählen</label>
-          <select id="archiveSelect" class="archive-select" title="Ausgabe wählen"></select>
+      <div class="tools">
+        <div class="date-nav" id="dateNav" hidden>
+          <button class="icon-btn" id="prevIssue" aria-label="Vorherige Ausgabe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+          <button class="date-btn" id="issuePickerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="issuePicker">
+            <span id="issueLabel">Ausgabe</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <button class="icon-btn" id="nextIssue" aria-label="Nächste Ausgabe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <div class="picker" id="issuePicker" role="menu" hidden></div>
         </div>
-        <button id="themeToggle" class="tool-btn" title="Zwischen Obsidian Dark und Archival Paper Light wechseln" aria-label="Farbschema umschalten">
-          <span id="themeLabel">Paper</span>
+        <button class="icon-btn" id="themeToggle" aria-label="Hell- oder Dunkelmodus">
+          <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Broadsheet Shell -->
-  <main class="shell">
-    <!-- Loading -->
-    <div id="loadingState" class="loading-state">
-      <div class="loading-line"></div>
-      <p>Lade aktuelle Ausgabe…</p>
-    </div>
+  <main id="main" tabindex="-1">
+    <div id="status" class="status" role="status" aria-live="polite">Ausgabe wird geladen …</div>
 
-    <!-- Error -->
-    <div id="errorState" class="notice-block hidden">
-      <h2>Ausgabe konnte nicht geladen werden</h2>
-      <p id="errorMsg"></p>
-    </div>
-
-    <!-- ==================== DAILY BROADSHEET VIEW ==================== -->
-    <section id="dailyView" class="view hidden">
-      <!-- Edition Dateline Strip -->
-      <div class="dateline-bar">
-        <div class="dateline-left">
-          <span id="dailyEdition" class="mono-kicker">AUSGABE</span>
-          <span class="sep">/</span>
-          <span id="dailyDateLabel" class="mono-kicker strong"></span>
-          <span class="sep">/</span>
-          <span id="dailyReadTime" class="mono-kicker"></span>
-        </div>
-        <div class="dateline-right">
-          <span id="dailyMoodTag" class="mood-text"></span>
-        </div>
-      </div>
-
-      <!-- Bloomberg-style Telemetry Strip (No Cards, Crisp Hairlines) -->
-      <div id="metricsStrip" class="telemetry-strip"></div>
-
-      <!-- Asymmetric 12-Column Swiss Broadsheet Grid -->
-      <div class="broadsheet-grid">
-        <!-- LEFT 8 COLS: Lead Story + Executive Pulse + Wire Feed -->
-        <div class="main-column">
-          <!-- Lead Story Hero Block -->
-          <article id="leadStoryMount" class="lead-story hidden"></article>
-
-          <!-- 30-Second Executive Brief -->
-          <section class="section-block pulse-section">
-            <div class="section-head">
-              <span class="section-kicker">01 · EXECUTIVE PULSE</span>
-              <span class="section-note">30-SEKUNDEN-ÜBERBLICK</span>
-            </div>
-            <ol id="executivePulseList" class="pulse-list"></ol>
-          </section>
-
-          <!-- Filter & Search Toolbar -->
-          <div class="wire-toolbar">
-            <div id="categoryFilters" class="cat-tabs" role="group" aria-label="Kategorie filtern"></div>
-            <div class="wire-controls">
-              <button id="highSignalToggle" class="wire-toggle" aria-pressed="false">High Signal</button>
-              <div class="search-box">
-                <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                <input id="storySearch" type="search" placeholder="Filtern… ( / )" autocomplete="off" />
-              </div>
-              <div class="view-toggle" role="group" aria-label="Ansichtsdichte">
-                <button class="density-btn active" data-density="editorial" title="Editorial-Spalten">Editorial</button>
-                <button class="density-btn" data-density="wire" title="Kompakte Wire-Liste">Wire</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Secondary Stories Broadsheet / Wire -->
-          <div id="storiesContainer" class="dispatches-grid"></div>
-          <div id="storiesEmpty" class="notice-block hidden">
-            <p>Keine Meldungen für diesen Filter.</p>
-            <button id="resetFiltersBtn" class="btn-outline">Filter zurücksetzen</button>
-          </div>
-        </div>
-
-        <!-- RIGHT 4 COLS: Intelligence Rail (Read Progress, Founder Lens, Data Chart, Quick Radar) -->
-        <aside class="intel-rail">
-          <!-- Compact Read Progress -->
-          <div class="rail-block progress-block">
-            <div class="rail-row-between">
-              <span class="section-kicker">LESEFORTSCHRITT</span>
-              <span id="readProgressText" class="mono-value">0 / 0</span>
-            </div>
-            <div class="hairline-track">
-              <div id="readProgressFill" class="hairline-fill" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <!-- Founder Lens Editorial Memo -->
-          <section class="rail-block lens-block">
-            <div class="section-head">
-              <span class="section-kicker accent">02 · FOUNDER LENS</span>
-              <span class="section-note">SYNTHESE</span>
-            </div>
-            <div id="founderLensBody" class="lens-stack"></div>
-          </section>
-
-          <!-- Data Visual Panel -->
-          <section class="rail-block chart-block">
-            <div class="section-head">
-              <span class="section-kicker">03 · KAPITAL &amp; DATEN</span>
-              <span class="section-note">LIVE</span>
-            </div>
-            <h3 id="dailyChartTitle" class="rail-heading"></h3>
-            <p id="dailyChartSubtitle" class="rail-sub"></p>
-            <div class="chart-wrap">
-              <canvas id="dailyChartCanvas"></canvas>
-            </div>
-          </section>
-
-          <!-- Quick Radar Wire (Show HN / GitHub / Product Hunt) -->
-          <section id="quickRadarSection" class="rail-block radar-block hidden">
-            <div class="section-head">
-              <span class="section-kicker">04 · QUICK RADAR</span>
-              <span class="section-note">TOOLS &amp; REPOS</span>
-            </div>
-            <div id="quickRadarList" class="radar-wire"></div>
-          </section>
+    <section id="dailyView" class="view" hidden>
+      <div class="layout">
+        <aside class="toc" aria-label="Inhalt dieser Ausgabe">
+          <details class="toc-box" id="tocBox">
+            <summary class="toc-summary">
+              <span>Inhalt</span>
+              <span class="toc-progress-text" data-progress-text></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <nav class="toc-nav" id="dailyToc"></nav>
+            <div class="toc-progress" aria-hidden="true"><span data-progress-bar></span></div>
+          </details>
         </aside>
+        <div class="issue" id="dailyIssue"></div>
       </div>
     </section>
 
-    <!-- ==================== WEEKLY DEEP DIVE VIEW ==================== -->
-    <section id="weeklyView" class="view hidden">
-      <div id="weeklyEmptyState" class="weekly-empty hidden">
-        <div class="section-kicker accent">SONNTAGS-DOSSIER · ~45–60 MIN. LESEZEIT</div>
-        <h1 class="display-title">Noch kein Weekly Deep Dive veröffentlicht</h1>
-        <p class="lead-copy">
-          Jeden Tag archiviert <code>fetch_daily.py</code> alle ~180 Rohmeldungen unter <code>data/raw/YYYY-MM-DD.json</code>.
-          Am Sonntag bündelt <code>prepare_weekly.py</code> die gesamten 7 Tage Rohdaten (inkl. kleiner Signale, die einzeln nicht im Tages-Top-10 waren),
-          damit der Weekly-Agent echte Megatrends, Startup-Teardowns, US-vs.-München-Lücken und 3–5 konkrete Startup-Ideen ausarbeitet.
-        </p>
-        <div class="weekly-preview-grid">
-          <div class="preview-cell"><span class="mono-kicker">01</span><strong>State of the Week</strong><p>Makro- &amp; Tech-Verschiebungen über alle 7 Rohdaten-Tage.</p></div>
-          <div class="preview-cell"><span class="mono-kicker">02</span><strong>Startup-Teardowns</strong><p>Problem, technische Mechanik, Geschäftsmodell &amp; Burggraben.</p></div>
-          <div class="preview-cell"><span class="mono-kicker">03</span><strong>US vs. München / EU</strong><p>Was in den USA zündet und in Europa noch unbesetzt ist.</p></div>
-          <div class="preview-cell"><span class="mono-kicker">04</span><strong>Ideen &amp; 48h-MVPs</strong><p>Konkrete Hypothesen mit Zielkunde, Why-Now &amp; Validierungstest.</p></div>
-        </div>
-        <button id="copyWeeklyPromptBtn" class="btn-solid">Weekly Deep-Dive Befehl für Antigravity kopieren</button>
-      </div>
-
-      <div id="weeklyContentWrap" class="weekly-layout hidden">
-        <aside class="weekly-toc" aria-label="Inhaltsverzeichnis">
-          <div class="toc-inner">
-            <div class="section-kicker">INHALTSVERZEICHNIS</div>
-            <nav id="weeklyTocLinks" class="toc-links"></nav>
-            <div id="weeklyTocMeta" class="toc-meta"></div>
-          </div>
+    <section id="weeklyView" class="view" hidden>
+      <div class="layout">
+        <aside class="toc" aria-label="Inhalt des Wochenberichts">
+          <details class="toc-box" id="weeklyTocBox">
+            <summary class="toc-summary"><span>Inhalt</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <nav class="toc-nav" id="weeklyToc"></nav>
+          </details>
         </aside>
-        <article id="weeklyArticle" class="weekly-article"></article>
+        <div class="issue" id="weeklyIssue"></div>
       </div>
     </section>
 
-    <!-- ==================== VAULT / MERKLISTE ==================== -->
-    <section id="vaultView" class="view hidden">
-      <div class="dateline-bar">
-        <div class="dateline-left">
-          <span class="mono-kicker accent">PERSÖNLICHES ARCHIV</span>
-          <span class="sep">/</span>
-          <span class="mono-kicker">LOKAL IM BROWSER GESPEICHERT</span>
-        </div>
-        <button id="exportVaultBtn" class="btn-solid">Als Markdown für Antigravity kopieren</button>
-      </div>
+    <section id="vaultView" class="view" hidden>
+      <div class="vault">
+        <header class="page-head">
+          <h1 class="page-title">Gemerkt</h1>
+          <p class="page-lede">Gespeicherte Stories und eigene Ideen. Liegt nur in diesem Browser.</p>
+          <button class="btn" id="exportVault">Alles als Markdown kopieren</button>
+        </header>
 
-      <div class="vault-grid">
-        <section class="vault-col">
-          <div class="section-head">
-            <span class="section-kicker">01 · IDEEN-SCRATCHPAD</span>
-            <span class="section-note">NOTIZEN</span>
-          </div>
-          <form id="ideaForm" class="idea-form">
-            <input id="ideaTitle" type="text" placeholder="Titel der Idee (z. B. PQC-Scanner für Münchner Maschinenbauer)" required />
-            <textarea id="ideaNotes" rows="3" placeholder="Auslöser, Problem, Zielgruppe oder Link zur News…"></textarea>
-            <div class="idea-form-row">
-              <input id="ideaTag" type="text" placeholder="Sektor / Tag (z. B. B2B AI, Robotics)" />
-              <button type="submit" class="btn-solid">Speichern</button>
-            </div>
-          </form>
-          <div id="ideasList" class="vault-list"></div>
+        <section class="vault-block" aria-labelledby="h-saved">
+          <h2 id="h-saved" class="block-title">Gespeicherte Stories</h2>
+          <div id="savedList" class="vault-list"></div>
         </section>
 
-        <section class="vault-col">
-          <div class="section-head">
-            <span class="section-kicker">02 · GEMERKTE MELDUNGEN</span>
-            <span class="section-note">ORIGINALQUELLEN</span>
-          </div>
-          <div id="savedStoriesList" class="vault-list"></div>
+        <section class="vault-block" aria-labelledby="h-ideas">
+          <h2 id="h-ideas" class="block-title">Eigene Ideen</h2>
+          <form id="ideaForm" class="idea-form">
+            <label for="ideaTitle">Idee</label>
+            <input id="ideaTitle" type="text" required placeholder="z. B. Firmware-Scanner für Maschinenbauer" />
+            <label for="ideaNotes">Notizen</label>
+            <textarea id="ideaNotes" rows="3" placeholder="Auslöser, Problem, wer zahlen würde …"></textarea>
+            <button type="submit" class="btn btn-primary">Idee speichern</button>
+          </form>
+          <div id="ideasList" class="vault-list"></div>
         </section>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <span>Founder Pulse · High-Signal Editorial Intelligence</span>
-      <span id="footerUpdated" class="mono-kicker"></span>
-    </div>
-  </footer>
+  <nav class="tabbar" aria-label="Bereiche">
+    <a href="#/heute" data-view="daily">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>Heute</span>
+    </a>
+    <a href="#/woche" data-view="weekly">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Woche</span>
+    </a>
+    <a href="#/gemerkt" data-view="vault">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4.5L6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/></svg><span>Gemerkt</span>
+    </a>
+  </nav>
 
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

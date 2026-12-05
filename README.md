@@ -1,20 +1,45 @@
 # Founder Pulse
 
-Persönlicher **High-Signal Daily & Weekly Intelligence Hub** für Tech, Startups, München/EU DeepTech, Wirtschaft & Weltgeschehen — konzipiert als schnelle PWA für Laptop, iPad und Handy auf GitHub Pages.
+Jeden Morgen die wichtigsten Tech-, Startup- und Wirtschaftsnachrichten (USA, Europa, München), so erklärt, dass man sie wirklich versteht.
+Läuft als Web-App auf GitHub Pages (Laptop, iPad, Handy): `https://peter2706.github.io/founder-pulse/`
 
-## Architektur
-- `sources.json` — 20 kuratierte RSS- & API-Quellen (Hacker News, Product Hunt, GitHub Trending, Hugging Face Papers, TechCrunch, MIT Tech Review, Munich Startup, TUM News, Sifted, EU-Startups, Handelsblatt, CNBC, Tagesschau u. a.).
-- `collector/fetch_daily.py` — Zero-Dependency Python-Vorsammler (holt ~180 Items in <10 Sek., dedupliziert und speichert `data/raw/YYYY-MM-DD.json` + kompaktes `.compact.md`).
-- `collector/prepare_weekly.py` — Bündelt und clustert alle Rohdaten der letzten 7 Tage für den großen Sonntags-Deep-Dive (~45–60 Min. Lesezeit).
-- `collector/update_index.py` — Aktualisiert `docs/data/index.json` für das Archiv im Frontend.
-- `prompts/daily_briefing.md` & `prompts/weekly_deep_dive.md` — Strukturierte Agent-Prompts für die tägliche und wöchentliche Synthese.
-- `docs/` — Interaktive PWA-Web-App (Dark/Light Mode, Chart.js-Visualisierungen, Filter, Techmeme-Kompaktmodus, Weekly-Magazin-Modus, Ideen-Scratchpad & Deep-Dive-Prompt-Export).
+## Konzept einer Ausgabe
 
-## Schnellstart (Manuell ausführen)
-```bash
-python collector/fetch_daily.py
-python collector/update_index.py
+- **Der Tag in 60 Sekunden**: 3 bis 5 Sätze Klartext.
+- **Ausführlich erklärt**: 3 Themen mit festen Abschnitten: Was ist passiert, Wer steckt dahinter (mit Steckbrief), Wie kam es dazu, Warum ist das wichtig, Was du mitnehmen kannst, Begriffe.
+- **Startup im Profil**: ein Unternehmen von Grund auf erklärt (Problem, Produkt, wer zahlt, warum jetzt, offene Fragen).
+- **Kurz notiert**: 5 bis 8 Meldungen, jede mit „wer ist das“.
+- **Idee des Tages** und **Fundstücke für Builder**.
+- Jede Story verlinkt auf die Originalquellen.
+
+## Pipeline
+
+Alles Deterministische macht Python, das Modell wählt nur aus und schreibt. Das spart Tokens und verhindert erfundene Links.
+
+```
+python collector/daily.py prepare            # 20 Feeds holen, kompakten Feed schreiben (~8k Tokens)
+python collector/daily.py articles <IDs>     # Volltexte der gewählten Stories (Faktenbasis)
+# Agent schreibt data/drafts/DATUM.json (Quellen als IDs)
+python collector/daily.py check              # prüft Längen, Quellen, Volltext-Beleg, Struktur
+python collector/daily.py publish            # kompiliert docs/data/daily/DATUM.json, Index, git push
 ```
 
-## Live-URL (GitHub Pages)
-`https://peter2706.github.io/founder-pulse/`
+Weekly: `daily.py weekly-prepare` und `daily.py weekly-publish`.
+
+| Datei | Inhalt |
+| --- | --- |
+| `sources.json` | Feeds und APIs |
+| `collector/fetch_daily.py` | Feeds holen, deduplizieren, kompakten Feed schreiben |
+| `collector/articles.py` | Artikeltext extrahieren (ohne Abhängigkeiten) |
+| `collector/daily.py` | Befehle, Validator, Compiler, Git |
+| `prompts/daily_briefing.md` | Anleitung und Schema für den Daily-Agenten |
+| `prompts/weekly_deep_dive.md` | Anleitung und Schema für den Weekly-Agenten |
+| `prompts/antigravity_automations.md` | Automations einrichten, fertige Prompts |
+| `docs/` | Web-App (HTML, CSS, JS ohne Framework) |
+
+Volltexte (`data/raw/*.articles.*`) und Entwürfe (`data/drafts/`) bleiben lokal und werden nicht veröffentlicht.
+
+## Design
+
+Eine Lese-App, kein Zeitungskostüm: Source Serif 4 für Überschriften, IBM Plex Sans für Text, kühle Neutraltöne, ein Akzent (Smaragdgrün), Kategorien nur als Punkt neben einem Textlabel, Hell- und Dunkelmodus. Desktop: Inhaltsverzeichnis links mit Lesefortschritt. Handy: einklappbares Inhaltsverzeichnis und Tab-Leiste unten.
+Optionale Spot-Illustrationen werden einmal erzeugt und in `docs/app.js` unter `SPOTS` eingetragen; ohne sie ist die Seite vollständig.

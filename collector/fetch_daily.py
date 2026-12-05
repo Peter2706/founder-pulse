@@ -323,39 +323,82 @@ def deduplicate(items: list[dict]) -> list[dict]:
     return unique
 
 
+CAT_LABELS = {
+    "us_tech": "US-Tech, KI & Builder",
+    "munich_eu": "München, DACH & EU",
+    "economy": "Wirtschaft & Märkte",
+    "world": "Welt & Politik",
+}
+# Max lines per category in the token-saving feed the agent reads.
+FEED_CAPS = {"us_tech": 50, "munich_eu": 35, "economy": 25, "world": 20}
+GENERIC_SUMMARY_RE = re.compile(r"^(HN Diskussion:|Neues stark wachsendes Open-Source-Repository)")
+JUNK_RE = re.compile(r"(nsfw|uncensored|18\+|porn|casino|betting|crack(ed)?\b|keygen|fuck|无审查)", re.I)
+
+
+def display_source(item: dict) -> str:
+    """Human-readable source name. HN items show the linked site, not 'Hacker News'."""
+    sid = item.get("source_id", "")
+    if sid.startswith("hackernews"):
+        host = urllib.parse.urlparse(item.get("url", "")).netloc.lower().removeprefix("www.")
+        return host if host and host != "news.ycombinator.com" else "Hacker News"
+    return re.sub(r"\s*\(.*?\)\s*$", "", item.get("source", "")).strip() or "Quelle"
+
+
+def feed_items(by_category: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """Drops junk and description-less repos, caps each category."""
+    out: dict[str, list[dict]] = {}
+    for cat, items in by_category.items():
+        kept = []
+        for it in items:
+            text = f"{it.get('title', '')} {it.get('summary', '')}"
+            if JUNK_RE.search(text):
+                continue
+            if it.get("source_id") == "github_trending" and GENERIC_SUMMARY_RE.match(it.get("summary") or ""):
+                continue
+            kept.append(it)
+        out[cat] = kept[: FEED_CAPS.get(cat, 25)]
+    return out
+
+
 def write_compact_markdown(date_str: str, by_category: dict[str, list[dict]], stats: dict, out_path: Path) -> None:
-    cat_labels = {
-        "us_tech": "US TECH, AI & BUILDER-SZENE",
-        "munich_eu": "MÜNCHEN, DACH & EU STARTUPS",
-        "economy": "WIRTSCHAFT & MAKRO",
-        "world": "WELT & POLITIK",
-    }
+    """Token-saving feed: one line per item, referenced by ID (URLs are resolved later by daily.py)."""
+    feed = feed_items(by_category)
+    shown = sum(len(v) for v in feed.values())
     lines = [
-        f"# Founder Pulse Raw Feed — {date_str}",
-        f"Quellen OK: {stats['sources_ok']}/{stats['sources_total']} | Items (dedupliziert): {stats['after_dedup']}",
+        f"# Feed {date_str} | {stats['sources_ok']}/{stats['sources_total']} Quellen | "
+        f"{stats['after_dedup']} Meldungen, davon {shown} gezeigt",
+        "Format: ID | Quelle | Signal | Titel :: Kurzinfo",
         "",
     ]
     for cat in ("us_tech", "munich_eu", "economy", "world"):
-        entries = by_category.get(cat, [])
-        lines.append(f"## {cat_labels[cat]} ({len(entries)} Items)")
-        for idx, it in enumerate(entries, 1):
-            meta = f"[{it['source']}]"
-            if it.get("score") is not None:
-                meta += f" (Score: {it['score']})"
-            summary = f" — {it['summary']}" if it.get("summary") else ""
-            lines.append(f"{idx}. {meta} **{it['title']}**{summary} | URL: {it['url']}")
+        entries = feed.get(cat, [])
+        lines.append(f"## {cat} ({CAT_LABELS[cat]}, {len(entries)})")
+        for it in entries:
+            signal = "-"
+            if it.get("source_id", "").startswith("hackernews") and it.get("score") is not None:
+                signal = f"HN {it['score']} Pkt/{it.get('comments') or 0} Komm"
+            elif it.get("score"):
+                signal = f"{it['score']}"
+            summary = it.get("summary") or ""
+            if GENERIC_SUMMARY_RE.match(summary):
+                summary = ""
+            summary = clean_text(summary, 180)
+            tail = f" :: {summary}" if summary else ""
+            lines.append(f"{it['id']} | {display_source(it)} | {signal} | {it['title']}{tail}")
         lines.append("")
     out_path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def main() -> int:
+def main(date_arg: str | None = None) -> int:
     config = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
     settings = config["settings"]
     sources = config["sources"]
 
     now_local = dt.datetime.now().astimezone()
     now_utc = now_local.astimezone(dt.timezone.utc)
-    date_str = sys.argv[1] if len(sys.argv) > 1 else now_local.strftime("%Y-%m-%d")
+    if date_arg is None and __name__ == "__main__" and len(sys.argv) > 1:
+        date_arg = sys.argv[1]
+    date_str = date_arg or now_local.strftime("%Y-%m-%d")
 
     all_items: list[dict] = []
     source_report: list[dict] = []

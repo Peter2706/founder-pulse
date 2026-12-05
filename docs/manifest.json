@@ -1,11 +1,11 @@
 {
-  "name": "Founder Pulse — Daily & Weekly Intelligence",
+  "name": "Founder Pulse",
   "short_name": "Founder Pulse",
-  "description": "Kompaktes Tech-, Startup-, Wirtschafts- & Welt-Briefing mit Founder-Lens und Weekly Deep Dives.",
+  "description": "Tech-, Startup- und Wirtschaftsnachrichten, jeden Tag verständlich erklärt.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#090b10",
-  "theme_color": "#090b10",
+  "background_color": "#F5F6F8",
+  "theme_color": "#0B6E4F",
   "orientation": "any",
   "icons": [
     {
