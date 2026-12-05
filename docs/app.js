@@ -85,6 +85,9 @@ function paras(text) {
     .join('');
 }
 
+const arr = (x) => (Array.isArray(x) ? x : []);
+const minutes = (x, fallback) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Math.round(Number(x)) : fallback);
+
 function safeUrl(url) {
   return /^https?:\/\//i.test(url || '') ? url : '#';
 }
@@ -174,7 +177,7 @@ function factsHtml(facts) {
 }
 
 function sourcesHtml(sources) {
-  const list = (sources || []).filter((s) => s && s.url);
+  const list = arr(sources).filter((s) => s && s.url);
   if (!list.length) return '';
   const links = list.map((s) => {
     const disc = s.discussion_url
@@ -204,8 +207,10 @@ function register(uid, data) {
 /* ------------------------------------------------------------ daily: schema 2 */
 function renderIssueV2(d) {
   const date = d.date;
-  const ex = d.explainers || [];
-  const briefs = d.briefs || [];
+  const ex = arr(d.explainers);
+  const briefs = arr(d.briefs);
+  const sixty = arr(d.in_60_seconds);
+  const radar = arr(d.radar);
   const profile = d.profile;
 
   const parts = [];
@@ -217,7 +222,7 @@ function renderIssueV2(d) {
   parts.push(`<header class="issue-head">
     <p class="issue-date">${esc(longDate(date))}</p>
     <h1 class="issue-title">${esc(d.headline_of_day)}</h1>
-    <p class="issue-meta">Etwa ${d.reading_time_min || 8} Minuten Lesezeit: ${esc(countText)}.</p>
+    <p class="issue-meta">Etwa ${minutes(d.reading_time_min, 8)} Minuten Lesezeit: ${esc(countText)}.</p>
   </header>`);
 
   const titleOf = (ref) => {
@@ -227,8 +232,8 @@ function renderIssueV2(d) {
     return '';
   };
 
-  if ((d.in_60_seconds || []).length) {
-    const items = d.in_60_seconds.map((pt) => {
+  if (sixty.length) {
+    const items = sixty.map((pt) => {
       const target = pt.ref ? (ex.find((e) => e.id === pt.ref) || briefs.find((b) => b.id === pt.ref)) : null;
       const cat = target?.category || (pt.ref === 'p1' ? profile?.category : '') || '';
       const jump = pt.ref && titleOf(pt.ref) ? ` <button class="jump" data-jump="s-${esc(pt.ref)}">Mehr dazu</button>` : '';
@@ -257,7 +262,7 @@ function renderIssueV2(d) {
   }
 
   if (d.idea) {
-    const basis = (d.idea.based_on || [])
+    const basis = arr(d.idea.based_on)
       .filter((ref) => titleOf(ref))
       .map((ref) => `<button class="jump" data-jump="s-${esc(ref)}">${esc(titleOf(ref))}</button>`);
     parts.push(`<section class="section" id="s-idea" aria-labelledby="h-idea">
@@ -275,21 +280,21 @@ function renderIssueV2(d) {
     </section>`);
   }
 
-  if ((d.radar || []).length) parts.push(radarHtml(d.radar));
+  if (radar.length) parts.push(radarHtml(radar));
   parts.push(issueEnd(date));
 
   const toc = [
     { group: 'Überblick' },
-    { id: 's-sixty', text: 'Der Tag in 60 Sekunden', when: (d.in_60_seconds || []).length },
+    { id: 's-sixty', text: 'Der Tag in 60 Sekunden', when: sixty.length },
     { group: 'Ausführlich erklärt', when: ex.length },
     ...ex.map((e) => ({ id: `s-${e.id}`, text: e.headline, cat: e.category, uid: `${date}:${e.id}` })),
     { group: 'Startup im Profil', when: profile },
     ...(profile ? [{ id: 's-p1', text: profile.name, cat: profile.category, uid: `${date}:p1` }] : []),
     { group: 'Kurz notiert', when: briefs.length },
     ...briefs.map((b) => ({ id: `s-${b.id}`, text: b.headline, cat: b.category, uid: `${date}:${b.id}` })),
-    { group: 'Zum Schluss', when: d.idea || (d.radar || []).length },
+    { group: 'Zum Schluss', when: d.idea || radar.length },
     { id: 's-idea', text: 'Idee des Tages', when: d.idea },
-    { id: 's-radar', text: 'Fundstücke für Builder', when: (d.radar || []).length },
+    { id: 's-radar', text: 'Fundstücke für Builder', when: radar.length },
   ].filter((t) => t.when === undefined || t.when);
 
   return { html: parts.join(''), toc };
@@ -298,7 +303,7 @@ function renderIssueV2(d) {
 function explainerHtml(e, date) {
   const uid = `${date}:${e.id}`;
   register(uid, { date, headline: e.headline, summary: e.gist, url: e.sources?.[0]?.url, prompt: e.deep_dive_prompt });
-  const terms = (e.terms || []).filter((t) => t.term && t.explanation);
+  const terms = arr(e.terms).filter((t) => t.term && t.explanation);
   return `<article class="explainer story" id="s-${esc(e.id)}" data-uid="${esc(uid)}">
     <div class="ex-head">${spotImg(e.category)}
       <div class="ex-labels">${catLabel(e.category)}${e.kicker ? `<span class="ex-topic">${esc(e.kicker)}</span>` : ''}</div>
@@ -391,11 +396,11 @@ function renderIssueV1(d) {
   const parts = [`<header class="issue-head">
     <p class="issue-date">${esc(longDate(date))}</p>
     <h1 class="issue-title">${esc(d.mood_tag || 'Tagesausgabe')}</h1>
-    <p class="issue-meta">Etwa ${d.reading_time_min || 6} Minuten Lesezeit: ${numberWord(stories.length)} Meldungen.</p>
+    <p class="issue-meta">Etwa ${minutes(d.reading_time_min, 6)} Minuten Lesezeit: ${numberWord(stories.length)} Meldungen.</p>
     <p class="legacy-note">Diese Ausgabe stammt aus dem alten Format, deshalb fehlen hier die ausführlichen Erklärungen.</p>
   </header>`];
 
-  if ((d.executive_pulse || []).length) {
+  if (arr(d.executive_pulse).length) {
     parts.push(`<section class="sixty section" id="s-sixty" aria-labelledby="h-sixty">
       <h2 class="block-title" id="h-sixty">Der Tag in 60 Sekunden</h2>
       <ul>${d.executive_pulse.map((p) => `<li><span class="dot dot--${esc(p.category)}" aria-hidden="true"></span><p>${esc(p.text)}${p.source_url ? ` <a href="${esc(safeUrl(p.source_url))}" target="_blank" rel="noopener noreferrer">${esc(p.source_name || 'Quelle')}</a>` : ''}</p></li>`).join('')}</ul>
@@ -432,16 +437,16 @@ function renderIssueV1(d) {
       </dl></div>
     </section>`);
   }
-  if ((d.quick_radar || []).length) parts.push(radarHtml(d.quick_radar));
+  if (arr(d.quick_radar).length) parts.push(radarHtml(d.quick_radar));
   parts.push(issueEnd(date));
 
   const toc = [
-    { id: 's-sixty', text: 'Der Tag in 60 Sekunden', when: (d.executive_pulse || []).length },
+    { id: 's-sixty', text: 'Der Tag in 60 Sekunden', when: arr(d.executive_pulse).length },
     { group: 'Meldungen' },
     ...stories.map((s) => ({ id: `s-${s.id}`, text: s.headline, cat: s.category, uid: `${date}:${s.id}` })),
     { group: 'Zum Schluss' },
     { id: 's-idea', text: 'Idee des Tages', when: lens.opportunity_radar },
-    { id: 's-radar', text: 'Fundstücke für Builder', when: (d.quick_radar || []).length },
+    { id: 's-radar', text: 'Fundstücke für Builder', when: arr(d.quick_radar).length },
   ].filter((t) => t.when === undefined || t.when);
   return { html: parts.join(''), toc };
 }
@@ -547,13 +552,14 @@ function jumpTo(id) {
 
 /* ------------------------------------------------------------ weekly */
 function barsHtml(chart) {
-  const labels = chart.labels || [];
-  const sets = (chart.datasets || []).slice(0, 2);
-  const max = Math.max(1, ...sets.flatMap((s) => (s.data || []).map(Number).filter((n) => !Number.isNaN(n))));
+  const labels = arr(chart.labels);
+  const sets = arr(chart.datasets).filter((s) => s && typeof s === 'object').slice(0, 2);
+  const max = Math.max(1, ...sets.flatMap((s) => arr(s.data).map(Number).filter((n) => !Number.isNaN(n))));
   const rows = labels.map((label, i) => `<div class="bar-row">
     <span class="bar-label">${esc(label)}</span>
     <span class="bar-tracks">${sets.map((s, si) => {
-      const v = Number(s.data?.[i] ?? 0);
+      const raw = Number(arr(s.data)[i]);
+      const v = Number.isFinite(raw) ? raw : 0;
       return `<span class="bar-track"><span class="bar-fill${si ? ' alt' : ''}" style="width:${Math.max(0, (v / max) * 82)}%"></span><span class="bar-val">${esc(v.toLocaleString('de-DE'))}</span></span>`;
     }).join('')}</span>
   </div>`).join('');
@@ -569,7 +575,7 @@ function renderWeeklyIssue(w) {
     <p class="issue-date">Wochenbericht ${esc(w.week_id)}${w.date_range ? `, ${esc(w.date_range)}` : ''}</p>
     <h1 class="issue-title">${esc(w.title)}</h1>
     <p class="issue-meta">${esc(w.subtitle || '')}</p>
-    <p class="issue-meta" style="margin-top:8px;color:var(--ink-3);font-size:15px">Etwa ${w.reading_time_min || 45} Minuten Lesezeit${w.raw_items_analyzed ? `, aus ${Number(w.raw_items_analyzed).toLocaleString('de-DE')} Meldungen der Woche` : ''}.</p>
+    <p class="issue-meta" style="margin-top:8px;color:var(--ink-3);font-size:15px">Etwa ${minutes(w.reading_time_min, 45)} Minuten Lesezeit${w.raw_items_analyzed ? `, aus ${Number(w.raw_items_analyzed).toLocaleString('de-DE')} Meldungen der Woche` : ''}.</p>
   </header>`];
   const toc = [];
   const add = (id, title, html) => {
@@ -578,15 +584,15 @@ function renderWeeklyIssue(w) {
     parts.push(`<section class="weekly-block" id="${id}"><h2 class="section-title">${esc(title)}</h2>${html}</section>`);
   };
 
-  add('w-summary', 'Die Woche im Überblick', (w.executive_synthesis || []).map((p) => `<p>${esc(p)}</p>`).join(''));
-  add('w-shifts', 'Die großen Verschiebungen', (w.macro_shifts || []).length ? `<div class="card-list">${w.macro_shifts.map((m) => `<article class="w-card">
+  add('w-summary', 'Die Woche im Überblick', arr(w.executive_synthesis).map((p) => `<p>${esc(p)}</p>`).join(''));
+  add('w-shifts', 'Die großen Verschiebungen', arr(w.macro_shifts).length ? `<div class="card-list">${w.macro_shifts.map((m) => `<article class="w-card">
       <h3>${esc(m.title)}</h3>${m.category ? `<p class="meta">${esc(m.category)}</p>` : ''}
       <p><strong>${esc(m.thesis)}</strong></p>${paras(m.deep_analysis)}
-      ${(m.evidence || []).length ? `<h3>Belege</h3><ul>${m.evidence.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
+      ${arr(m.evidence).length ? `<h3>Belege</h3><ul>${m.evidence.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
       ${m.implication ? `<h3>Was das in den nächsten 12 bis 24 Monaten heißt</h3>${paras(m.implication)}` : ''}
     </article>`).join('')}</div>` : '');
-  add('w-charts', 'In Zahlen', (w.charts || []).length ? `<div class="card-list">${w.charts.map(barsHtml).join('')}</div>` : '');
-  add('w-teardowns', 'Startups erklärt', (w.teardowns || []).length ? `<div class="card-list">${w.teardowns.map((t) => `<article class="w-card">
+  add('w-charts', 'In Zahlen', arr(w.charts).length ? `<div class="card-list">${w.charts.map(barsHtml).join('')}</div>` : '');
+  add('w-teardowns', 'Startups erklärt', arr(w.teardowns).length ? `<div class="card-list">${w.teardowns.map((t) => `<article class="w-card">
       <h3>${esc(t.name)}</h3><p class="meta">${esc([t.category, t.tagline].filter(Boolean).join(': '))}</p>
       <dl>
         ${t.problem ? `<div><dt>Das Problem</dt><dd>${esc(t.problem)}</dd></div>` : ''}
@@ -597,13 +603,13 @@ function renderWeeklyIssue(w) {
       </dl>
       ${t.url ? `<p style="margin:16px 0 0"><a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener noreferrer">Zur Quelle</a></p>` : ''}
     </article>`).join('')}</div>` : '');
-  add('w-gaps', 'USA gegen Europa: wo Lücken sind', (w.us_vs_eu_gaps || []).length ? `<div class="card-list">${w.us_vs_eu_gaps.map((g) => `<article class="w-card"><dl>
+  add('w-gaps', 'USA gegen Europa: wo Lücken sind', arr(w.us_vs_eu_gaps).length ? `<div class="card-list">${w.us_vs_eu_gaps.map((g) => `<article class="w-card"><dl>
       <div><dt>In den USA</dt><dd>${esc(g.trend_us)}</dd></div>
       <div><dt>In Deutschland und Europa</dt><dd>${esc(g.eu_dach_reality)}</dd></div>
       <div><dt>Die Chance aus München</dt><dd>${esc(g.munich_angle)}</dd></div>
       ${g.opportunity_score ? `<div><dt>Einschätzung</dt><dd><span class="score">${esc(g.opportunity_score)} von 10</span></dd></div>` : ''}
     </dl></article>`).join('')}</div>` : '');
-  add('w-ideas', 'Ideen zum Gründen', (w.startup_ideas || []).length ? `<div class="card-list">${w.startup_ideas.map((s) => `<article class="w-card">
+  add('w-ideas', 'Ideen zum Gründen', arr(w.startup_ideas).length ? `<div class="card-list">${w.startup_ideas.map((s) => `<article class="w-card">
       <h3>${esc(s.title)}</h3>${s.sector ? `<p class="meta">${esc(s.sector)}</p>` : ''}
       <dl>
         <div><dt>Wer zahlt</dt><dd>${esc(s.target_customer)}</dd></div>
@@ -614,7 +620,7 @@ function renderWeeklyIssue(w) {
       </dl>
       ${s.deep_dive_prompt ? `<div class="actions" style="margin-top:16px"><button class="btn" data-act="copy-text" data-text="${esc(s.deep_dive_prompt)}">${ICON.copy}<span>Prompt kopieren</span></button></div>` : ''}
     </article>`).join('')}</div>` : '');
-  add('w-reads', 'Lesenswert', (w.deep_reads || []).length ? `<ul class="radar">${w.deep_reads.map((r) => `<li>
+  add('w-reads', 'Lesenswert', arr(w.deep_reads).length ? `<ul class="radar">${w.deep_reads.map((r) => `<li>
       <a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>
       <span class="radar-via">${esc([r.source, r.est_min ? `${r.est_min} Min.` : ''].filter(Boolean).join(', '))}</span>
       <p>${esc(r.why_read)}</p></li>`).join('')}</ul>` : '');
@@ -782,6 +788,7 @@ async function route() {
         return;
       }
       const entry = list.find((e) => e.date === key) || list[0];
+      if (key && entry.date !== key) history.replaceState(null, '', `#/heute/${entry.date}`);
       if (state.daily?.date !== entry.date) {
         setStatus('Ausgabe wird geladen …');
         state.daily = await fetchJSON(entry.path);
@@ -858,13 +865,16 @@ function bindEvents() {
 
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape') openPicker(false);
-    if (ev.target.closest('input, textarea, select') || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (ev.target.closest?.('input, textarea, select') || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     if ((ev.key === 'j' || ev.key === 'k') && state.view === 'daily') {
       const stories = $$('#dailyIssue .story');
       const y = window.scrollY + 120;
       const tops = stories.map((s) => s.getBoundingClientRect().top + window.scrollY);
       const next = ev.key === 'j' ? stories.find((_, i) => tops[i] > y + 4) : [...stories].reverse().find((_, i) => tops[stories.length - 1 - i] < y - 4);
-      if (next) jumpTo(next.id);
+      if (next) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        next.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
     }
   });
 

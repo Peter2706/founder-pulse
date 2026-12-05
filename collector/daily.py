@@ -189,6 +189,36 @@ class Report:
         self.warnings.append(msg)
 
 
+def as_dict(rep: Report, label: str, value, required: bool = True) -> dict | None:
+    if value is None:
+        if required:
+            rep.err(f"{label}: fehlt")
+        return None
+    if not isinstance(value, dict):
+        rep.err(f"{label}: muss ein Objekt {{...}} sein")
+        return None
+    return value
+
+
+def as_list(rep: Report, label: str, value, required: bool = True) -> list:
+    if value is None:
+        if required:
+            rep.err(f"{label}: fehlt")
+        return []
+    if not isinstance(value, list):
+        rep.err(f"{label}: muss eine Liste [...] sein")
+        return []
+    return value
+
+
+def check_label(rep: Report, label: str, value, max_words: int) -> None:
+    """Short single-line strings such as names, kickers, titles."""
+    if not isinstance(value, str) or not value.strip():
+        rep.err(f"{label}: fehlt oder ist kein Text")
+    elif words(value) > max_words:
+        rep.err(f"{label}: höchstens {max_words} Wörter")
+
+
 def check_text(rep: Report, label: str, value, limit_key: str, required: bool = True) -> None:
     if value is None or (isinstance(value, str) and not value.strip()):
         if required:
@@ -207,23 +237,27 @@ def check_text(rep: Report, label: str, value, limit_key: str, required: bool = 
         rep.err(f"{label}: keine URLs im Fließtext, Quellen gehören in `sources`.")
 
 
-def check_sources(rep: Report, label: str, sources, index: dict, cache: dict, need_fulltext: bool) -> None:
+def check_sources(rep: Report, label: str, sources, index: dict, cache: dict, need_fulltext: bool) -> str | None:
+    """Returns the anchor (first) source ID if the list is usable."""
     if not isinstance(sources, list) or not sources:
-        rep.err(f"{label}.sources: mindestens eine Quellen-ID angeben")
-        return
+        rep.err(f"{label}.sources: Liste mit mindestens einer Quellen-ID angeben")
+        return None
+    ok = True
     for sid in sources:
         if not isinstance(sid, str) or sid not in index:
             rep.err(f"{label}.sources: '{sid}' ist keine ID aus dem heutigen Feed")
+            ok = False
     if need_fulltext and not any(isinstance(s, str) and cache.get(s, {}).get("ok") and cache[s].get("role") == "full"
                                  for s in sources):
         rep.err(f"{label}: keine Quelle mit Volltext. Erst `articles <ID>` holen oder andere Story wählen.")
+    return sources[0] if ok else None
 
 
 def check_facts(rep: Report, label: str, facts) -> None:
     if facts is None:
         return
     if not isinstance(facts, dict):
-        rep.err(f"{label}.facts: muss Objekt sein")
+        rep.err(f"{label}.facts: muss ein Objekt {{...}} oder null sein")
         return
     for key, val in facts.items():
         if key not in FACT_KEYS:
@@ -232,116 +266,161 @@ def check_facts(rep: Report, label: str, facts) -> None:
             rep.err(f"{label}.facts.{key}: kurzer Text (max. 90 Zeichen) oder null")
 
 
-def validate(draft: dict, date: str) -> Report:
+def validate(draft, date: str) -> Report:
+    """Never raises on malformed drafts: every problem becomes an error message.
+    Labels use the JSON index (0-based) plus the expected id, e.g. explainers[0] (e1)."""
     rep = Report()
+    if not isinstance(draft, dict):
+        rep.err("Der Entwurf muss ein JSON-Objekt {...} sein.")
+        return rep
     index = raw_index(date)
     cache = article_cache(date)
+    ids: set[str] = set()
+    anchors: list[str] = []
 
     if draft.get("date") != date:
         rep.err(f"date: muss '{date}' sein")
     check_text(rep, "headline_of_day", draft.get("headline_of_day"), "headline_of_day")
 
     # explainers
-    explainers = draft.get("explainers") or []
+    explainers = as_list(rep, "explainers", draft.get("explainers"))
     if len(explainers) != 3:
         rep.err(f"explainers: genau 3 erwartet, gefunden {len(explainers)}")
-    ids = set()
-    for n, ex in enumerate(explainers, 1):
-        lab = f"explainers[{n}]"
-        ids.add(ex.get("id"))
-        if ex.get("id") != f"e{n}":
-            rep.err(f"{lab}.id: muss 'e{n}' sein")
+    cats = []
+    for i, ex in enumerate(explainers):
+        want = f"e{i + 1}"
+        lab = f"explainers[{i}] ({want})"
+        ex = as_dict(rep, lab, ex)
+        if ex is None:
+            continue
+        if ex.get("id") != want:
+            rep.err(f"{lab}.id: muss '{want}' sein")
+        else:
+            ids.add(want)
         if ex.get("category") not in CATEGORIES:
-            rep.err(f"{lab}.category: eins von {CATEGORIES}")
-        if not ex.get("kicker") or words(ex.get("kicker")) > 4:
-            rep.err(f"{lab}.kicker: 1-4 Wörter Thema")
+            rep.err(f"{lab}.category: eins von {', '.join(CATEGORIES)}")
+        cats.append(ex.get("category"))
+        check_label(rep, f"{lab}.kicker", ex.get("kicker"), 4)
         for field in ("headline", "gist", "what_happened", "backstory", "why_it_matters", "takeaway"):
             check_text(rep, f"{lab}.{field}", ex.get(field), f"explainer.{field}")
-        who = ex.get("who") or {}
-        if not who.get("name"):
-            rep.err(f"{lab}.who.name: fehlt (Wer steckt dahinter?)")
-        check_text(rep, f"{lab}.who.description", who.get("description"), "explainer.who.description")
-        check_facts(rep, f"{lab}.who", who.get("facts"))
-        terms = ex.get("terms") or []
+        who = as_dict(rep, f"{lab}.who", ex.get("who"))
+        if who is not None:
+            check_label(rep, f"{lab}.who.name", who.get("name"), 12)
+            check_text(rep, f"{lab}.who.description", who.get("description"), "explainer.who.description")
+            check_facts(rep, f"{lab}.who", who.get("facts"))
+        terms = as_list(rep, f"{lab}.terms", ex.get("terms"), required=False)
         if len(terms) > 3:
             rep.err(f"{lab}.terms: höchstens 3")
-        for t_i, term in enumerate(terms, 1):
-            if not term.get("term"):
-                rep.err(f"{lab}.terms[{t_i}].term: fehlt")
+        for t_i, term in enumerate(terms):
+            term = as_dict(rep, f"{lab}.terms[{t_i}]", term)
+            if term is None:
+                continue
+            check_label(rep, f"{lab}.terms[{t_i}].term", term.get("term"), 8)
             check_text(rep, f"{lab}.terms[{t_i}].explanation", term.get("explanation"), "explainer.terms.explanation")
-        check_sources(rep, lab, ex.get("sources"), index, cache, need_fulltext=True)
+        if ex.get("deep_dive_prompt") is not None and not isinstance(ex.get("deep_dive_prompt"), str):
+            rep.err(f"{lab}.deep_dive_prompt: muss Text sein")
+        anchor = check_sources(rep, lab, ex.get("sources"), index, cache, need_fulltext=True)
+        if anchor:
+            anchors.append(anchor)
+    if len(explainers) == 3:
+        if "munich_eu" not in cats:
+            rep.err("explainers: mindestens eine Erklär-Story aus munich_eu")
+        if cats.count("world") > 1:
+            rep.err("explainers: höchstens eine Erklär-Story aus world")
 
     # profile (optional but encouraged)
     prof = draft.get("profile")
-    if prof:
-        if not prof.get("name"):
-            rep.err("profile.name: fehlt")
+    if prof is None:
+        rep.warn("profile: kein Startup-Profil heute")
+    else:
+        prof = as_dict(rep, "profile", prof)
+    if prof is not None:
+        check_label(rep, "profile.name", prof.get("name"), 8)
         if prof.get("category") not in CATEGORIES:
-            rep.err(f"profile.category: eins von {CATEGORIES}")
+            rep.err(f"profile.category: eins von {', '.join(CATEGORIES)}")
         for field in ("one_liner", "problem", "product", "customers_and_money", "why_now", "open_questions"):
             check_text(rep, f"profile.{field}", prof.get(field), f"profile.{field}")
         check_facts(rep, "profile", prof.get("facts"))
-        check_sources(rep, "profile", prof.get("sources"), index, cache, need_fulltext=True)
-    else:
-        rep.warn("profile: kein Startup-Profil heute")
-
-    # briefs
-    briefs = draft.get("briefs") or []
-    if not 5 <= len(briefs) <= 8:
-        rep.err(f"briefs: 5 bis 8 erwartet, gefunden {len(briefs)}")
-    for n, br in enumerate(briefs, 1):
-        lab = f"briefs[{n}]"
-        ids.add(br.get("id"))
-        if br.get("id") != f"b{n}":
-            rep.err(f"{lab}.id: muss 'b{n}' sein")
-        if br.get("category") not in CATEGORIES:
-            rep.err(f"{lab}.category: eins von {CATEGORIES}")
-        check_text(rep, f"{lab}.headline", br.get("headline"), "brief.headline")
-        check_text(rep, f"{lab}.text", br.get("text"), "brief.text")
-        check_sources(rep, lab, br.get("sources"), index, cache, need_fulltext=False)
-
-    if prof:
+        anchor = check_sources(rep, "profile", prof.get("sources"), index, cache, need_fulltext=True)
+        if anchor:
+            anchors.append(anchor)
         ids.add("p1")
 
+    # briefs
+    briefs = as_list(rep, "briefs", draft.get("briefs"))
+    if not 5 <= len(briefs) <= 8:
+        rep.err(f"briefs: 5 bis 8 erwartet, gefunden {len(briefs)}")
+    for i, br in enumerate(briefs):
+        want = f"b{i + 1}"
+        lab = f"briefs[{i}] ({want})"
+        br = as_dict(rep, lab, br)
+        if br is None:
+            continue
+        if br.get("id") != want:
+            rep.err(f"{lab}.id: muss '{want}' sein")
+        else:
+            ids.add(want)
+        if br.get("category") not in CATEGORIES:
+            rep.err(f"{lab}.category: eins von {', '.join(CATEGORIES)}")
+        check_text(rep, f"{lab}.headline", br.get("headline"), "brief.headline")
+        check_text(rep, f"{lab}.text", br.get("text"), "brief.text")
+        anchor = check_sources(rep, lab, br.get("sources"), index, cache, need_fulltext=False)
+        if anchor:
+            anchors.append(anchor)
+
+    allowed = ", ".join(sorted(ids))
+
     # 60 seconds
-    sixty = draft.get("in_60_seconds") or []
+    sixty = as_list(rep, "in_60_seconds", draft.get("in_60_seconds"))
     if not 3 <= len(sixty) <= 5:
         rep.err(f"in_60_seconds: 3 bis 5 Punkte erwartet, gefunden {len(sixty)}")
-    for n, pt in enumerate(sixty, 1):
-        check_text(rep, f"in_60_seconds[{n}].text", pt.get("text"), "in_60_seconds.text")
-        if pt.get("ref") and pt["ref"] not in ids:
-            rep.err(f"in_60_seconds[{n}].ref: '{pt['ref']}' gibt es nicht (erlaubt: {', '.join(sorted(i for i in ids if i))})")
+    for i, pt in enumerate(sixty):
+        pt = as_dict(rep, f"in_60_seconds[{i}]", pt)
+        if pt is None:
+            continue
+        check_text(rep, f"in_60_seconds[{i}].text", pt.get("text"), "in_60_seconds.text")
+        ref = pt.get("ref")
+        if ref is not None and (not isinstance(ref, str) or ref not in ids):
+            rep.err(f"in_60_seconds[{i}].ref: '{ref}' gibt es nicht (erlaubt: {allowed})")
 
     # idea
-    idea = draft.get("idea")
-    if not idea:
-        rep.err("idea: fehlt")
-    else:
-        if not idea.get("title"):
-            rep.err("idea.title: fehlt")
+    idea = as_dict(rep, "idea", draft.get("idea"))
+    if idea is not None:
+        check_label(rep, "idea.title", idea.get("title"), 12)
         for field in ("problem", "why_now", "first_test"):
             check_text(rep, f"idea.{field}", idea.get(field), f"idea.{field}")
-        for ref in idea.get("based_on") or []:
-            if ref not in ids:
-                rep.err(f"idea.based_on: '{ref}' gibt es nicht")
+        for ref in as_list(rep, "idea.based_on", idea.get("based_on"), required=False):
+            if not isinstance(ref, str) or ref not in ids:
+                rep.err(f"idea.based_on: '{ref}' gibt es nicht (erlaubt: {allowed})")
 
     # radar
-    radar = draft.get("radar") or []
-    if len(radar) > 6:
-        rep.err("radar: höchstens 6 Einträge")
-    for n, rd in enumerate(radar, 1):
-        if rd.get("source") not in index:
-            rep.err(f"radar[{n}].source: '{rd.get('source')}' ist keine ID aus dem Feed")
-        if not rd.get("title"):
-            rep.err(f"radar[{n}].title: fehlt")
-        check_text(rep, f"radar[{n}].one_liner", rd.get("one_liner"), "radar.one_liner")
+    radar = as_list(rep, "radar", draft.get("radar"))
+    if not 3 <= len(radar) <= 6:
+        rep.err(f"radar: 3 bis 6 Einträge erwartet, gefunden {len(radar)}")
+    for i, rd in enumerate(radar):
+        rd = as_dict(rep, f"radar[{i}]", rd)
+        if rd is None:
+            continue
+        src = rd.get("source")
+        if not isinstance(src, str) or src not in index:
+            rep.err(f"radar[{i}].source: '{src}' ist keine ID aus dem Feed")
+        check_label(rep, f"radar[{i}].title", rd.get("title"), 10)
+        check_text(rep, f"radar[{i}].one_liner", rd.get("one_liner"), "radar.one_liner")
 
-    # duplicates: the same source should not anchor two stories
-    anchors = [s.get("sources", [None])[0] for s in explainers + briefs if s.get("sources")]
-    dupes = {a for a in anchors if anchors.count(a) > 1}
+    # one story = one event: the same anchor source must not carry two stories
+    dupes = sorted({a for a in anchors if anchors.count(a) > 1})
     if dupes:
         rep.err(f"Dieselbe Hauptquelle in mehreren Stories: {', '.join(dupes)}. Eine Story = ein Ereignis.")
     return rep
+
+
+def safe_validate(draft, date: str) -> Report:
+    try:
+        return validate(draft, date)
+    except Exception as exc:  # last line of defence: never show a traceback to the agent
+        rep = Report()
+        rep.err(f"Entwurf hat eine unerwartete Struktur ({type(exc).__name__}: {exc}). Mit dem Schema in prompts/daily_briefing.md vergleichen.")
+        return rep
 
 
 # ----------------------------------------------------------------- compile
@@ -455,17 +534,25 @@ def cmd_check(date: str) -> int:
     draft = load_draft(date)
     if draft is None:
         return 1
-    rep = validate(draft, date)
+    rep = safe_validate(draft, date)
     print_report(rep)
     return 1 if rep.errors else 0
 
 
 def commit_and_push(paths: list[str], message: str, push: bool) -> int:
-    git("add", *paths)
-    if not git("diff", "--cached", "--quiet").returncode:
-        print("Git: keine Änderungen zu committen.")
+    """Commits exactly `paths` (nothing else that happens to be staged) and pushes."""
+    res = git("add", "--", *paths)
+    if res.returncode:
+        print(f"[FEHLER] git add: {res.stderr.strip() or res.stdout.strip()}")
+        return 2
+    changed = git("diff", "--cached", "--quiet", "--", *paths)
+    if changed.returncode not in (0, 1):
+        print(f"[FEHLER] git diff: {changed.stderr.strip()}")
+        return 2
+    if changed.returncode == 0:
+        print("Git: keine Änderungen an der Ausgabe, nichts zu committen.")
         return 0
-    res = git("commit", "-m", message)
+    res = git("commit", "-m", message, "--only", "--", *paths)
     if res.returncode:
         print(f"[FEHLER] git commit: {res.stderr.strip() or res.stdout.strip()}")
         return 2
@@ -475,7 +562,8 @@ def commit_and_push(paths: list[str], message: str, push: bool) -> int:
         return 0
     pull = git("pull", "--rebase", "--autostash")
     if pull.returncode:
-        print(f"[FEHLER] git pull --rebase: {pull.stderr.strip()}")
+        git("rebase", "--abort")  # leave the repo in a clean state for the next run
+        print(f"[FEHLER] git pull --rebase (abgebrochen, lokaler Commit bleibt erhalten): {pull.stderr.strip()}")
         return 2
     res = git("push")
     if res.returncode:
@@ -489,7 +577,7 @@ def cmd_publish(date: str, push: bool) -> int:
     draft = load_draft(date)
     if draft is None:
         return 1
-    rep = validate(draft, date)
+    rep = safe_validate(draft, date)
     print_report(rep)
     if rep.errors:
         return 1
@@ -508,6 +596,55 @@ def cmd_weekly_prepare() -> int:
     return prepare_weekly.main()
 
 
+def validate_weekly(w) -> list[str]:
+    """Structural checks so a malformed weekly can never break the site."""
+    if not isinstance(w, dict):
+        return ["muss ein JSON-Objekt {...} sein"]
+    errs: list[str] = []
+    if not isinstance(w.get("week_id"), str) or not re.fullmatch(r"\d{4}-W\d{2}", w["week_id"]):
+        errs.append("week_id: Format JJJJ-Wnn, z. B. 2026-W49")
+    for key in ("title", "subtitle"):
+        if not isinstance(w.get(key), str) or not w[key].strip():
+            errs.append(f"{key}: fehlt oder ist kein Text")
+    rt = w.get("reading_time_min")
+    if rt is not None and (not isinstance(rt, (int, float)) or isinstance(rt, bool) or rt <= 0):
+        errs.append("reading_time_min: positive Zahl")
+    synth = w.get("executive_synthesis")
+    if not isinstance(synth, list) or not synth or not all(isinstance(p, str) and p.strip() for p in synth):
+        errs.append("executive_synthesis: Liste mit mindestens einem Absatz (Text)")
+    for key in ("macro_shifts", "teardowns", "us_vs_eu_gaps", "startup_ideas", "deep_reads", "charts"):
+        val = w.get(key)
+        if val is None:
+            continue
+        if not isinstance(val, list) or not all(isinstance(x, dict) for x in val):
+            errs.append(f"{key}: muss eine Liste von Objekten sein")
+    for key in ("teardowns", "startup_ideas"):
+        if not w.get(key):
+            errs.append(f"{key}: fehlt oder ist leer")
+    for i, ch in enumerate(w.get("charts") or []):
+        if not isinstance(ch, dict):
+            continue
+        labels = ch.get("labels")
+        if not isinstance(labels, list) or not labels:
+            errs.append(f"charts[{i}].labels: nicht leere Liste")
+            continue
+        sets = ch.get("datasets")
+        if not isinstance(sets, list) or not sets:
+            errs.append(f"charts[{i}].datasets: nicht leere Liste")
+            continue
+        for j, ds in enumerate(sets):
+            data = ds.get("data") if isinstance(ds, dict) else None
+            if not isinstance(data, list) or len(data) != len(labels) or not all(
+                    isinstance(v, (int, float)) and not isinstance(v, bool) for v in data):
+                errs.append(f"charts[{i}].datasets[{j}].data: {len(labels)} Zahlen (eine pro Label)")
+    for key in ("teardowns", "deep_reads"):
+        for i, item in enumerate(w.get(key) or []):
+            url = item.get("url") if isinstance(item, dict) else None
+            if url is not None and not (isinstance(url, str) and url.startswith(("http://", "https://"))):
+                errs.append(f"{key}[{i}].url: muss mit https:// beginnen")
+    return errs
+
+
 def cmd_weekly_publish(week: str | None, push: bool) -> int:
     files = sorted(WEEKLY_DIR.glob("*.json"))
     path = WEEKLY_DIR / f"{week}.json" if week else (files[-1] if files else None)
@@ -519,10 +656,13 @@ def cmd_weekly_publish(week: str | None, push: bool) -> int:
     except json.JSONDecodeError as exc:
         print(f"[FEHLER] {path.name} ist kein gültiges JSON: {exc}")
         return 1
-    missing = [k for k in ("week_id", "title", "subtitle", "executive_synthesis", "teardowns", "startup_ideas") if not w.get(k)]
-    if missing:
-        print(f"[FEHLER] {path.name}: Pflichtfelder fehlen: {', '.join(missing)}")
+    errors = validate_weekly(w)
+    if errors:
+        for e in errors:
+            print(f"  [FEHLER]  {path.name}: {e}")
+        print(f"\n{len(errors)} Fehler. Datei korrigieren und erneut ausführen.")
         return 1
+    print("Weekly ist gültig.")
     update_index.main()
     return commit_and_push([f"docs/data/weekly/{path.name}", "docs/data/index.json"], f"Weekly deep dive {w['week_id']}", push)
 
@@ -536,16 +676,34 @@ def main(argv: list[str]) -> int:
     cmd, rest = argv[0], argv[1:]
     push = "--no-push" not in rest
     rest = [a for a in rest if a != "--no-push"]
-    date_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+    def date_arg(value: str | None) -> str | None:
+        """None -> today; a malformed date is an error instead of silently meaning today."""
+        if value is None:
+            return today()
+        try:
+            dt.date.fromisoformat(value)
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+                return value
+        except ValueError:
+            pass
+        print(f"[FEHLER] Ungültiges Datum '{value}', erwartet JJJJ-MM-TT (z. B. {today()}).")
+        return None
 
     if cmd == "prepare":
-        return cmd_prepare(rest[0] if rest else today())
+        date = date_arg(rest[0] if rest else None)
+        return cmd_prepare(date) if date else 1
     if cmd == "articles":
-        date = today()
+        date = date_arg(None)
         if "--date" in rest:
             i = rest.index("--date")
-            date = rest[i + 1]
+            if i + 1 >= len(rest):
+                print("[FEHLER] Nach --date fehlt das Datum.")
+                return 1
+            date = date_arg(rest[i + 1])
             rest = rest[:i] + rest[i + 2:]
+        if not date:
+            return 1
         full, brief = rest, []
         if "--brief" in rest:
             i = rest.index("--brief")
@@ -555,9 +713,11 @@ def main(argv: list[str]) -> int:
             return 1
         return cmd_articles(full, brief, date)
     if cmd == "check":
-        return cmd_check(rest[0] if rest and date_re.match(rest[0]) else today())
+        date = date_arg(rest[0] if rest else None)
+        return cmd_check(date) if date else 1
     if cmd == "publish":
-        return cmd_publish(rest[0] if rest and date_re.match(rest[0]) else today(), push)
+        date = date_arg(rest[0] if rest else None)
+        return cmd_publish(date, push) if date else 1
     if cmd == "weekly-prepare":
         return cmd_weekly_prepare()
     if cmd == "weekly-publish":

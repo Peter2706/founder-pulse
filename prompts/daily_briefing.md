@@ -103,10 +103,13 @@ Wortzahlen in Klammern sind Pflicht-Rahmen, `check` prüft sie.
 ```
 
 Regeln, die `check` außerdem prüft:
-- genau 3 `explainers` mit `id` e1, e2, e3; `briefs` mit `id` b1, b2, … in Reihenfolge; das Profil heißt intern `p1`.
+- genau 3 `explainers` mit `id` e1, e2, e3; mindestens eine davon `munich_eu`, höchstens eine `world`.
+- `briefs` mit `id` b1, b2, … in Reihenfolge; das Profil heißt intern `p1`.
 - `in_60_seconds`: 3 bis 5 Punkte; `ref` zeigt auf e1-e3, p1 oder b1-b8.
+- `radar`: 3 bis 6 Einträge. `based_on`, `terms`, `sources` sind immer Listen `[...]`.
 - Jede Erklär-Story und das Profil braucht mindestens eine Quelle mit erfolgreich geholtem Volltext.
-- Dieselbe Hauptquelle (erste ID in `sources`) darf nicht zwei Stories tragen.
+- Dieselbe Hauptquelle (erste ID in `sources`) darf nicht zwei Stories tragen, auch nicht Profil und Erklär-Story.
+- Fehlermeldungen nennen die Position im JSON ab 0 plus die erwartete ID, z. B. `explainers[0] (e1)`.
 
 ## Beispiel für einen guten `gist` und `who`
 
