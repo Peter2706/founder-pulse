@@ -90,6 +90,33 @@ def local_tag(tag: str) -> str:
     return tag.split("}", 1)[-1].lower() if "}" in tag else tag.lower()
 
 
+HREF_RE = re.compile(r"""href=["']?([^"' >]+)""", re.I)
+
+
+def normalize_url(url: str) -> str:
+    """Comparable form of a URL: no scheme, no www, no query/fragment, no trailing slash."""
+    parts = urllib.parse.urlsplit((url or "").strip())
+    host = parts.netloc.lower().removeprefix("www.")
+    return f"{host}{parts.path.rstrip('/')}".lower()
+
+
+def techmeme_original(desc_html: str, fallback: str) -> tuple[str, str]:
+    """Techmeme items link to techmeme.com permalinks; the original article is the first external link.
+    Returns (article_url, outlet_name)."""
+    article, outlet = fallback, ""
+    for href in HREF_RE.findall(html.unescape(desc_html or "")):
+        parsed = urllib.parse.urlsplit(href)
+        if not parsed.netloc or "techmeme.com" in parsed.netloc:
+            continue
+        if parsed.path.strip("/"):
+            if article == fallback:
+                article = href
+        elif not outlet:
+            m = re.search(r"""href=["']?""" + re.escape(href) + r"""["']?[^>]*>([^<]+)</a>""", desc_html, re.I)
+            outlet = clean_text(m.group(1), 40) if m else ""
+    return article, outlet
+
+
 def fetch_rss(source: dict, settings: dict, now_utc: dt.datetime) -> list[dict]:
     ua = settings["user_agent"]
     timeout = settings["request_timeout_sec"]
@@ -140,6 +167,17 @@ def fetch_rss(source: dict, settings: dict, now_utc: dt.datetime) -> list[dict]:
         title = clean_text(title, 200)
         if not title or not link:
             continue
+        outlet = ""
+        if source.get("type") == "techmeme":
+            link, outlet = techmeme_original(summary, link)
+            # Description reads "Author / Outlet: Headline  Lead paragraph"; keep only the lead.
+            text = clean_text(summary, 600)
+            text = text.split(":", 1)[1].strip() if ":" in text[:80] else text
+            # RSS titles end with "(Author/Outlet)"; the description repeats the headline without it.
+            base = re.sub(r"\s*\([^)]*\)\s*$", "", title)
+            if base and text.lower().startswith(base.lower()):
+                text = text[len(base):]
+            summary = re.sub(r"^[^A-Za-z0-9ÄÖÜäöü„\"]+", "", text)
 
         pub_dt = parse_date(pub_raw)
         if pub_dt and pub_dt < cutoff:
@@ -157,6 +195,7 @@ def fetch_rss(source: dict, settings: dict, now_utc: dt.datetime) -> list[dict]:
                 "summary": clean_text(summary, 240),
                 "score": None,
                 "comments": None,
+                **({"outlet": outlet} if outlet else {}),
             }
         )
         if len(items) >= limit:
@@ -284,7 +323,7 @@ def fetch_hf_papers(source: dict, settings: dict, now_utc: dt.datetime) -> list[
 def fetch_source(source: dict, settings: dict, now_utc: dt.datetime) -> tuple[str, list[dict], str | None]:
     stype = source["type"]
     try:
-        if stype == "rss":
+        if stype in ("rss", "techmeme"):
             res = fetch_rss(source, settings, now_utc)
         elif stype == "hn_api":
             res = fetch_hn(source, settings, now_utc)
@@ -338,20 +377,26 @@ JUNK_RE = re.compile(r"(nsfw|uncensored|18\+|porn|casino|betting|crack(ed)?\b|ke
 def display_source(item: dict) -> str:
     """Human-readable source name. HN items show the linked site, not 'Hacker News'."""
     sid = item.get("source_id", "")
+    if sid == "techmeme":
+        host = urllib.parse.urlparse(item.get("url", "")).netloc.lower().removeprefix("www.")
+        return item.get("outlet") or host or "Techmeme"
     if sid.startswith("hackernews"):
         host = urllib.parse.urlparse(item.get("url", "")).netloc.lower().removeprefix("www.")
         return host if host and host != "news.ycombinator.com" else "Hacker News"
     return re.sub(r"\s*\(.*?\)\s*$", "", item.get("source", "")).strip() or "Quelle"
 
 
-def feed_items(by_category: dict[str, list[dict]]) -> dict[str, list[dict]]:
-    """Drops junk and description-less repos, caps each category."""
+def feed_items(by_category: dict[str, list[dict]], exclude_urls: set[str] | None = None) -> dict[str, list[dict]]:
+    """Drops junk, description-less repos and stories already covered in recent issues; caps each category."""
+    exclude_urls = exclude_urls or set()
     out: dict[str, list[dict]] = {}
     for cat, items in by_category.items():
         kept = []
         for it in items:
             text = f"{it.get('title', '')} {it.get('summary', '')}"
             if JUNK_RE.search(text):
+                continue
+            if normalize_url(it.get("url", "")) in exclude_urls:
                 continue
             if it.get("source_id") == "github_trending" and GENERIC_SUMMARY_RE.match(it.get("summary") or ""):
                 continue
@@ -360,16 +405,26 @@ def feed_items(by_category: dict[str, list[dict]]) -> dict[str, list[dict]]:
     return out
 
 
-def write_compact_markdown(date_str: str, by_category: dict[str, list[dict]], stats: dict, out_path: Path) -> None:
-    """Token-saving feed: one line per item, referenced by ID (URLs are resolved later by daily.py)."""
-    feed = feed_items(by_category)
+def write_compact_markdown(date_str: str, by_category: dict[str, list[dict]], stats: dict, out_path: Path,
+                           recent: dict | None = None) -> None:
+    """Token-saving feed: one line per item, referenced by ID (URLs are resolved later by daily.py).
+    `recent` = {"lines": [...], "urls": set()} from the last issues: covered URLs are dropped from the feed."""
+    recent = recent or {"lines": [], "urls": set()}
+    feed = feed_items(by_category, recent["urls"])
     shown = sum(len(v) for v in feed.values())
+    hidden = sum(1 for items in by_category.values() for it in items
+                 if normalize_url(it.get("url", "")) in recent["urls"])
     lines = [
         f"# Feed {date_str} | {stats['sources_ok']}/{stats['sources_total']} Quellen | "
-        f"{stats['after_dedup']} Meldungen, davon {shown} gezeigt",
+        f"{stats['after_dedup']} Meldungen, davon {shown} gezeigt"
+        + (f", {hidden} schon berichtete ausgeblendet" if hidden > 0 else ""),
         "Format: ID | Quelle | Signal | Titel :: Kurzinfo",
         "",
     ]
+    if recent["lines"]:
+        lines.append("## Bereits berichtet (nicht wiederholen; echte Fortsetzung -> follow_up mit diesem Schlüssel)")
+        lines.extend(recent["lines"])
+        lines.append("")
     for cat in ("us_tech", "munich_eu", "economy", "world"):
         entries = feed.get(cat, [])
         lines.append(f"## {cat} ({CAT_LABELS[cat]}, {len(entries)})")
@@ -389,7 +444,7 @@ def write_compact_markdown(date_str: str, by_category: dict[str, list[dict]], st
     out_path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def main(date_arg: str | None = None) -> int:
+def main(date_arg: str | None = None, recent: dict | None = None) -> int:
     config = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
     settings = config["settings"]
     sources = config["sources"]
@@ -457,7 +512,7 @@ def main(date_arg: str | None = None) -> int:
         "by_category": by_category,
     }
     raw_json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    write_compact_markdown(date_str, by_category, stats, compact_md_path)
+    write_compact_markdown(date_str, by_category, stats, compact_md_path, recent)
 
     print(
         f"\nDone! {stats['sources_ok']}/{stats['sources_total']} sources OK | "

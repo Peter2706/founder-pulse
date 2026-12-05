@@ -294,6 +294,10 @@ main { outline: none; }
   font-size: clamp(26px, 3.4vw, 32px); line-height: 1.18; letter-spacing: -0.01em;
   text-wrap: balance; margin-bottom: var(--s4);
 }
+.follow-up { font-size: 15px; color: var(--ink-2); margin: calc(-1 * var(--s2)) 0 var(--s4); }
+.counterpoint { margin-top: var(--s5); padding: var(--s4) var(--s5); border: 1px dashed var(--line-strong); border-radius: var(--r); }
+.counterpoint h3 { margin-top: 0 !important; color: var(--ink-2) !important; font-size: 15px !important; }
+.counterpoint p:last-child { margin-bottom: 0; }
 .ex-gist { font-family: var(--font-serif); font-size: 20px; line-height: 1.5; color: var(--ink); margin-bottom: var(--s5); }
 .ex-gist strong { font-family: var(--font-sans); font-size: 17px; font-weight: 600; color: var(--accent); margin-right: 4px; }
 .explainer h3, .profile h3, .weekly-block h3 {

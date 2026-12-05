@@ -309,6 +309,7 @@ function explainerHtml(e, date) {
       <div class="ex-labels">${catLabel(e.category)}${e.kicker ? `<span class="ex-topic">${esc(e.kicker)}</span>` : ''}</div>
     </div>
     <h2 class="ex-title">${esc(e.headline)}</h2>
+    ${e.follow_up && /^\d{4}-\d{2}-\d{2}$/.test(e.follow_up.date || '') ? `<p class="follow-up">Fortsetzung von <a href="#/heute/${esc(e.follow_up.date)}">${esc(e.follow_up.headline)}</a> (${esc(shortDate(e.follow_up.date))})</p>` : ''}
     <p class="ex-gist"><strong>Kurz gesagt:</strong> ${esc(e.gist)}</p>
     <h3>Was ist passiert?</h3>
     ${paras(e.what_happened)}
@@ -322,6 +323,7 @@ function explainerHtml(e, date) {
     ${paras(e.backstory)}
     <h3>Warum ist das wichtig?</h3>
     ${paras(e.why_it_matters)}
+    ${e.counterpoint ? `<div class="counterpoint"><h3>Die Gegenposition</h3>${paras(e.counterpoint)}</div>` : ''}
     <div class="takeaway"><h3>${ICON.bulb}Was du daraus mitnehmen kannst</h3>${paras(e.takeaway)}</div>
     ${terms.length ? `<div class="terms"><h3>Begriffe kurz erklärt</h3><dl>${terms.map((t) => `<div><dt>${esc(t.term)}</dt><dd>${esc(t.explanation)}</dd></div>`).join('')}</dl></div>` : ''}
     <footer class="story-foot">${sourcesHtml(e.sources)}${actionsHtml(uid, { prompt: e.deep_dive_prompt })}</footer>

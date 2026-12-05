@@ -17,7 +17,7 @@ Läuft als Web-App auf GitHub Pages (Laptop, iPad, Handy): `https://peter2706.gi
 Alles Deterministische macht Python, das Modell wählt nur aus und schreibt. Das spart Tokens und verhindert erfundene Links.
 
 ```
-python collector/daily.py prepare            # 20 Feeds holen, kompakten Feed schreiben (~8k Tokens)
+python collector/daily.py prepare            # 21 Feeds holen, schon Berichtetes ausblenden, kompakten Feed schreiben (~9k Tokens)
 python collector/daily.py articles           # Volltexte der Auswahl aus data/drafts/DATUM.picks.json
 # Agent schreibt data/drafts/DATUM.json (Quellen als IDs)
 python collector/daily.py check              # prüft Längen, Quellen, Volltext-Beleg, Struktur

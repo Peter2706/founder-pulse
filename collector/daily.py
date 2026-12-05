@@ -69,6 +69,7 @@ LIMITS = {
     "explainer.why_it_matters": (45, 140),
     "explainer.takeaway": (25, 90),
     "explainer.terms.explanation": (6, 40),
+    "explainer.counterpoint": (15, 70),
     "profile.one_liner": (6, 30),
     "profile.problem": (35, 110),
     "profile.product": (35, 110),
@@ -120,10 +121,54 @@ def git(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
 
 
+RECENT_ISSUES = 4
+
+
+def recent_coverage(date: str, n: int = RECENT_ISSUES) -> dict:
+    """Stories of the last `n` published issues before `date` (never the same day, so re-running publish works).
+    Returns {"lines": feed lines, "urls": normalized source URLs, "keys": {"DATE/ID": {date, id, headline}}}."""
+    out = {"lines": [], "urls": set(), "keys": {}, "url_keys": {}}
+    if not DAILY_DIR.exists():
+        return out
+    files = sorted((p for p in DAILY_DIR.glob("*.json") if p.stem < date), reverse=True)[:n]
+    for path in files:
+        try:
+            issue = load_json(path)
+        except Exception:
+            continue
+        day = issue.get("date", path.stem)
+        if issue.get("schema") == 2:
+            stories = [(e.get("id"), e.get("headline"), e.get("sources")) for e in issue.get("explainers") or []]
+            prof = issue.get("profile")
+            if isinstance(prof, dict):
+                stories.append(("p1", f"Profil: {prof.get('name', '')}", prof.get("sources")))
+            stories += [(b.get("id"), b.get("headline"), b.get("sources")) for b in issue.get("briefs") or []]
+        else:  # schema 1
+            stories = []
+            for s in issue.get("stories") or []:
+                srcs = list(s.get("sources") or [])
+                if s.get("source_url"):
+                    srcs.insert(0, {"url": s["source_url"]})
+                stories.append((s.get("id"), s.get("headline"), srcs))
+        for sid, headline, srcs in stories:
+            if not sid or not headline:
+                continue
+            key = f"{day}/{sid}"
+            out["keys"][key] = {"date": day, "id": sid, "headline": headline}
+            out["lines"].append(f"{key} | {headline}")
+            for src in srcs or []:
+                if isinstance(src, dict) and src.get("url"):
+                    norm = fetch_daily.normalize_url(src["url"])
+                    out["urls"].add(norm)
+                    out["url_keys"].setdefault(norm, key)
+    return out
+
+
 # ----------------------------------------------------------------- prepare
 
 def cmd_prepare(date: str) -> int:
-    rc = fetch_daily.main(date)
+    recent = recent_coverage(date)
+    rc = fetch_daily.main(date, recent)
     feed = RAW_DIR / f"{date}.compact.md"
     if rc == 0 and feed.exists():
         size = feed.stat().st_size
@@ -310,8 +355,10 @@ def validate(draft, date: str) -> Report:
         return rep
     index = raw_index(date)
     cache = article_cache(date)
+    recent = recent_coverage(date)
     ids: set[str] = set()
     anchors: list[str] = []
+    counterpoints = 0
 
     if draft.get("date") != date:
         rep.err(f"date: muss '{date}' sein")
@@ -354,9 +401,21 @@ def validate(draft, date: str) -> Report:
             check_text(rep, f"{lab}.terms[{t_i}].explanation", term.get("explanation"), "explainer.terms.explanation")
         if ex.get("deep_dive_prompt") is not None and not isinstance(ex.get("deep_dive_prompt"), str):
             rep.err(f"{lab}.deep_dive_prompt: muss Text sein")
+        follow = ex.get("follow_up")
+        if follow is not None and (not isinstance(follow, str) or follow not in recent["keys"]):
+            rep.err(f"{lab}.follow_up: '{follow}' ist kein Schlüssel aus 'Bereits berichtet' (Format JJJJ-MM-TT/ID) oder null")
+        if ex.get("counterpoint") is not None:
+            counterpoints += 1
+            check_text(rep, f"{lab}.counterpoint", ex.get("counterpoint"), "explainer.counterpoint")
+            srcs = ex.get("sources") if isinstance(ex.get("sources"), list) else []
+            backed = [s for s in srcs if isinstance(s, str) and cache.get(s, {}).get("ok")]
+            if len(backed) < 2:
+                rep.err(f"{lab}.counterpoint: nur mit mindestens zwei geholten Quellen-Texten erlaubt, sonst null")
         anchor = check_sources(rep, lab, ex.get("sources"), index, cache, need_fulltext=True)
         if anchor:
             anchors.append(anchor)
+    if counterpoints > 1:
+        rep.err("counterpoint: höchstens eine Erklär-Story pro Ausgabe darf eine Gegenposition haben")
     if len(explainers) == 3:
         if "munich_eu" not in cats:
             rep.err("explainers: mindestens eine Erklär-Story aus munich_eu")
@@ -446,6 +505,11 @@ def validate(draft, date: str) -> Report:
     dupes = sorted({a for a in anchors if anchors.count(a) > 1})
     if dupes:
         rep.err(f"Dieselbe Hauptquelle in mehreren Stories: {', '.join(dupes)}. Eine Story = ein Ereignis.")
+    # no repeats across days: an anchor that was already a source in a recent issue is a re-run, not news
+    for a in sorted(set(anchors)):
+        key = recent["url_keys"].get(fetch_daily.normalize_url(index[a]["url"]))
+        if key:
+            rep.err(f"Hauptquelle {a} wurde schon berichtet ({key}: {recent['keys'][key]['headline'][:60]}). Andere Story wählen.")
     return rep
 
 
@@ -480,6 +544,7 @@ def clean_facts(facts) -> dict:
 
 def compile_draft(draft: dict, date: str) -> dict:
     index = raw_index(date)
+    recent = recent_coverage(date)
     stats = raw_stats(date)
     day = dt.date.fromisoformat(date)
 
@@ -492,6 +557,10 @@ def compile_draft(draft: dict, date: str) -> dict:
         e["terms"] = ex.get("terms") or []
         e["sources"] = resolve_sources(ex["sources"], index)
         e["deep_dive_prompt"] = ex.get("deep_dive_prompt") or ""
+        if ex.get("counterpoint"):
+            e["counterpoint"] = ex["counterpoint"]
+        if ex.get("follow_up") in recent["keys"]:
+            e["follow_up"] = recent["keys"][ex["follow_up"]]
         explainers.append(e)
 
     profile = None

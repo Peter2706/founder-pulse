@@ -25,6 +25,14 @@
       "min_score": 20
     },
     {
+      "id": "techmeme",
+      "name": "Techmeme",
+      "type": "techmeme",
+      "url": "https://www.techmeme.com/feed.xml",
+      "category": "us_tech",
+      "limit": 15
+    },
+    {
       "id": "github_trending",
       "name": "GitHub Trending",
       "type": "github_trending_api",
