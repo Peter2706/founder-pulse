@@ -18,7 +18,7 @@ Alles Deterministische macht Python, das Modell wählt nur aus und schreibt. Das
 
 ```
 python collector/daily.py prepare            # 20 Feeds holen, kompakten Feed schreiben (~8k Tokens)
-python collector/daily.py articles <IDs>     # Volltexte der gewählten Stories (Faktenbasis)
+python collector/daily.py articles           # Volltexte der Auswahl aus data/drafts/DATUM.picks.json
 # Agent schreibt data/drafts/DATUM.json (Quellen als IDs)
 python collector/daily.py check              # prüft Längen, Quellen, Volltext-Beleg, Struktur
 python collector/daily.py publish            # kompiliert docs/data/daily/DATUM.json, Index, git push

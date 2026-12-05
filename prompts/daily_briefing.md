@@ -15,10 +15,13 @@ Arbeitsordner: `c:\Users\elena\Antigravity\founder-pulse`. Datum = heute (YYYY-M
    - **1 Startup-Profil**: ein junges Unternehmen aus den Meldungen (Funding-Runde, Launch, Übernahme), am liebsten aus München/DACH/EU. Nicht dieselbe Firma wie in einer Erklär-Story.
    - **5 bis 8 Kurzmeldungen**: weitere relevante Ereignisse, gemischt über die Kategorien.
    - **3 bis 5 Fundstücke**: Tools, Repos oder Launches (GitHub, Show HN, Product Hunt).
-4. Hol die Volltexte: `python collector/daily.py articles <ID> <ID> <ID> <ID> --brief <ID> <ID> ...`
-   - Ohne `--brief`: die Haupt-ID jeder Erklär-Story und des Profils (max. 6, gern 1 bis 2 Ersatz-IDs dazu).
-   - Mit `--brief`: Kurzmeldungen, bei denen die Kurzinfo nicht verrät, wer die Firma ist (max. 6).
-5. Lies `data/raw/DATUM.articles.md`. **Steht bei einer Story `FEHLGESCHLAGEN`, schreib dazu keine Erklär-Story und kein Profil**, sondern nimm eine Ersatz-Story und hol deren Volltext.
+4. Speichere deine Auswahl in `data/drafts/DATUM.picks.json` und hol dann die Volltexte mit `python collector/daily.py articles` (ohne weitere Argumente):
+   ```json
+   { "full": ["ID", "ID", "ID", "ID"], "brief": ["ID", "ID"] }
+   ```
+   - `full`: die Haupt-ID jeder Erklär-Story und des Profils (max. 6, gern 1 bis 2 Ersatz-IDs dazu).
+   - `brief`: Kurzmeldungen, bei denen die Kurzinfo nicht verrät, wer die Firma ist (max. 6).
+5. Lies `data/raw/DATUM.articles.md`. **Steht bei einer Story `FEHLGESCHLAGEN`, schreib dazu keine Erklär-Story und kein Profil**, sondern nimm eine Ersatz-Story: ID in `picks.json` ergänzen und `python collector/daily.py articles` erneut ausführen (bereits geholte Texte bleiben erhalten).
 6. Schreib den Entwurf nach `data/drafts/DATUM.json` (Schema unten).
 7. `python collector/daily.py check`. Bei Fehlern: Entwurf korrigieren, erneut prüfen. Höchstens 4 Runden.
 8. `python collector/daily.py publish`. Das kompiliert die Ausgabe, aktualisiert den Index und pusht zu GitHub.

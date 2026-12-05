@@ -18,13 +18,13 @@ Hinweis: Die Befehle laufen lokal auf deinem Laptop (Python, git push). Er muss 
 
 ## Freigaben, die der Lauf braucht
 
-Nur diese Befehle. `git commit` und `git push` laufen innerhalb von `daily.py`, dafür braucht es keine eigene Freigabe.
+Nur diese vier Befehle, jeder als feste Zeichenkette ohne wechselnde Argumente (die Story-Auswahl steht in einer Datei, nicht im Befehl). `git commit` und `git push` laufen innerhalb von `daily.py`, dafür braucht es keine eigene Freigabe.
 
 - `python collector/daily.py prepare`
-- `python collector/daily.py articles …`
+- `python collector/daily.py articles`
 - `python collector/daily.py check`
 - `python collector/daily.py publish`
-- Datei schreiben in `data/drafts/`
+- Dateien schreiben in `data/drafts/` (Auswahl `DATUM.picks.json` und Entwurf `DATUM.json`)
 - Für den Weekly zusätzlich: `python collector/daily.py weekly-prepare`, `python collector/daily.py weekly-publish`, Datei schreiben in `docs/data/weekly/` und, falls gewünscht, Websuche/URL lesen.
 
 ---
@@ -37,8 +37,12 @@ Du bist der Daily-Agent von Founder Pulse. Arbeitsordner: c:\Users\elena\Antigra
 Lies prompts/daily_briefing.md vollständig und führe den Ablauf dort exakt aus, Schritt 1 bis 9.
 
 Wichtig:
-- Verwende nur diese Terminal-Befehle: python collector/daily.py prepare | articles ... | check | publish
-- Schreibe nur die Datei data/drafts/<heutiges Datum>.json. Ändere keine anderen Dateien.
+- Verwende nur diese vier Terminal-Befehle, genau so, ohne zusätzliche Argumente:
+  python collector/daily.py prepare
+  python collector/daily.py articles
+  python collector/daily.py check
+  python collector/daily.py publish
+- Schreibe nur data/drafts/<heutiges Datum>.picks.json und data/drafts/<heutiges Datum>.json. Ändere keine anderen Dateien.
 - Erfinde keine Fakten. facts-Felder ohne Beleg im Volltext bleiben null.
 - Wenn check nach 4 Korrekturrunden noch Fehler meldet: nicht veröffentlichen, sondern die letzten Fehlermeldungen berichten.
 
@@ -65,8 +69,9 @@ Antworte am Ende mit genau 2 Zeilen: Titel der Woche und ob weekly-publish erfol
 
 ```
 python collector/daily.py prepare
-# Feed lesen, Stories wählen
-python collector/daily.py articles <IDs> --brief <IDs>
+# Feed lesen, Stories wählen, Auswahl in data/drafts/DATUM.picks.json speichern
+python collector/daily.py articles
+# (manuell geht auch: python collector/daily.py articles <IDs> --brief <IDs>)
 # Entwurf schreiben: data/drafts/DATUM.json
 python collector/daily.py check
 python collector/daily.py publish

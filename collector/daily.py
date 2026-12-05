@@ -4,8 +4,9 @@ Founder Pulse: one command for every deterministic step of the daily run.
 The agent only selects stories and writes the draft; everything else happens here.
 
   python collector/daily.py prepare  [DATUM]            Feeds holen, kompakten Feed schreiben
+  python collector/daily.py articles [--date DATUM]     Volltexte für die Auswahl in data/drafts/DATUM.picks.json
   python collector/daily.py articles ID [ID ...] [--brief ID ...] [--date DATUM]
-                                                         Volltexte für gewählte Meldungen holen
+                                                         dasselbe mit IDs direkt (manuell)
   python collector/daily.py check    [DATUM]            Entwurf prüfen (ohne zu veröffentlichen)
   python collector/daily.py publish  [DATUM] [--no-push] Prüfen, kompilieren, Index, git commit + push
   python collector/daily.py weekly-prepare               7-Tage-Bündel für den Weekly
@@ -127,12 +128,39 @@ def cmd_prepare(date: str) -> int:
         size = feed.stat().st_size
         lines = sum(1 for ln in feed.read_text(encoding="utf-8").splitlines() if " | " in ln)
         print(f"\nFeed für den Agenten: {feed.relative_to(ROOT)}  ({lines} Meldungen, {size / 1024:.0f} KB, ~{size // 4:,} Tokens)")
-        print(f"Nächster Schritt: Feed lesen, 3 Erklär-Stories + 1 Profil wählen, dann\n"
-              f"  python collector/daily.py articles <ID> <ID> <ID> <ID> --brief <ID> ... --date {date}")
+        print(f"Nächster Schritt: Feed lesen, Stories wählen, Auswahl speichern in data/drafts/{date}.picks.json\n"
+              '  {"full": ["ID", ...], "brief": ["ID", ...]}\n'
+              "dann: python collector/daily.py articles")
     return rc
 
 
 # ----------------------------------------------------------------- articles
+
+def load_picks(date: str) -> tuple[list[str], list[str]] | None:
+    """Reads data/drafts/DATE.picks.json: {"full": [IDs], "brief": [IDs]}."""
+    path = DRAFT_DIR / f"{date}.picks.json"
+    if not path.exists():
+        print(f"[FEHLER] {path.relative_to(ROOT)} fehlt. Erst die Auswahl als "
+              '{"full": ["ID", ...], "brief": ["ID", ...]} dort speichern.')
+        return None
+    try:
+        picks = load_json(path)
+    except json.JSONDecodeError as exc:
+        print(f"[FEHLER] {path.relative_to(ROOT)} ist kein gültiges JSON: {exc}")
+        return None
+    if not isinstance(picks, dict):
+        print(f"[FEHLER] {path.relative_to(ROOT)} muss ein Objekt mit \"full\" und \"brief\" sein.")
+        return None
+    full, brief = picks.get("full", []), picks.get("brief", [])
+    if not isinstance(full, list) or not isinstance(brief, list) or not all(isinstance(i, str) for i in full + brief):
+        print(f"[FEHLER] {path.relative_to(ROOT)}: \"full\" und \"brief\" müssen Listen von IDs (Text) sein.")
+        return None
+    if not full and not brief:
+        print(f"[FEHLER] {path.relative_to(ROOT)}: keine IDs angegeben.")
+        return None
+    print(f"Auswahl aus {path.relative_to(ROOT)}: {len(full)} Volltexte, {len(brief)} Anrisse")
+    return full, brief
+
 
 def cmd_articles(ids: list[str], brief_ids: list[str], date: str) -> int:
     index = raw_index(date)
@@ -709,8 +737,11 @@ def main(argv: list[str]) -> int:
             i = rest.index("--brief")
             full, brief = rest[:i], rest[i + 1:]
         if not full and not brief:
-            print("[FEHLER] Mindestens eine ID angeben.")
-            return 1
+            # Automation mode: a constant command string; the picks come from a file the agent writes.
+            picks = load_picks(date)
+            if picks is None:
+                return 1
+            full, brief = picks
         return cmd_articles(full, brief, date)
     if cmd == "check":
         date = date_arg(rest[0] if rest else None)
