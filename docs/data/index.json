@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-06T11:21:17.911387+01:00",
+  "updated_at": "2026-12-06T18:07:40.186724+01:00",
   "latest_daily": "2026-12-06",
-  "latest_weekly": null,
+  "latest_weekly": "2026-W49",
   "daily": [
     {
       "date": "2026-12-06",
@@ -31,5 +31,13 @@
       "path": "data/daily/2026-12-03.json"
     }
   ],
-  "weekly": []
+  "weekly": [
+    {
+      "week_id": "2026-W49",
+      "date_range": "03. Dez – 06. Dez 2026",
+      "title": "Krypto-Schock, Nvidia-Krise und Münchens DeepTech-Rekord: Die KI-Ökonomie stößt an physische und rechtliche Grenzen",
+      "reading_time_min": 45,
+      "path": "data/weekly/2026-W49.json"
+    }
+  ]
 }
