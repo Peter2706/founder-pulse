@@ -1,0 +1,296 @@
+{
+  "schema": 2,
+  "date": "2026-12-06",
+  "weekday_de": "Sonntag",
+  "generated_at": "2026-12-06T11:21:17+01:00",
+  "reading_time_min": 10,
+  "word_count": 1934,
+  "stats": {
+    "sources_ok": 21,
+    "sources_total": 21,
+    "items": 170
+  },
+  "headline_of_day": "OpenAI und Anthropic geben bei Krypto-Lücken Entwarnung, während Mercedes ein Sparpaket schnürt und China Rechenzentren hochzieht.",
+  "in_60_seconds": [
+    {
+      "text": "OpenAI und Anthropic bestätigen Schwachstellen in gängigen Internet-Verschlüsselungsverfahren, sehen darin aber keine akute Gefahr für die Öffentlichkeit.",
+      "ref": "e1"
+    },
+    {
+      "text": "Mercedes-Benz und der Betriebsrat einigen sich auf eine 37,5-Stunden-Woche ohne Lohnausgleich und sichern im Gegenzug alle deutschen Werke bis 2031 ab.",
+      "ref": "e2"
+    },
+    {
+      "text": "China baut in der Inneren Mongolei Rechenzentren mit 12,5 Gigawatt Leistung, um US-Chip-Beschränkungen durch billigen Strom aus Wind und Solar auszugleichen.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Startup Helmit analysiert Chatverläufe mit KI auf digitale Gewalt und arbeitet an einer Seed-Runde über drei Millionen Euro.",
+      "ref": "p1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "us_tech",
+      "kicker": "Kryptografie & KI",
+      "headline": "OpenAI und Anthropic stufen gefundene Krypto-Schwachstellen als nicht akut ein",
+      "gist": "Die US-KI-Unternehmen OpenAI und Anthropic haben nach Warnungen von Sicherheitsbehörden gemeinsam erklärt, dass ihre neu entdeckten Schwachstellen in Internet-Verschlüsselungen keine unmittelbare Gefahr darstellen. Für Gründer und Entwickler bleibt der zügige Umstieg auf neue Verschlüsselungsstandards dennoch ein dringendes Infrastrukturthema.",
+      "what_happened": "Die beiden führenden KI-Entwickler OpenAI und Anthropic haben eine gemeinsame Stellungnahme zu jüngsten Kryptografie-Funden ihrer Forschungsteams veröffentlicht. Demnach stießen Forscher beider Unternehmen unabhängig voneinander beim Testen noch unveröffentlichter KI-Modelle auf Schwachstellen in mathematischen Grundlagen bestehender Internet-Verschlüsselung. Diese Schwächen seien jedoch schon immer in der Mathematik angelegt gewesen und stellten laut den Unternehmen keine akute Bedrohung für die Öffentlichkeit dar. Dennoch haben beide Firmen den Zugang zu den Ergebnissen eingeschränkt, die Sicherheit ihrer leistungsfähigsten Modelle verschärft und weder Methoden noch genaue Zeitpunkte der Entdeckung veröffentlicht. Zuvor hatten die US-Sicherheitsbehörde NSA und weitere Behörden vor Fortschritten bei leistungsstarken KI-Modellen gewarnt, die ein schnelleres Umrüsten auf Post-Quanten-Kryptografie nötig machten. Kurz darauf hatte eine Spekulationswelle auf der Plattform X über angeblich geknackte RSA- und Elliptic-Curve-Verfahren einen breiten Ausverkauf bei Bitcoin und anderen Kryptowährungen ausgelöst.",
+      "backstory": "Auslöser der Debatte war eine Mitteilung der US-Sicherheitsbehörde NSA Anfang der Woche. Sie wies darauf hin, dass neue KI-Modelle komplexe, bislang ungelöste mathematische Probleme lösen könnten, was langfristig Auswirkungen auf digitale Sicherheitssysteme habe. Zwar betonte die Behörde, es gebe keine unmittelbare Gefahr, rief Industrie und Regierung aber zu einem raschen Umbau der digitalen Infrastruktur auf. Neun große Tech-Konzerne, darunter Amazon, Apple, Google, Meta, Microsoft, OpenAI und Anthropic, unterstützten diesen Aufruf öffentlich. Zusätzliche Unruhe schürte Matthew Prince, Chef des Internet-Infrastrukturanbieters Cloudflare, mit Beiträgen auf X, in denen er pauschal vor Risiken für RSA und Elliptische-Kurven-Kryptografie warnte. Während Soziologin Zeynep Tufekci die Panik als überzogen kritisierte, fordert sie dennoch klare Haftungsregeln und Standards.",
+      "why_it_matters": "Die gemeinsame Erklärung beruhigt zunächst die akute Sorge vor sofort geknackten Passwörtern, Bankverbindungen oder Blockchains. Gleichzeitig unterstreicht sie einen grundlegenden Wandel: KI-Modelle werden selbst zu Werkzeugen, die tief in der Mathematik liegende Schwachstellen aufspüren können. OpenAI und Anthropic betonen deshalb, dass der Wechsel auf Post-Quanten-Kryptografie beschleunigt werden muss, weil diese neuen Standards auf anderen mathematischen Prinzipien beruhen und die gefundenen Schwächen nicht teilen. Zudem verweisen die Unternehmen auf die Kryptografin Shafi Goldwasser, wonach ein Bremsen legitimer Forschung Angreifer ohnehin nicht von eigenen Entdeckungen abhalten würde. Für Software-Anbieter weltweit bedeutet das, dass veraltete Verschlüsselungsverfahren früher als gedacht ersetzt werden müssen.",
+      "takeaway": "Wer heute Software, APIs oder sicherheitskritische Produkte baut, sollte kryptografische Verfahren nicht fest im Code verankern, sondern austauschbar halten. So lässt sich bei Bedarf schnell auf Post-Quanten-Standards umstellen, ohne später die gesamte Architektur neu schreiben zu müssen.",
+      "who": {
+        "name": "OpenAI und Anthropic",
+        "description": "Zwei führende US-Unternehmen für Künstliche Intelligenz, die große Sprach- und Denkmodelle entwickeln und zu den wichtigsten Treibern der globalen KI-Forschung zählen.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Post-Quanten-Kryptografie",
+          "explanation": "Neue Verschlüsselungsverfahren, die auf anderen mathematischen Problemen basieren und dadurch sowohl gegen Quantencomputer als auch gegen neu entdeckte klassische Schwächen widerstandsfähiger sind."
+        },
+        {
+          "term": "RSA und Elliptische-Kurven-Kryptografie",
+          "explanation": "Weit verbreitete mathematische Verfahren, die heute den Großteil des verschlüsselten Internetverkehrs, digitaler Signaturen und vieler Kryptowährungen absichern."
+        }
+      ],
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
+        },
+        {
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        }
+      ],
+      "deep_dive_prompt": "Welche konkreten Migrationspfade empfiehlt das US-Standardisierungsinstitut NIST aktuell für den Umstieg von RSA und ECDSA auf Post-Quanten-Kryptografie in Webanwendungen und Cloud-Infrastrukturen?",
+      "follow_up": {
+        "date": "2026-12-03",
+        "id": "s1",
+        "headline": "NSA, OpenAI & Anthropic fordern sofortigen Umstieg auf Post-Quanten-Kryptografie — Bitcoin stürzt um 11 % ab"
+      }
+    },
+    {
+      "id": "e2",
+      "category": "munich_eu",
+      "kicker": "Industrie & Tarif",
+      "headline": "Mercedes sichert deutsche Werke durch längere Arbeitszeiten und sieben Milliarden Euro Investitionen",
+      "gist": "Mercedes-Benz und der Betriebsrat haben sich nach monatelangem Konflikt auf ein Sparpaket geeinigt, das Werksschließungen in Deutschland bis Ende 2031 ausschließt. Die Einigung zeigt, wie deutsche Industriekonzerne über flexible Tarifverträge versuchen, Standortkosten zu senken und Handlungsdruck auf Konkurrenten wie Volkswagen aufzubauen.",
+      "what_happened": "Der Stuttgarter Autobauer Mercedes-Benz und die Arbeitnehmervertretung haben sich auf ein umfassendes Sparpaket verständigt, das noch von den zuständigen Gremien bestätigt werden muss. Im Kern bleiben alle deutschen Produktionsstandorte erhalten, und der Konzern sagt Investitionen von mehr als sieben Milliarden Euro in seine deutschen Aufbau- und Komponentenwerke zu. Im Gegenzug verzichten die Beschäftigten auf die in der deutschen Autoindustrie übliche 35-Stunden-Woche und arbeiten künftig 37,5 Stunden pro Woche ohne Lohnausgleich. Zudem sinkt das tarifliche Zusatzgeld ab 2027 anteilig, und ein weiterer tariflicher Zusatzbetrag entfällt komplett. Die Vereinbarung gilt längstens bis Ende 2031. Sowohl Gesamtbetriebsratschef Ergun Lümali als auch Personalvorständin Britta Seeger bezeichneten den Kompromiss als schwierigen, aber notwendigen Schritt zum Erhalt der deutschen Arbeitsplätze.",
+      "backstory": "Die Verhandlungen liefen seit Ende Juni und waren von scharfen Konflikten geprägt. Auslöser war eine Forderung von Aufsichtsratschef Martin Brudermüller nach einer Rückkehr zur 40-Stunden-Woche. Mitte November erhöhte der Vorstand den Druck erheblich, stoppte weitere Standortinvestitionen und drohte über Produktionsvorstand Michael Schiebe mit der Schließung zweier Werke. Wirtschaftlich steht Mercedes unter Zugzwang: Im dritten Quartal brach der Absatz im wichtigen Markt China um 31 Prozent ein, insgesamt gingen die Auslieferungen um acht Prozent auf 407.200 Pkw zurück. Hinzu kommen Belastungen durch US-Zölle. Möglich wurde der Kompromiss durch den Ende November geschlossenen Tarifvertrag „Investition und Beschäftigung“ der Metall- und Elektroindustrie, der befristete Abweichungen bis zu acht Prozent erlaubt.",
+      "why_it_matters": "Das Abkommen gilt als wichtiger Testfall für die Wettbewerbsfähigkeit des Industriestandorts Deutschland. Erstmals nutzt ein großer Autokonzern den neuen Tarifspielraum, um Arbeitskosten ohne Werksschließungen zu senken und im Gegenzug Milliardeninvestitionen zuzusichern. Branchenexperte Ferdinand Dudenhöffer sieht darin ein klares Signal an Wettbewerber wie Volkswagen, ebenfalls zu konstruktiven Lösungen zu kommen, um kostspielige Streiks zu vermeiden. Gleichzeitig bleibt die Lage für Mercedes angespannt, da der strukturelle Personalabbau weitergeht und die Absatzschwäche in China sowie US-Zölle das Geschäft weiter belasten.",
+      "takeaway": "Für B2B-Gründer in Deutschland zeigt der Fall, unter welchem Kostendruck etablierte Industrieunternehmen stehen. Software- oder Automatisierungslösungen, die messbar Produktions- oder Verwaltungskosten senken, treffen in dieser Phase auf offene Ohren bei Entscheidern.",
+      "who": {
+        "name": "Mercedes-Benz",
+        "description": "Ein traditionsreicher deutscher Automobilhersteller, der weltweit Pkw und Nutzfahrzeuge produziert und zuletzt unter sinkenden Absätzen und Gewinnen litt.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "TV Invest (Tarifvertrag Investition und Beschäftigung)",
+          "explanation": "Eine neue Regelung in der Metall- und Elektroindustrie, die Unternehmen in schwieriger Lage befristete Abweichungen vom Tarifstandard erlaubt, wenn sie im Gegenzug Standorte und Beschäftigung sichern."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/mobilitaet/mercedes-einigt-sich-mit-arbeitnehmern-auf-sparpaket-a-978b2fdf-c51f-4f66-b4d4-47ef2d5f7787#ref=rss"
+        },
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/deutschland/frieden-auf-zeit-mercedes-werke-gesichert-was-das-fuer-beschaeftigte-bedeutet/100275421.html"
+        }
+      ],
+      "deep_dive_prompt": "Wie funktioniert der neue Tarifvertrag TV Invest in der deutschen Metall- und Elektroindustrie im Detail und welche Auswirkungen hat der Mercedes-Abschluss auf die laufenden Verhandlungen bei Volkswagen?"
+    },
+    {
+      "id": "e3",
+      "category": "world",
+      "kicker": "KI-Infrastruktur",
+      "headline": "China baut in der Inneren Mongolei gigantische KI-Rechenzentren mit billigem Ökostrom",
+      "gist": "In der nordchinesischen Stadt Ulanqab entstehen mehr als hundert neue Rechenzentren mit einer geplanten Gesamtleistung von 12,5 Gigawatt. Peking nutzt günstige Wind- und Solarenergie als strategischen Vorteil, um trotz US-Chip-Exportbeschränkungen im globalen KI-Wettlauf mitzuhalten.",
+      "what_happened": "Rund 300 Kilometer nördlich von Peking erlebt die Stadt Ulanqab in der Inneren Mongolei einen beispiellosen Bauboom für KI-Infrastruktur. Mehr als einhundert Rechenzentren sind dort bereits genehmigt, Dutzende befinden sich im Bau, mit einer geplanten Gesamtkapazität von 12,5 Gigawatt, was etwa der Leistung von zwölf Atomkraftwerken entspricht. Tech-Konzerne wie Huawei, Alibaba und Apple siedeln dort Rechenleistung an. Ein zentraler Akteur ist der chinesische Windkraftanlagen-Hersteller Envision, der vor Ort Rechenzentren mit bis zu drei Gigawatt Leistung baut und vermietet. Über ein eigenes Umspannwerk soll Strom künftig direkt aus eigenen Windparks in die Serverhallen fließen. Laut Envision-Gründer Zhang Lei liegen die Baukosten für ein KI-Rechenzentrum in Ulanqab bei nur einem Fünftel der Kosten eines vergleichbaren Projekts in den USA.",
+      "backstory": "Ulanqab am Rand der Wüste Gobi war lange landwirtschaftlich geprägt, bietet heute aber ideale Bedingungen für Serverfarmen. Eine Jahresdurchschnittstemperatur von rund fünf Grad senkt den Strom- und Wasserbedarf für die Kühlung erheblich. Zudem fördert die Lokalregierung den Boom mit finanziellen Zuschüssen, Vorrang beim Landkauf und besonders günstigen Stromtarifen. Dahinter steht Pekings Strategie „East Data, West Computing“: Rechenleistung soll gezielt dort aufgebaut werden, wo reichlich Wind- und Sonnenenergie vorhanden ist. Laut Ministerpräsident Li Qiang werden Rechenkapazitäten und Stromversorgung inzwischen staatlich koordiniert zusammen geplant. Die Internationale Energieagentur erwartet, dass sich der Strombedarf chinesischer Rechenzentren bis 2030 mehr als verdoppelt.",
+      "why_it_matters": "Während die USA beim Zugang zu den modernsten KI-Chips über Exportkontrollen am längeren Hebel sitzen, spielt China konsequent seine Stärke beim Energieausbau aus. Anders als in Europa oder den USA hat China über Jahrzehnte massiv in Stromnetze investiert, sodass heute enorme Mengen erneuerbarer Energie verfügbar sind. Allerdings weisen Forscher auch auf Schwachstellen hin: Noch liegt der Kohleanteil am chinesischen Strom bei knapp unter 50 Prozent, und viel Solar- und Windstrom geht ungenutzt verloren. Zudem warnen Institute wie das Australian Strategic Policy Institute vor Überkapazitäten und Fehlinvestitionen, da die Rechenzentren im dünn besiedelten Westen entstehen, während der wirtschaftliche Bedarf vor allem in den Metropolen im Osten liegt.",
+      "takeaway": "Rechenleistung wird zunehmend durch Energiepreise und Netzkapazitäten bestimmt, nicht nur durch Chips. Wer KI-Anwendungen entwickelt, sollte Rechenkosten als zentralen Wettbewerbsfaktor einplanen und prüfen, wie effizient Modelle pro Aufgabe arbeiten.",
+      "who": {
+        "name": "Envision und die chinesische Zentralregierung",
+        "description": "Envision ist einer der weltweit größten Hersteller von Windkraftanlagen und baut in Ulanqab eigene Rechenzentren, unterstützt von der staatlichen Industriepolitik Pekings.",
+        "facts": {
+          "founders": "Zhang Lei (Envision)",
+          "business_model": "Bau und Vermietung von Rechenzentren mit direkter Windstrom-Anbindung"
+        }
+      },
+      "terms": [
+        {
+          "term": "Gigawatt",
+          "explanation": "Eine Maßeinheit für elektrische Leistung, die einer Milliarde Watt entspricht; 12,5 Gigawatt entsprechen laut Bericht in etwa der Leistung von zwölf Atomkraftwerken."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/rechenzentren-ki-china-energieversorgung-100.html"
+        }
+      ],
+      "deep_dive_prompt": "Wie wirkt sich Chinas Strategie 'East Data, West Computing' auf die globalen Trainingskosten von KI-Modellen im Vergleich zu US-amerikanischen und europäischen Rechenzentren aus?"
+    }
+  ],
+  "profile": {
+    "name": "Helmit",
+    "one_liner": "Ein Münchner Startup entwickelt eine KI-Software, die Kinder und Jugendliche vor Cybermobbing und digitaler Gewalt schützt.",
+    "category": "munich_eu",
+    "problem": "Digitale Gewalt wie Cybermobbing, Cybergrooming oder Inhalte, die Essstörungen begünstigen, gehört für Kinder und Jugendliche zum Alltag, bleibt aber für Eltern meist unsichtbar. Herkömmliche Jugendschutz-Tools setzen lediglich auf starre Bildschirmzeitlimits oder das Blockieren ganzer Apps, erkennen aber gefährliche Situationen in laufenden Chats nicht.",
+    "product": "Helmit trainiert eigene KI-Algorithmen, die sowohl konsumierte Inhalte als auch Chatverläufe automatisch auf Risiken und Warnsignale prüfen. Erkennt die Software kritische Muster, informiert sie Eltern per Push-Nachricht. In ernsten Fällen vermittelt die Plattform zudem Kontakte zu Organisationen für psychologische oder rechtliche Hilfe. Nach eigenen Angaben hat das System bereits über 1.000 Fälle erkannt.",
+    "customers_and_money": "Im Endkundengeschäft zahlen Eltern ein Abonnement von zehn Euro im Monat oder 100 Euro im Jahr. Parallel baut Helmit ein B2B-Geschäft auf und verhandelt mit Telekommunikationsunternehmen, Versicherungen und Banken als Vertriebspartner. Rückenwind liefert ein Gewinn bei der Frankfurter Sprungfeder inklusive 100.000 Euro Marketingbudget.",
+    "why_now": "Durch generative KI und automatisierte Betrugsmaschen wird es im Netz immer schwerer zu erkennen, welche Kontakte und Inhalte echt sind. Gleichzeitig wächst das gesellschaftliche Bewusstsein für Online-Sicherheit, was Helmit laut eigenen Angaben binnen sechs Monaten über 150.000 Social-Media-Follower eingebracht hat.",
+    "open_questions": "Die geplante Seed-Finanzierungsrunde über drei Millionen Euro ist noch nicht abgeschlossen. Zudem muss das junge Team beweisen, dass die geplante Ausweitung auf den Betrugsschutz für Senioren und der anspruchsvolle B2B-Vertrieb über Großkonzerne parallel zum Konsumentengeschäft gelingen.",
+    "id": "p1",
+    "facts": {
+      "hq": "München",
+      "founders": "u. a. Leonardo Benini",
+      "funding": "3 Mio. € Seed-Runde geplant; 100.000 € Preisgeld",
+      "business_model": "Abo-Modell (10 Euro/Monat oder 100 Euro/Jahr) und B2B-Vertrieb"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/helmit-interview-slush-2026"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "us_tech",
+      "headline": "YouTube streicht komplett KI-generierte Musik aus den Abo-Auszahlungen",
+      "text": "Die Video- und Musikplattform YouTube schließt Songs, die vollständig von Künstlicher Intelligenz erzeugt wurden, künftig von der Beteiligung an den Einnahmen aus Musikabonnements aus. Musik mit einzelnen KI-Elementen bleibt hingegen vergütungsfähig, ebenso wie Werbeeinnahmen auf den Kanälen. Zudem führt YouTube ein Werkzeug ein, mit dem Künstler KI-Simulationen ihrer eigenen Stimme aufspüren und deren Löschung beantragen können.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
+        },
+        {
+          "name": "t3n Tech & Startups",
+          "url": "https://t3n.de/news/ki-musik-auf-youtube-wie-die-video-plattform-kuenstler-und-nutzer-besser-schuetzen-will-1777167/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "economy",
+      "headline": "Nvidia verschiebt Quartalsbericht nach Affäre um Firmenchef Jensen Huang",
+      "text": "Der US-Chiphersteller Nvidia verschiebt die Veröffentlichung seines ausführlichen Quartalsberichts und verweist auf wesentliche Schwächen bei internen Finanzkontrollen. Hintergrund sind Ermittlungen zu einer möglichen Interessenkollision durch eine Affäre von Konzernchef Jensen Huang mit einer Managerin des Kunden Megaspeed sowie zu Lieferungen nach Taiwan. Nach Bekanntwerden der Verzögerung fiel die Nvidia-Aktie am Freitag um fast acht Prozent.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/tech/nvidia-muss-nach-affaere-um-ceo-jensen-huang-quartalsbericht-verschieben-a-f2692415-0154-49f0-a6a5-fd925d07c5fc#ref=rss"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "world",
+      "headline": "Meta entfernt über 1,5 Millionen Konten wegen Social-Media-Verbot in Australien",
+      "text": "Im ersten Jahr des australischen Social-Media-Verbots für unter 16-Jährige hat der US-Konzern Meta nach eigenen Angaben mehr als eine Million Instagram- und 477.000 Facebook-Konten gelöscht. Die Plattformen nutzen dabei zunehmend KI-Systeme, um Neuregistrierungen Minderjähriger zu verhindern. Die australische Kommunikationsministerin Anika Wells forderte dennoch strengere Maßnahmen, da die Aufsichtsbehörde eSafety weiterhin gegen mehrere Netzwerke ermittelt.",
+      "sources": [
+        {
+          "name": "The Guardian World",
+          "url": "https://www.theguardian.com/australia-news/2026/dec/06/more-than-15m-meta-accounts-removed-in-first-year-of-under-16s-social-media-ban-company-says"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "economy",
+      "headline": "Bitcoin fällt unter 41.000 Dollar nach Debatte über KI-Angriffe auf Verschlüsselung",
+      "text": "Der Kurs der Kryptowährung Bitcoin ist am Samstag zeitweise unter 41.000 Dollar gefallen und hat damit innerhalb eines Monats rund die Hälfte seines Wertes verloren. Auslöser waren Warnungen von US-Sicherheitsbehörden und Tech-Konzernen, dass leistungsfähige KI-Modelle langfristig bestehende Verschlüsselungsverfahren gefährden könnten. Da das Bitcoin-Netzwerk dezentral organisiert ist, gelten notwendige Sicherheits-Upgrades als besonders langwierig.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html"
+        },
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/finanzen/boerse/bitcoin-beschleunigt-absturz-binance-kuendigt-gegenwehr-an-a-b7ad0807-b981-4f16-b8df-e5a9c379e914#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "munich_eu",
+      "headline": "Münchner Startup Nexpaper optimiert Papierfabriken ohne neue Sensoren",
+      "text": "Das Münchner Software-Startup Nexpaper hilft Papierherstellern, Qualitätsabweichungen in der Produktion vorherzusagen, bevor langwierige Laborergebnisse vorliegen. Die Gründer nutzen dafür ausschließlich vorhandene Maschinendaten und geben den Bedienern konkrete Handlungsempfehlungen gegen Ausschuss und hohe Energiekosten. Bisher finanziert sich das junge Unternehmen über das EXIST-Gründungsstipendium sowie erste Kundenaufträge.",
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/nexpaper-7-fragen"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "munich_eu",
+      "headline": "Tech Zity eröffnet großen Technologie-Campus in Vilnius",
+      "text": "Das litauische Unternehmen Tech Zity hat in Vilnius einen neuen Technologie-Campus eröffnet, den es als größten seiner Art in Europa bezeichnet und als Alternative zum Pariser Standort Station F positioniert. In der ersten Ausbaustufe flossen 60 Millionen Euro von insgesamt geplanten 125 Millionen Euro in das Projekt.",
+      "sources": [
+        {
+          "name": "EU-Startups",
+          "url": "https://www.eu-startups.com/2026/12/vilnius-opens-e125-million-tech-zity-campus-taking-aim-at-paris-station-f/"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Krypto-Agilitäts-Scanner für Software-Teams",
+    "problem": "Viele Startups und mittelständische Software-Firmen wissen nicht genau, an welchen Stellen in ihrem Code, in APIs oder in genutzten Bibliotheken veraltete Verschlüsselungsverfahren wie RSA fest verdrahtet sind. Bei neuen Sicherheitswarnungen fehlt ein schneller Überblick über den eigenen Handlungsbedarf.",
+    "why_now": "Durch die aktuelle Warnung der US-Sicherheitsbehörden und die Bestätigung mathematischer Schwachstellen durch OpenAI und Anthropic rückt der Umstieg auf Post-Quanten-Kryptografie für Unternehmen plötzlich ganz oben auf die Agenda.",
+    "first_test": "Baue diese Woche ein kleines Kommandozeilen-Werkzeug, das GitHub-Repositories nach gängigen RSA- und ECDSA-Aufrufen durchsucht, und biete zehn Münchner CTOs aus dem eigenen Netzwerk einen kostenlosen Prüfbericht an.",
+    "based_on": [
+      "e1",
+      "b4"
+    ]
+  },
+  "radar": [
+    {
+      "title": "wrong-nebula/forma",
+      "one_liner": "Eine schlanke Rust-Alternative zu Headless Blender, die speziell für KI-Agenten mit 3D-Engine, Kommandozeile und MCP-Server entwickelt wurde.",
+      "url": "https://github.com/wrong-nebula/forma",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "luka0x12/Lyra",
+      "one_liner": "Ein offenes Sprachmodell mit 326 Millionen Parametern samt Trainings-Pipeline, das auf einer einzelnen RTX-3060-Ti-Grafikkarte trainiert wurde.",
+      "url": "https://github.com/luka0x12/Lyra",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Post-quantum secure boot for ESP32 and Pico 2",
+      "one_liner": "Ein Open-Source-Projekt, das quantensichere Boot-Verfahren auf die weit verbreiteten Mikrocontroller ESP32 und Raspberry Pi Pico 2 bringt.",
+      "url": "https://github.com/microtun/microtun-boot",
+      "via": "Show HN"
+    },
+    {
+      "title": "Ibex",
+      "one_liner": "Eine schnelle C++-Ausführungs-Engine als Alternative für die Python-Datenbibliothek Polars mit eigener Abfragesprache.",
+      "url": "https://ibexlang.org/polars.html",
+      "via": "Show HN"
+    },
+    {
+      "title": "Spyfolio",
+      "one_liner": "Ein Werkzeug zur Wettbewerbsbeobachtung für SaaS-Anbieter, das alle 48 Stunden automatische Updates per E-Mail verschickt.",
+      "url": "https://www.producthunt.com/products/spyfolio",
+      "via": "Product Hunt"
+    }
+  ]
+}

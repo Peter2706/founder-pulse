@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-04T18:10:32.642027+01:00",
-  "latest_daily": "2026-12-04",
+  "updated_at": "2026-12-06T11:21:17.911387+01:00",
+  "latest_daily": "2026-12-06",
   "latest_weekly": null,
   "daily": [
+    {
+      "date": "2026-12-06",
+      "weekday_de": "Sonntag",
+      "headline": "OpenAI und Anthropic geben bei Krypto-Lücken Entwarnung, während Mercedes ein Sparpaket schnürt und China Rechenzentren hochzieht.",
+      "reading_time_min": 10,
+      "story_count": 10,
+      "schema": 2,
+      "path": "data/daily/2026-12-06.json"
+    },
     {
       "date": "2026-12-04",
       "weekday_de": "Freitag",
