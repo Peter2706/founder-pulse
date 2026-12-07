@@ -1,0 +1,288 @@
+{
+  "schema": 2,
+  "date": "2026-12-07",
+  "weekday_de": "Montag",
+  "generated_at": "2026-12-07T10:46:54+01:00",
+  "reading_time_min": 10,
+  "word_count": 2009,
+  "stats": {
+    "sources_ok": 20,
+    "sources_total": 21,
+    "items": 165
+  },
+  "headline_of_day": "Ein Cyberangriff legt LGs Batterieproduktion weltweit lahm, während KI-Systeme dutzende offene Mathe-Probleme lösen und Chinas Cleantech-Dominanz wächst.",
+  "in_60_seconds": [
+    {
+      "text": "Der südkoreanische Batteriehersteller LG Energy Solution hat nach einem Cyberangriff seine weltweite Produktion gestoppt, was bis zu 31 Millionen Euro pro Tag kosten könnte.",
+      "ref": "e1"
+    },
+    {
+      "text": "Laut einer neuen Analyse haben KI-Modelle in den letzten sechs Monaten 32 der 100 meistuntersuchten offenen Mathematikprobleme gelöst.",
+      "ref": "e2"
+    },
+    {
+      "text": "China stößt weltweit das meiste CO2 aus, exportiert aber zugleich mehr grüne Technologie als jedes andere Land, was globale Lieferketten abhängig macht.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Startup Telura will mit 500.000-Volt-Blitzen statt mechanischer Bohrköpfe hartes Granitgestein für die Geothermie aufbrechen.",
+      "ref": "p1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "munich_eu",
+      "kicker": "Cybersicherheit & Lieferketten",
+      "headline": "Cyberangriff zwingt Batterie-Riesen LG zu weltweitem Produktionsstopp",
+      "gist": "LG Energy Solution, einer der größten Batteriehersteller der Welt, hat nach einem Cyberangriff am 6. Dezember alle Fabriken weltweit vorübergehend abgeschaltet. Der Vorfall zeigt, wie verwundbar zentrale Zulieferer der Autoindustrie durch vernetzte Cloud-Systeme geworden sind.",
+      "what_happened": "Am frühen Sonntag, dem 6. Dezember 2026, entdeckte LG Energy Solution einen Cyberangriff auf seine IT-Systeme. Das Unternehmen ist eine Tochter des südkoreanischen Mischkonzerns LG Group und beliefert Autohersteller wie Tesla, General Motors und Hyundai mit Batterien. Um weiteren Schaden zu verhindern, schaltete der Konzern sämtliche Netzwerksysteme in seinen Produktionsstätten ab. Dadurch stehen aktuell die Bänder in Südkorea, den USA, China, Indonesien und Polen still. Auch der konzerneigene IT-Dienstleister LG CNS entzog Mitarbeitenden vorübergehend den Zugang zu den Cloud-Systemen, über die mehr als 60 Partner- und Tochterunternehmen laufen. Die Schwesterfirma LG Electronics stellte vorsorglich auf lokalen PC-Betrieb um. Laut einer Schätzung des Analysten Cho Hyun-ryul von Samsung Security könnte der Stillstand LG rund 31 Millionen Euro pro Tag kosten. Ein Diebstahl von Kundendaten wurde laut LG bisher nicht festgestellt.",
+      "backstory": "Moderne Fabriken laufen nicht mehr isoliert, sondern hängen an zentralen Cloud-Plattformen. Bei der LG Group betreibt die IT-Tochter LG CNS solche Cloud-Systeme für mehr als 60 verbundene Unternehmen und Partner gleichzeitig. Das macht den Betrieb effizient, schafft aber auch ein zentrales Einfallstor: Gelingt Angreifern der Zugriff auf diese gemeinsame Infrastruktur, müssen aus Vorsicht gleich mehrere Werke und Schwesterfirmen heruntergefahren werden. Wer hinter der Attacke steckt und über welche genaue Lücke die Angreifer eindrangen, hat LG bisher nicht mitgeteilt. Ein Krisenteam arbeitet rund um die Uhr an der Bereinigung, und auf ersten Systemen sollen bereits Lösungen ausgerollt sein.",
+      "why_it_matters": "Für Autohersteller in Europa und den USA sind Batteriezellen ein kritisches Bauteil, das meist just-in-time geliefert wird. Fällt ein Großlieferant wie LG Energy Solution für mehrere Tage aus, drohen Verzögerungen an den Montagebändern anderer Konzerne. Gleichzeitig verdeutlicht der Fall die hohen Kosten digitaler Angriffe auf die Industrie: Selbst wenn keine Daten gestohlen werden, verursacht allein das vorsorgliche Abschalten Schäden in zweistelliger Millionenhöhe pro Tag. Gerade europäische Industrieunternehmen stehen vor der Aufgabe, ihre Produktionsnetze stärker von allgemeinen Unternehmens-Clouds zu trennen.",
+      "takeaway": "Wer Software oder Hardware für Industriekunden baut, sollte Notfallpläne für einen Offline-Betrieb von Anfang an mitdenken. Für Startups im Bereich Cybersicherheit wächst zudem die Nachfrage nach Lösungen, die gemeinsame Cloud-Zugänge überwachen und Werknetze sauber segmentieren.",
+      "who": {
+        "name": "LG Energy Solution",
+        "description": "LG Energy Solution ist ein südkoreanischer Batteriehersteller und eine Tochtergesellschaft des Mischkonzerns LG Group. Das Unternehmen produziert Energiespeicher für Elektroautos und betreibt Fabriken in Asien, den USA und Europa, darunter auch ein Werk in Polen.",
+        "facts": {
+          "business_model": "Batterieherstellung für Autohersteller wie Tesla, GM und Hyundai"
+        }
+      },
+      "terms": [
+        {
+          "term": "Cloud-Systeme",
+          "explanation": "Zentrale Recheninfrastruktur über das Internet, auf der Firmen gemeinsam Software und Produktionsdaten betreiben."
+        },
+        {
+          "term": "Just-in-time-Lieferung",
+          "explanation": "Produktionsprinzip, bei dem Bauteile erst kurz vor der Montage angeliefert werden, um Lagerkosten zu sparen."
+        }
+      ],
+      "sources": [
+        {
+          "name": "t3n Tech & Startups",
+          "url": "https://t3n.de/news/cyberangriff-lg-batterieproduktion-heruntergefahren-1777211/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed"
+        },
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/industrie/lg-batteriehersteller-und-autozulieferer-stoppt-weltweit-produktion-a-d4937f8e-7c0a-48c0-af8b-2b6c93b6b3ea#ref=rss"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere den Cyberangriff auf LG Energy Solution vom Dezember 2026: Welche Risiken entstehen durch geteilte Konzern-Clouds wie bei LG CNS für globale Batterie-Lieferketten in der Automobilindustrie?"
+    },
+    {
+      "id": "e2",
+      "category": "us_tech",
+      "kicker": "KI & Grundlagenforschung",
+      "headline": "KI-Systeme lösen in sechs Monaten 32 bekannte offene Mathematikprobleme",
+      "gist": "Laut einer quantitativen Analyse wurden seit Mai 32 der 100 meistuntersuchten offenen Mathematikprobleme mit Hilfe von KI gelöst, mehr als in den 33 Jahren davor zusammen. Das markiert einen tiefgreifenden Wandel in der mathematischen Grundlagenforschung und wirft Fragen zur Rolle menschlicher Forschender auf.",
+      "what_happened": "Der Analyst Damon Binder hat auf dem Blog Defenses in Depth ausgewertet, wie schnell Sprachmodelle zuletzt offene mathematische Fragen geknackt haben. Als Maßstab für die Bedeutung nutzte er die Literaturdatenbank zbMATH Open und filterte die 100 bis 300 am häufigsten zitierten offenen Probleme heraus. Das Ergebnis: In den vergangenen sechs Monaten wurden 32 der Top-100-Probleme gelöst, während es zwischen 1992 und 2025 zusammen weniger waren. Der bisherige Jahresrekord lag bei vier gelösten Problemen in den Jahren 1984 und 2008. Besonders aufsehenerregend ist laut dem Bericht der 20. November, an dem der Anthropic-Mitarbeiter Levent Alpöge mithilfe interner Claude-Modelle die berühmte Riemannsche Vermutung gelöst haben soll. Selbst über alle Top-300-Probleme hinweg fiel fast ein Drittel in nur einem halben Jahr, was rechnerisch über 25 Jahren normalem Fortschritt entspricht.",
+      "backstory": "Noch vor wenigen Jahren scheiterten Sprachmodelle zuverlässig an einfacher Multiplikation. Mitte letzten Jahres gewannen Modelle von OpenAI und Google DeepMind dann Goldmedaillen bei der Internationalen Mathematik-Olympiade und erreichten damit das Niveau der weltweit besten Schülerinnen und Schüler. Seitdem haben die Labore ihre Modelle gezielt auf formales logisches Schließen und Beweisführung trainiert. Während manche frühe KI-Erfolge im Oktober noch unbedeutende Teilprobleme betrafen, die teils schon in der Fachliteratur gelöst waren, zeigen die jüngsten Daten eine breite Wirkung auch bei den zehn wichtigsten ungelösten Fragen der Mathematik. Ein typischer Rechenlauf für eine erfolgreiche KI-Lösung kostete laut der Analyse etwa 100 US-Dollar.",
+      "why_it_matters": "Im Gegensatz zu Spielen wie Schach oder Go, bei denen Menschen weiter gegeneinander antreten können, arbeitet die Mathematik kumulativ: Ein einmal bewiesenes Theorem bleibt für immer bewiesen. Wenn Maschinen offene Probleme für rund 100 Dollar Rechenkosten lösen, für die ein Mensch sonst Monate oder Jahre bräuchte, verändert sich das Berufsbild der Forschenden grundlegend. Der Autor der Analyse weist allerdings ausdrücklich darauf hin, dass sich einzelne der gemeldeten Beweise nachträglich noch als fehlerhaft herausstellen könnten. Dennoch bleibt die Geschwindigkeit des Fortschritts beispiellos und dürfte bald auch benachbarte Felder wie Kryptografie, theoretische Informatik und Algorithmen-Design erreichen.",
+      "takeaway": "Wenn KI komplexe formale Beweise für rund 100 Dollar Rechenleistung führen kann, sinken die Kosten für tiefgehende Forschung drastisch. Technische Gründer sollten prüfen, welche bisher zu teuren Verifikations- oder Optimierungsprobleme in ihrem Markt nun lösbar werden.",
+      "who": {
+        "name": "Frontier-KI-Labore (u. a. Anthropic, OpenAI, Google DeepMind)",
+        "description": "Führende KI-Unternehmen wie Anthropic, OpenAI und Google DeepMind entwickeln große Sprach- und Denkmodelle. Diese Systeme werden neben Softwareentwicklung zunehmend für komplexe wissenschaftliche und mathematische Beweise eingesetzt.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Riemannsche Vermutung",
+          "explanation": "Eines der berühmtesten ungelösten Probleme der Mathematik über die Verteilung der Primzahlen, das seit über 160 Jahren offen war."
+        },
+        {
+          "term": "zbMATH Open",
+          "explanation": "Eine zentrale internationale Datenbank, die wissenschaftliche Veröffentlichungen und offene Fragestellungen der Mathematik systematisch erfasst."
+        },
+        {
+          "term": "Kumulative Wissenschaft",
+          "explanation": "Ein Forschungsbereich, in dem neue Erkenntnisse fest auf bestehenden Ergebnissen aufbauen und gelöste Fragen abgeschlossen sind."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Defenses in Depth",
+          "url": "https://defensesindepth.bio/quantifying-the-mathocalypse/"
+        }
+      ],
+      "deep_dive_prompt": "Untersuche die Entwicklung von KI-Systemen in der reinen Mathematik 2026: Wie verlässlich sind die gemeldeten Beweise der Top-100-Probleme und welche Folgen hat das für formale Verifikation und Kryptografie?"
+    },
+    {
+      "id": "e3",
+      "category": "economy",
+      "kicker": "Energie & Geopolitik",
+      "headline": "Chinas grünes Paradox: Höchster CO2-Ausstoß und größter Cleantech-Exporteur",
+      "gist": "China verursacht rund ein Drittel der weltweiten CO2-Emissionen, exportiert aber zugleich mehr grüne Technologien wie Solarzellen und Elektroautos als jedes andere Land. Diese Doppelrolle beschleunigt zwar die globale Energiewende, schafft für westliche Industriestaaten jedoch massive Lieferkettenrisiken.",
+      "what_happened": "Eine aktuelle Auswertung von CNBC und Energie-Thinktanks zeigt das Ausmaß von Chinas Widerspruch in der Klimapolitik. Einerseits produziert die Volksrepublik rund ein Drittel des globalen Kohlendioxids und dürfte 2026 erneut einen Rekord bei neu genehmigten Kohlekraftwerken erreichen. Gleichzeitig stellt China laut dem Forschungszentrum CREA in den letzten Jahren mehr saubere Energietechnik her als der Rest der Welt zusammen. Allein im September exportierte das Land Solar-, Wind- und andere grüne Technologien im Wert von mehr als 30 Milliarden US-Dollar, wie Daten des Thinktanks Ember belegen. Im Jahr 2025 liefen in China zudem 16 Millionen Elektroautos vom Band, was rund drei Vierteln der weltweiten Produktion entspricht. Laut CREA könnten Chinas Exporte die Emissionen außerhalb des Landes um etwa zwei Prozent senken.",
+      "backstory": "Chinas Aufstieg zur Cleantech-Supermacht begann aus strategischer Notwendigkeit. Peking wollte seine Abhängigkeit von Ölimporten verringern und erkannte früh, dass heimische Hersteller bei klassischen Verbrennungsmotoren kaum gegen Europa, Japan oder die USA aufholen könnten. Staatliche Subventionen und ein brutaler Preiskampf zwischen chinesischen Elektroauto- und Solarfirmen trieben Innovationen und Skaleneffekte massiv voran. Im eigenen Stromnetz hinkt der Umbau jedoch hinterher: Im ersten Halbjahr 2026 verschwendete China laut CREA so viel Solar- und Windstrom, dass man damit Großbritannien über ein Jahr lang hätte versorgen können. Grund sind langfristige Abnahmeverträge für Kohlekraftwerke, die im Netz oft Vorrang genießen.",
+      "why_it_matters": "Die globale Energiewende ist heute ohne chinesische Hardware kaum umsetzbar, was neue geopolitische Verwundbarkeiten erzeugt. Laut Untersuchungen der Internationalen Energieagentur IEA drohen Elektroauto-Werken in anderen Ländern Verluste von rund 17 Milliarden US-Dollar pro Monat, falls China die Lieferung von Batteriekomponenten stoppen würde. Zudem diskutieren Klimaökonomen die Frage nach dem tatsächlichen Emissionsgipfel: Während CREA seit März 2024 eine Stagnation der chinesischen Emissionen sieht, plant Peking bis 2035 lediglich eine Senkung um sieben bis zehn Prozent. Für das Pariser Klimaziel wären laut CREA jedoch mindestens 30 Prozent nötig.",
+      "takeaway": "Wer im Bereich Klima, Energie oder Hardware gründet, tritt bei reiner Massenfertigung kaum gegen chinesische Skaleneffekte an. Erfolgreiche europäische Startups positionieren sich daher eher über Software, Netzsteuerung, Recycling oder spezialisierte Nischenkomponenten.",
+      "who": {
+        "name": "China (Cleantech-Sektor und Energiepolitik)",
+        "description": "Die chinesische Industrie kombiniert massive staatliche Förderung mit hartem Wettbewerb zwischen privaten Solar- und Elektroauto-Herstellern. Dadurch wurden globale Preise für grüne Technologien gedrückt, während das heimische Stromnetz weiterhin stark auf Kohle zur Versorgungssicherheit setzt.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Cleantech",
+          "explanation": "Sammelbegriff für saubere Technologien wie Solaranlagen, Windturbinen, Batterien und Elektrofahrzeuge, die Emissionen senken."
+        },
+        {
+          "term": "CREA",
+          "explanation": "Das Centre for Research on Energy and Clean Air ist eine unabhängige Forschungsorganisation für Energie- und Luftreinheitsdaten."
+        }
+      ],
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/05/china-clean-tech-exports-carbon-emissions.html"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere die Abhängigkeit europäischer Industrieunternehmen von chinesischen Batterie- und Solar-Lieferketten und welche Strategien zur Diversifizierung 2026 verfolgt werden."
+    }
+  ],
+  "profile": {
+    "name": "Telura",
+    "one_liner": "Das Münchner Deeptech-Startup entwickelt elektrische Hochspannungsimpuls-Bohrköpfe, um hartes Gestein für Geothermie deutlich günstiger aufzubrechen.",
+    "category": "munich_eu",
+    "problem": "Erdwärme ist eine grundlastfähige Energiequelle, doch tiefe Bohrungen durch hartes Gestein wie Granit sind extrem teuer. Klassische mechanische Bohrmeißel reiben sich am Gestein ab und müssen ständig getauscht werden. Jeder Wechsel unterbricht die Arbeit und treibt die Kosten mit zunehmender Tiefe exponentiell in die Höhe.",
+    "product": "Telura baut den Bohrkopf namens Zapbit, der Gestein nicht mechanisch zerreibt, sondern mit elektrischen Blitzen sprengt. Hochspannungsimpulse von 500 Kilovolt entladen sich im Granit und brechen ihn entlang natürlicher Schwachstellen von innen heraus. Da dieses Verfahren weder hohen Andruck noch Drehmoment braucht, fallen die Anlagen an der Oberfläche kleiner und leichter aus.",
+    "customers_and_money": "Telura verfolgt ein doppeltes Geschäftsmodell: Einerseits will das Team die neuartige Bohrtechnologie an den Markt bringen, um bestehende Bohrprojekte effizienter zu machen. Andererseits plant das Unternehmen, eigene kommerzielle Geothermie-Projekte zu entwickeln, die rund um die Uhr Wärme oder Strom liefern. Finanziert wird die Entwicklung bisher durch Risikokapital, unter anderem vom Investor First Momentum Ventures.",
+    "why_now": "Die physikalischen Grundlagen des elektrischen Impulsbohrens werden seit Jahrzehnten erforscht, doch erst jetzt treffen technischer Reifegrad und starker politischer Wille für heimische Energie zusammen. Zudem entstand Telura durch gezieltes Technologie-Scouting von Investoren, und mit CTO Andrew Welling holte das Team Hardware-Erfahrung von Rolls-Royce und Lilium an Bord.",
+    "open_questions": "Bisher hat Telura nur im Labor Granit gebrochen; im Dezember verlässt der Prototyp erstmals den Teststand für ein Standard-Bohrgerät. Ob die Technik im rauen Feldeinsatz und in einem kommerziellen Projekt dauerhaft zuverlässig arbeitet, muss sich im kommenden Jahr zeigen.",
+    "id": "p1",
+    "facts": {
+      "founded": "Anfang 2025",
+      "hq": "München",
+      "founders": "Philipp Engelkamp, Andrew Welling",
+      "business_model": "Bohrtechnologie für Geothermie sowie eigene Geothermie-Projekte"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/telura-7-fragen"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "munich_eu",
+      "headline": "Münchner Startup Circujar erhält 125.000 Euro für Pfand-Gläser",
+      "text": "Das 2021 von Iris und Christian Vilsmaier gegründete Münchner Startup Circujar bringt ein standardisiertes Pfandsystem für Lebensmittelgläser in Supermärkte. Die Deutsche Bundesstiftung Umwelt fördert das Vorhaben mit 125.000 Euro. Verbraucher können die mit 25 Cent bepfandeten Gläser an normalen Automaten abgeben, wodurch energieintensives Einschmelzen von Altglas vermieden werden soll.",
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/circujar-finanzierung"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "economy",
+      "headline": "Thyssenkrupp-Tochter TKMS hofft auf 15-Milliarden-Euro-U-Boot-Auftrag",
+      "text": "Die im Oktober 2025 an die Börse gebrachte Marinesparte TKMS des Industriekonzerns Thyssenkrupp meldet einen Rekordauftragsbestand von 24,6 Milliarden Euro. Zudem verhandelt das Unternehmen mit Kanada über bis zu zwölf U-Boote, was laut Experten über 15 Milliarden Euro einbringen könnte. Der Umsatz stieg zuletzt um 24 Prozent auf 2,7 Milliarden Euro.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/industrie/tkms-starkes-wachstum-moeglicher-u-boot-auftrag-ueber-15-milliarden-euro-a-b4a9fe6c-9d37-45b9-8fe4-adf9e2869d25#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "world",
+      "headline": "Oppositionsführer Eisenkot will Netanyahu in Israel ablösen",
+      "text": "Der israelische Oppositionsführer und frühere Armeechef Gadi Eisenkot hat die Bildung einer Notstandsregierung angekündigt, um Ministerpräsident Benjamin Netanyahu abzulösen. Für die Amtsübernahme benötigt der Chef der Zentrumspartei Yashar eine einfache Mehrheit im Parlament, deren Abstimmung bis spätestens nächsten Sonntag stattfinden muss. Dazu verhandelt er weiter mit mehreren Fraktionen.",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "us_tech",
+      "headline": "Prognose für KI-Rechenzentren der Neoclouds um 40 Prozent gesenkt",
+      "text": "Analysten von Bloomberg Intelligence haben ihre Investitionsprognose für spezialisierte KI-Rechenzentrumsbetreiber, sogenannte Neoclouds wie CoreWeave und Nebius, für die Jahre 2027 bis 2030 deutlich gekürzt. Statt 1,27 Billionen US-Dollar erwarten sie nun noch 754,8 Milliarden Dollar. Gründe sind Engpässe bei Finanzierung, Baugenehmigungen und der Errichtung neuer Rechenzentren.",
+      "sources": [
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-07/ai-computing-neoclouds-set-to-spend-40-less-on-data-center-woes"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "economy",
+      "headline": "Deutsche Maschinenbauer verlagern Investitionen zunehmend ins Ausland",
+      "text": "Laut einer Umfrage des Branchenverbands VDMA wollen 65 Prozent der deutschen Maschinenbau-Unternehmen ihre Investitionen im Ausland ausweiten. Im Inland setzt der größte Teil der Firmen hingegen nur noch auf den reinen Erhalt bestehender Anlagen. Das zeigt den anhaltenden Kostendruck und die Standortzweifel in einer der wichtigsten deutschen Exportbranchen.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/deutschland/umfrage-des-vdma-maschinenbauer-investieren-lieber-im-ausland/100275625.html"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "us_tech",
+      "headline": "Japanische News-App SmartNews verliert bei Börsengang 80 Prozent Wert",
+      "text": "Der japanische Nachrichten-Aggregator SmartNews und seine Altinvestoren haben beim Börsengang in Tokio rund 70,3 Millionen US-Dollar eingesammelt. Die Bewertung liegt damit bei etwa 270 Millionen Dollar, nachdem das Unternehmen bei einer Finanzierungsrunde im Jahr 2021 noch mit zwei Milliarden Dollar bewertet worden war. Das entspricht einem Rückgang um 80 Prozent.",
+      "sources": [
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-07/smartnews-ipo-raises-70-million-in-tokyo-with-80-valuation-cut"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "economy",
+      "headline": "Fernbus-Konzern Flix kämpft mit Stagnation und teurem Bahnprojekt",
+      "text": "Das Münchner Mobilitätsunternehmen Flix, bekannt durch Flixbus und Flixtrain, steckt laut Manager Magazin in einer Wachstumsdelle. Das Kerngeschäft stagniert demnach weitgehend, während finanzielle Puffer schrumpfen. Besonders die hohen Investitionen in das eigene Bahnprojekt entfernen CEO André Schwämmlein zunehmend vom ursprünglichen, kapitalarmen Plattformmodell.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/mobilitaet/flix-midlife-crisis-eines-mobility-stars-a-5f548d38-a6e8-43e8-b4ed-befbd60a3f41#ref=rss"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Offline-Resilienz-Check für Produktions-Clouds",
+    "problem": "Industrieunternehmen verbinden immer mehr Fabriken über zentrale Cloud-Plattformen, wie der Ausfall bei LG Energy Solution zeigt. Bei einem Cyberangriff müssen sie oft alle Werke weltweit komplett vom Netz nehmen, weil eine saubere Notfall-Trennung fehlt.",
+    "why_now": "Der aktuelle Produktionsstopp bei LG macht Vorständen im Maschinenbau und der Zulieferindustrie schmerzhaft bewusst, dass jeder Tag Stillstand zweistellige Millionenbeträge kostet.",
+    "first_test": "Sprich diese Woche mit fünf IT- oder Produktionsleitern mittelständischer Zulieferer rund um München und prüfe, welche Maschinen bei einem Cloud-Ausfall weiterlaufen würden. Biete einen zweitägigen Simulationstest für den Inselbetrieb an.",
+    "based_on": [
+      "e1",
+      "b5"
+    ]
+  },
+  "radar": [
+    {
+      "title": "wrong-nebula/forma",
+      "one_liner": "Ein 1,2 MB großer Rust-Nachbau der 3D-Software Blender ohne Oberfläche, speziell für KI-Agents und mit eigenem MCP-Server.",
+      "url": "https://github.com/wrong-nebula/forma",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "openai/mcpfs",
+      "one_liner": "Offizielle Dateisystem-Werkzeuge von OpenAI in Rust, damit KI-Agents über das Model Context Protocol auf Dateien zugreifen können.",
+      "url": "https://github.com/openai/mcpfs",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Opsh",
+      "one_liner": "Ein KI-Assistent direkt im Terminal, der Administratoren bei der Wartung von Linux-Servern über SSH unterstützt.",
+      "url": "https://opsh.dev/",
+      "via": "Show HN"
+    },
+    {
+      "title": "Rootbar",
+      "one_liner": "Eine kleine Leiste über dem macOS-Dock, die offene Programmfenster automatisch nach jeweiligen Arbeitsprojekten sortiert.",
+      "url": "https://rootbar.app/",
+      "via": "Show HN"
+    }
+  ]
+}

@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-06T18:07:40.186724+01:00",
-  "latest_daily": "2026-12-06",
+  "updated_at": "2026-12-07T10:46:54.581436+01:00",
+  "latest_daily": "2026-12-07",
   "latest_weekly": "2026-W49",
   "daily": [
+    {
+      "date": "2026-12-07",
+      "weekday_de": "Montag",
+      "headline": "Ein Cyberangriff legt LGs Batterieproduktion weltweit lahm, während KI-Systeme dutzende offene Mathe-Probleme lösen und Chinas Cleantech-Dominanz wächst.",
+      "reading_time_min": 10,
+      "story_count": 11,
+      "schema": 2,
+      "path": "data/daily/2026-12-07.json"
+    },
     {
       "date": "2026-12-06",
       "weekday_de": "Sonntag",
