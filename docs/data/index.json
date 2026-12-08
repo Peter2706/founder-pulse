@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-07T10:46:54.581436+01:00",
-  "latest_daily": "2026-12-07",
+  "updated_at": "2026-12-08T13:46:29.363610+01:00",
+  "latest_daily": "2026-12-08",
   "latest_weekly": "2026-W49",
   "daily": [
+    {
+      "date": "2026-12-08",
+      "weekday_de": "Dienstag",
+      "headline": "Microsoft fordert US-KI-Gesetze mit Stopp-Recht, Black Forest Labs baut ein Diffusions-Sprachmodell und Sachsen-Anhalt wählt erstmals einen AfD-Ministerpräsidenten.",
+      "reading_time_min": 9,
+      "story_count": 10,
+      "schema": 2,
+      "path": "data/daily/2026-12-08.json"
+    },
     {
       "date": "2026-12-07",
       "weekday_de": "Montag",

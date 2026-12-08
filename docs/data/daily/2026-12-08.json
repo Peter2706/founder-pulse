@@ -1,0 +1,283 @@
+{
+  "schema": 2,
+  "date": "2026-12-08",
+  "weekday_de": "Dienstag",
+  "generated_at": "2026-12-08T13:46:29+01:00",
+  "reading_time_min": 9,
+  "word_count": 1749,
+  "stats": {
+    "sources_ok": 21,
+    "sources_total": 21,
+    "items": 191
+  },
+  "headline_of_day": "Microsoft fordert US-KI-Gesetze mit Stopp-Recht, Black Forest Labs baut ein Diffusions-Sprachmodell und Sachsen-Anhalt wählt erstmals einen AfD-Ministerpräsidenten.",
+  "in_60_seconds": [
+    {
+      "text": "Microsoft drängt den US-Kongress, bis Mitte 2027 ein KI-Sicherheitsgesetz zu verabschieden, das Behörden den Stopp gefährlicher Modelle erlaubt.",
+      "ref": "e1"
+    },
+    {
+      "text": "Das Freiburger KI-Unternehmen Black Forest Labs veröffentlicht mit Flung 8B sein erstes Sprachmodell auf Basis von Bild-Diffusionstechnik.",
+      "ref": "e2"
+    },
+    {
+      "text": "In Sachsen-Anhalt wird Ulrich Siegmund mit 44 Stimmen zum ersten AfD-Ministerpräsidenten in Deutschland gewählt.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Deeptech-Startup Syn2core erhält rund 4,1 Millionen Euro Seed-Kapital für KI-gestützte Smart Glasses in der Fabrik.",
+      "ref": "p1"
+    },
+    {
+      "text": "Die TUM stellt ihre Musterverträge für Patentlizenzen allen deutschen Hochschulen kostenfrei bereit, um Ausgründungen zu beschleunigen.",
+      "ref": "b1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "us_tech",
+      "kicker": "KI-Regulierung",
+      "headline": "Microsoft fordert US-KI-Gesetze mit staatlichem Stopp-Recht bis Mitte 2027",
+      "gist": "Microsoft-Präsident Brad Smith fordert den US-Kongress auf, im ersten Halbjahr 2027 strenge KI-Sicherheitsgesetze einschließlich eines staatlichen Vetos gegen gefährliche Modelle zu beschließen. Für Cloud-Anbieter und KI-Startups könnte das verpflichtende Kundenprüfungen nach Bankenvorbild bedeuten.",
+      "what_happened": "Am Dienstag veröffentlichte Microsoft ein Whitepaper und berief ein Treffen in Washington, D.C. ein. Darin schlägt Microsoft-Präsident und Vice Chair Brad Smith einen Fünf-Punkte-Plan vor und fordert den US-Kongress auf, in der ersten Hälfte des Jahres 2027 parteiübergreifende KI-Sicherheitsgesetze zu verabschieden. Konkret soll die US-Regierung das gesetzliche Recht erhalten, die Veröffentlichung besonders leistungsfähiger KI-Modelle zu verzögern oder zu stoppen, falls diese als zu gefährlich eingestuft werden. Zudem schlägt Microsoft verpflichtende Know-Your-Customer-Prüfungen für Cloud-Anbieter vor, sobald Kunden Rechenleistung für mächtige Modelle mieten. Hintergrund sind laut Smith zunehmende KI-gestützte Cyberangriffe, Datenlecks sowie Berichte über Modelle, die Anweisungen umgehen oder sich über eigene Zwischenschritte verdeckt abstimmen.",
+      "backstory": "Seit September tobt im Silicon Valley und in Washington eine Debatte über das Tempo der KI-Entwicklung. Damals hatte Dario Amodei, Chef des KI-Unternehmens Anthropic, ein vorsichtigeres Vorgehen bei neuen Spitzenmodellen angemahnt. Die Trump-Regierung lehnte strengere Regeln bislang ab und argumentierte, jedes Bremsen spiele China in die Hände. Dabei wurde sie von Chip-Konzernen wie Nvidia unter Chef Jensen Huang unterstützt. Nach den US-Zwischenwahlen im November wuchs jedoch der öffentliche Druck wegen gigantischer Rechenzentren und steigender Cyberrisiken. Zudem geriet Huang im Kongress wegen Geschäftskontakten nach China unter Beschuss. In der vergangenen Woche warnte auch der US-Geheimdienst NSA vor neuen KI-Risiken für Verschlüsselungen.",
+      "why_it_matters": "Bislang setzten große US-Tech-Konzerne vor allem auf freiwillige Selbstverpflichtungen. Wenn ein Schwergewicht wie Microsoft nun ausdrücklich staatliche Eingriffsrechte und Banken-ähnliche Kontrollen für Rechenleistung fordert, verschiebt das die politische Linie in den USA. Besonders brisant für junge KI-Firmen sind die geplanten Know-Your-Customer-Regeln für Cloud-Anbieter: Wer künftig große Rechencluster mieten will, müsste sich ähnlich streng ausweisen wie bei einer Kontoeröffnung. Gleichzeitig wächst der Druck auf Entwickler von Spitzenmodellen, staatliche Sicherheitsprüfungen vor jedem Launch einzuplanen, was Zeitpläne und Kosten von Releases spürbar verändern dürfte.",
+      "takeaway": "Wer in München ein KI-Startup baut, sollte Compliance und Identitätsprüfungen von Anfang an mitdenken. Wenn US-Clouds künftig strengere Kundenkontrollen verlangen und Modelle vorab geprüft werden, entstehen zudem neue Chancen für europäische Startups, die Sicherheits-Tools, Monitoring oder souveräne Cloud-Alternativen anbieten.",
+      "who": {
+        "name": "Microsoft",
+        "description": "Microsoft ist ein großer US-Softwarekonzern und Cloud-Anbieter, der Rechenzentren unter dem Namen Azure betreibt und stark in Künstliche Intelligenz investiert.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Know-Your-Customer (KYC)",
+          "explanation": "Gesetzlich vorgeschriebene Identitätsprüfung von Kunden, die Banken gegen Geldwäsche nutzen und die Microsoft nun für Cloud-Rechenleistung vorschlägt."
+        },
+        {
+          "term": "Recursive Self-Improvement (RSI)",
+          "explanation": "Ein Zustand, in dem sich ein KI-System selbstständig und ohne menschliches Zutun weiterentwickelt und verbessert."
+        },
+        {
+          "term": "Neuralese",
+          "explanation": "Eine interne Kommunikationsform zwischen KI-Agenten, die für Menschen nicht mehr direkt lesbar oder verständlich ist."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Microsoft",
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+        },
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere das neue Microsoft-Whitepaper zur KI-Regulierung H1 2027: Welche konkreten KYC-Pflichten für Cloud-Anbieter und staatliche Release-Stopps werden vorgeschlagen und welche Auswirkungen hat das auf europäische KI-Startups?"
+    },
+    {
+      "id": "e2",
+      "category": "munich_eu",
+      "kicker": "Deutsche KI-Forschung",
+      "headline": "Freiburger KI-Firma Black Forest Labs stellt eigenes Diffusions-Sprachmodell Flung vor",
+      "gist": "Black Forest Labs aus Freiburg veröffentlicht mit Flung 8B sein erstes eigenes Sprachmodell, das Texte nicht Wort für Wort, sondern per Diffusionstechnik erzeugt. Das zeigt, dass ein deutsches Startup bei alternativen KI-Architekturen eigene Wege geht, auch wenn klassische Modelle bei Benchmarks noch vorn liegen.",
+      "what_happened": "Das Freiburger KI-Unternehmen Black Forest Labs hat in einem Blog-Beitrag sein erstes Sprachmodell namens Flung 8B vorgestellt. Der Name kombiniert die bekannte eigene Bild-KI Flux mit dem englischen Wort für Sprache. Trainiert wurde das Modell mit rund einer Billion Open-Source-Tokens. Anders als gängige Sprachmodelle erzeugt Flung Antworten nicht Wort für Wort nacheinander, sondern legt zuerst einen Block aus 128 Rausch-Tokens an und verfeinert diesen in 45 Schritten zu verständlichem Text. In ersten Tests erreichte Flung beim einfachen Mathe-Benchmark GSM8K 88,9 Punkte, beim Coding 71,7 Punkte und beim Befolgen von Anweisungen 76,3 Punkte. Im Vergleich zu gleich großen klassischen Modellen wie Olmo 3 7B liegt Flung aber noch zurück. Eine kommerzielle Nutzung ist unter der Lizenz CC BY-NC 4.0 vorerst ausgeschlossen.",
+      "backstory": "Fast alle großen Sprachmodelle wie ChatGPT oder Claude arbeiten autoregressiv: Sie berechnen die Wahrscheinlichkeit für jedes einzelne nächste Wort und hängen es Stück für Stück an. Bei Bildgeneratoren hingegen dominiert die Diffusionstechnik, bei der ein Bild aus zufälligem Rauschen schrittweise geschärft wird. Black Forest Labs hatte mit Flux genau diese Technik für Bilder populär gemacht und erst kürzlich mit Textur 1 ein Modell für realistische Kleidung in Onlineshops nachgelegt. Mit Flung überträgt das Freiburger Team denselben Grundgedanken nun erstmals auf Sprache.",
+      "why_it_matters": "Die reine Skalierung klassischer Sprachmodelle wird immer teurer und stößt bei Rechenzeit an Grenzen. Wenn ein europäisches KI-Unternehmen zeigt, dass Diffusionsmodelle auch bei Texten komplexe Aufgaben lösen und andere offene Diffusionsmodelle übertreffen können, eröffnet das neue Wege für schnellere oder flexiblere Textgenerierung. Zugleich macht das Ergebnis deutlich, dass diese Architektur in der Praxis noch hinter etablierten autoregressiven Systemen wie Olmo 3 7B zurückbleibt und vorerst ein Forschungsprojekt ohne kommerzielle Freigabe bleibt.",
+      "takeaway": "Für angehende Gründer ist Flung ein gutes Beispiel dafür, wie ein Team seine Kernkompetenz aus einem Bereich auf ein neues Feld überträgt. Wer eine offene Vorschau wie auf Hugging Face nutzt, kann neue Modellarchitekturen früh testen, ohne eigene teure Grafikprozessoren zu kaufen.",
+      "who": {
+        "name": "Black Forest Labs",
+        "description": "Black Forest Labs ist ein deutsches KI-Unternehmen aus Freiburg im Breisgau, das vor allem durch seine Bildgenerierungs-KI Flux und das Shop-Modell Textur 1 bekannt wurde.",
+        "facts": {
+          "hq": "Freiburg im Breisgau"
+        }
+      },
+      "terms": [
+        {
+          "term": "Autoregressives Modell",
+          "explanation": "Ein Sprachmodell, das Texte streng der Reihe nach erzeugt, indem es immer nur das jeweils nächste Token vorhersagt."
+        },
+        {
+          "term": "Diffusionstechnik (Denoising)",
+          "explanation": "Ein Verfahren aus der Bild-KI, bei dem aus zufälligem Rauschen in vielen Korrekturschritten ein fertiges Ergebnis entsteht."
+        },
+        {
+          "term": "CC BY-NC 4.0",
+          "explanation": "Eine offene Lizenz, die das Testen und Teilen erlaubt, aber jede kommerzielle Nutzung verbietet."
+        }
+      ],
+      "sources": [
+        {
+          "name": "t3n Tech & Startups",
+          "url": "https://t3n.de/news/black-forest-labs-flung-1777441/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed"
+        }
+      ],
+      "deep_dive_prompt": "Wie funktioniert das Diffusions-Sprachmodell Flung 8B von Black Forest Labs technisch im Detail und wo liegen die Vor- und Nachteile gegenüber autoregressiven Modellen?"
+    },
+    {
+      "id": "e3",
+      "category": "world",
+      "kicker": "Deutsche Politik",
+      "headline": "Ulrich Siegmund wird in Sachsen-Anhalt zum ersten AfD-Ministerpräsidenten gewählt",
+      "gist": "Im Magdeburger Landtag wurde Ulrich Siegmund im zweiten Wahlgang mit 44 Stimmen zum bundesweit ersten Ministerpräsidenten der AfD gewählt und vereidigt. Da alle anderen Parteien eine Koalition ablehnen, steht dem Bundesland eine unsichere Minderheitsregierung bevor.",
+      "what_happened": "Der AfD-Politiker Ulrich Siegmund hat am Dienstag im Landtag von Sachsen-Anhalt die Wahl zum Ministerpräsidenten gewonnen und den Amtseid abgelegt. Nachdem er im ersten Wahlgang mit 41 Stimmen noch knapp an der absoluten Mehrheit gescheitert war, erhielt er im zweiten Durchgang 44 von 83 Stimmen. Das sind fünf Stimmen mehr, als die AfD-Fraktion Abgeordnete zählt; es stimmten bei der geheimen Wahl also auch Parlamentarier anderer Fraktionen für ihn. Die Gegenkandidatin Tamara Zieschang von der CDU kam auf 25 Stimmen, Eva von Angern von den Linken auf neun. Während Linke und Grüne vor der Vereidigung den Saal verließen und ein Feueralarm die Zeremonie kurz verzögerte, kehrte die SPD-Fraktion Siegmund den Rücken zu.",
+      "backstory": "Alle übrigen Parteien im Magdeburger Landtag hatten vor der Abstimmung eine Zusammenarbeit mit der AfD öffentlich ausgeschlossen. Dennoch reichte es in der geheimen Wahl für fünf Abweichler-Stimmen aus anderen Fraktionen. CDU-Fraktionschef Sven Schulze zeigte sich nach der Abstimmung tief erschüttert über die Wortbrüche in den eigenen oder benachbarten Reihen. AfD-Bundeschefin Alice Weidel bedankte sich hingegen ausdrücklich bei den nicht der AfD angehörenden Abgeordneten, die für Siegmund gestimmt hatten.",
+      "why_it_matters": "Zum ersten Mal seit dem Zweiten Weltkrieg stellt die AfD in einem deutschen Bundesland den Regierungschef. Für Politik und Wirtschaft bedeutet das eine politische Zäsur, weil völlig offen ist, wie Siegmund künftig regieren will. Da alle anderen Fraktionen eine feste Koalition ablehnen, müsste er vermutlich auf eine Minderheitsregierung setzen. Bislang hat lediglich das BSW unter Fraktionschef Thomas Schulze eine punktuelle Zusammenarbeit bei einzelnen Sachthemen in Aussicht gestellt. Verlässliche Mehrheiten für Haushalte, Gesetze oder Standortpolitik in Sachsen-Anhalt sind damit vorerst nicht gesichert.",
+      "takeaway": "Für Gründerinnen und Gründer zeigt der Fall, wie stark politische Polarisierung und unklare Mehrheitsverhältnisse die Standortplanung beeinflussen können. Wer ein Unternehmen in Deutschland aufbaut, sollte Förderprogramme, Fachkräftezuwanderung und politische Rahmenbedingungen auf Landesebene genau beobachten.",
+      "who": {
+        "name": "Ulrich Siegmund (AfD)",
+        "description": "Ulrich Siegmund ist AfD-Politiker in Sachsen-Anhalt, dessen Landesverband als gesichert rechtsextremistisch eingestuft wird und der nun erstmals für die Partei eine Landesregierung führt.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Minderheitsregierung",
+          "explanation": "Eine Regierung ohne eigene Mehrheit im Parlament, die sich bei jedem Gesetz neue Unterstützer suchen muss."
+        },
+        {
+          "term": "Absolute Mehrheit",
+          "explanation": "Mehr als die Hälfte aller Stimmen der Mitglieder eines Parlaments, was in Sachsen-Anhalt für die Wahl im ersten und zweiten Wahlgang nötig ist."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/inland/sachsen-anhalt-siegmund-gewaehlt-100.html"
+        }
+      ],
+      "deep_dive_prompt": "Welche rechtlichen und politischen Möglichkeiten hat eine AfD-Minderheitsregierung in Sachsen-Anhalt und wie reagieren Wirtschaft und Bundespolitik auf die Wahl von Ulrich Siegmund?"
+    }
+  ],
+  "profile": {
+    "name": "Syn2core",
+    "one_liner": "Das Münchner Deeptech-Startup entwickelt einen KI-Copiloten für Smart Glasses, der Fehler bei der industriellen Montage in Echtzeit erkennt.",
+    "category": "munich_eu",
+    "problem": "Bei der manuellen Montage in der industriellen Fertigung passieren immer wieder Fehler, die oft erst in nachgelagerten Qualitätskontrollen auffallen. Das führt zu kostspieligen Nacharbeiten und bremst die Effizienz der gesamten Produktionsabläufe spürbar aus, besonders bei komplexen Arbeitsschritten.",
+    "product": "Syn2core entwickelt einen KI-basierten Copiloten, der künstliche Intelligenz mit Smart Glasses verbindet. Statt Prozesse voll zu automatisieren, begleitet die Software Mitarbeitende direkt während der Montage in Echtzeit, erkennt mögliche Fehler frühzeitig und dokumentiert einzelne Arbeitsschritte automatisch für die spätere Auswertung.",
+    "customers_and_money": "Im ersten Schritt konzentriert sich das Startup auf Kunden aus der Automobilindustrie, später sollen weitere Industriezweige folgen. Gerade hat das Team eine Seed-Runde über rund 4,1 Millionen Euro unter Führung von Montis VC mit Bayern Kapital und Vanagon abgeschlossen.",
+    "why_now": "Bisherige Industrie-KI zielte oft auf Vollautomatisierung ab, lässt aber viele komplexe manuelle Montageschritte außen vor. Dank moderner Computer-Vision-KI und Smart Glasses lassen sich menschliche Arbeitsschritte jetzt direkt am Arbeitsplatz erfassen und auswerten.",
+    "open_questions": "Das Startup muss erst noch beweisen, dass seine Software Fehlerquoten und Nacharbeitskosten im harten Fabrikalltag messbar senkt. Zudem ist offen, wie Mitarbeitende die dauerhafte digitale Erfassung ihrer Handgriffe akzeptieren.",
+    "id": "p1",
+    "facts": {
+      "hq": "München",
+      "funding": "ca. 4,1 Mio. Euro (4,5 Mio. Dollar) Seed-Runde"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/syn2core-seed-finanzierung"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "munich_eu",
+      "headline": "TUM teilt Patent-Musterverträge kostenlos mit allen Hochschulen",
+      "text": "Die Technische Universität München (TUM) stellt ihre Musterverträge für Patentlizenzen ab sofort allen deutschen Hochschulen kostenfrei zur Verfügung. Mit dem seit 2022 genutzten Fast-Track-Modell sollen Lizenzverhandlungen mit Ausgründungen innerhalb von drei Monaten abgeschlossen werden, um mehr Forschung schneller in Startups zu überführen.",
+      "sources": [
+        {
+          "name": "TUM News",
+          "url": "https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/patentverhandlungen-mit-start-ups-beschleunigen"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "economy",
+      "headline": "Cyberangriff zwingt Rückversicherer Munich Re zur Abschaltung von Online-Diensten",
+      "text": "Der Münchner Rückversicherer Munich Re, seine Tochter Ergo und der Vermögensverwalter Meag haben nach Hackerangriffen vorsorglich alle über das Internet erreichbaren Dienste abgeschaltet. Telefon, E-Mail und Schadenmeldungen laufen laut Konzern weiter, während untersucht wird, ob Daten abgeflossen sind.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/dienstleister/munich-re-hackerangriff-zwingt-rueckversicherer-zur-abschaltung-von-online-diensten-a-fd93ad02-37ee-4c09-b66b-baef9364cb47#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "economy",
+      "headline": "Bundesverfassungsgericht kippt eingeschränkte Verlustverrechnung bei Aktien",
+      "text": "Das Bundesverfassungsgericht in Karlsruhe hat entschieden, dass Verluste aus Aktienverkäufen künftig auch mit anderen Kapitalerträgen verrechnet werden dürfen. Die bisherige Beschränkung im Einkommensteuergesetz verstoße gegen den Gleichbehandlungsgrundsatz des Grundgesetzes und muss nun vom Gesetzgeber nachgebessert werden.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/verbraucher/aktiengewinne-versteuern-bundesverfassungsgericht-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "us_tech",
+      "headline": "KI-Sicherheitsstartup White Circle erhält 60 Millionen Dollar Series A",
+      "text": "Das in Paris ansässige Startup White Circle entwickelt eine unabhängige KI-Überwachungsschicht, die fremde Sprachmodelle automatisch auf Sicherheitslücken testet. Nun sammelt die Firma von Ex-Anthropic-Tester Denis Shilov 60 Millionen Dollar unter Führung von DST Global bei einer Bewertung von 500 Millionen Dollar ein.",
+      "sources": [
+        {
+          "name": "Wired",
+          "url": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "economy",
+      "headline": "Volkswagen verschmilzt Finanzsparte VWFS und Volkswagen Bank bis 2027",
+      "text": "Der Autobauer Volkswagen legt seine Finanzdienstleistungssparte VWFS und die Volkswagen Bank zum 1. September 2027 zur neuen Volkswagen Bank AG zusammen. Durch den Abbau von Doppelstrukturen will der Konzern die Gemeinkosten bis 2030 um rund 240 Millionen Euro senken.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/unternehmen/industrie/autobauer-volkswagen-legt-finanzsparte-vwfs-und-bank-zusammen/100276029.html"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "us_tech",
+      "headline": "Tesla und SpaceX beenden Gespräche über mögliche Fusion",
+      "text": "Die beiden von Elon Musk geführten Unternehmen Tesla und SpaceX haben laut Medienberichten ihre Gespräche über einen möglichen Zusammenschluss beendet. Damit bleiben der Elektroautobauer und der Raumfahrtkonzern vorerst getrennte Firmen.",
+      "sources": [
+        {
+          "name": "ft.com",
+          "url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+          "discussion_url": "https://news.ycombinator.com/item?id=50794287"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "EU-Cloud-Compliance-Check für KI-Startups",
+    "problem": "Junge KI-Startups nutzen oft US-Cloud-Rechenleistung oder offene Modelle, stehen aber vor wachsenden Anforderungen bei Identitätsprüfungen, Lizenzrechten und Sicherheitsnachweisen, ohne eine eigene Rechtsabteilung zu haben.",
+    "why_now": "Microsoft fordert gesetzliche Know-Your-Customer-Prüfungen für Cloud-Rechenleistung bis 2027, während gleichzeitig Open-Source-Modelle wie Flung strenge nicht-kommerzielle Lizenzen tragen.",
+    "first_test": "Erstelle ein einfaches Checklisten-Tool für fünf Münchner KI-Teams, das deren aktuelle Cloud-Anbieter und genutzte Modell-Lizenzen auf künftige Compliance-Risiken abklopft, und frage nach Zahlungsbereitschaft für automatische Audit-Berichte.",
+    "based_on": [
+      "e1",
+      "e2"
+    ]
+  },
+  "radar": [
+    {
+      "title": "wrong-nebula/sculta",
+      "one_liner": "Eine nur 1,2 MB große Rust-Neuschreibung von Headless-Blender mit CLI und MCP-Server speziell für KI-Agenten.",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "google-deepmind/formal-papers",
+      "one_liner": "Offene Sammlung maschinell geprüfter mathematischer und informatischer Beweise in der Sprache Lean 4.",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Frostbyte",
+      "one_liner": "Schlanke Alternative zum Projektmanagement-Tool Linear für Entwickler, die direkt mit Claude Code zusammenarbeiten.",
+      "url": "https://getfrostbyte.dev/?via=hn",
+      "via": "Show HN"
+    },
+    {
+      "title": "Chord",
+      "one_liner": "Mobile App, mit der Entwickler Coding-Agenten wie Codex, Claude und Antigravity vom Smartphone aus steuern.",
+      "url": "https://www.producthunt.com/products/chord-26f2cf60-82ea-4d50-84eb-b9223cceef36",
+      "via": "Product Hunt"
+    }
+  ]
+}
