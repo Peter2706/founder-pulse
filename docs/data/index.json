@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-08T13:46:29.363610+01:00",
-  "latest_daily": "2026-12-08",
+  "updated_at": "2026-12-09T09:03:15.982920+01:00",
+  "latest_daily": "2026-12-09",
   "latest_weekly": "2026-W49",
   "daily": [
+    {
+      "date": "2026-12-09",
+      "weekday_de": "Mittwoch",
+      "headline": "Autonome KI-Agenten verdrängen menschliche Nutzer im Netz, während Europa mit Milliarden gegensteuert und die USA Chip-Schmuggel anklagen.",
+      "reading_time_min": 10,
+      "story_count": 11,
+      "schema": 2,
+      "path": "data/daily/2026-12-09.json"
+    },
     {
       "date": "2026-12-08",
       "weekday_de": "Dienstag",
