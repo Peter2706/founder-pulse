@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-09T09:03:15.982920+01:00",
-  "latest_daily": "2026-12-09",
+  "updated_at": "2026-12-10T10:49:47.050477+01:00",
+  "latest_daily": "2026-12-10",
   "latest_weekly": "2026-W49",
   "daily": [
+    {
+      "date": "2026-12-10",
+      "weekday_de": "Donnerstag",
+      "headline": "Europa einigt sich auf den digitalen Euro bis 2029, während Open-Weight-KI im Cyberbereich aufschließt und Nvidia Export-Strafen fürchtet.",
+      "reading_time_min": 10,
+      "story_count": 11,
+      "schema": 2,
+      "path": "data/daily/2026-12-10.json"
+    },
     {
       "date": "2026-12-09",
       "weekday_de": "Mittwoch",

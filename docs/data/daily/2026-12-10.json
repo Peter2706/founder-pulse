@@ -1,0 +1,300 @@
+{
+  "schema": 2,
+  "date": "2026-12-10",
+  "weekday_de": "Donnerstag",
+  "generated_at": "2026-12-10T10:49:46+01:00",
+  "reading_time_min": 10,
+  "word_count": 1911,
+  "stats": {
+    "sources_ok": 21,
+    "sources_total": 21,
+    "items": 193
+  },
+  "headline_of_day": "Europa einigt sich auf den digitalen Euro bis 2029, während Open-Weight-KI im Cyberbereich aufschließt und Nvidia Export-Strafen fürchtet.",
+  "in_60_seconds": [
+    {
+      "text": "EU-Parlament und Mitgliedstaaten einigen sich vorläufig auf den Rechtsrahmen für den digitalen Euro, der ab 2029 als Alternative zu US-Bezahldiensten starten soll.",
+      "ref": "e1"
+    },
+    {
+      "text": "Laut dem britischen AI Security Institute erreicht das offene chinesische Modell Kimi K3.1 Pro bei simulierten Cyberangriffen inzwischen das Niveau von Anthropics Claude Mythos 5.",
+      "ref": "e2"
+    },
+    {
+      "text": "Nach der Affäre um Firmenchef Jensen Huang kürzt Nvidia sein Gehalt auf einen Dollar und warnt vor möglichen hohen Strafen wegen Taiwan-Lieferungen.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Raumfahrt-Startup Ororatech betreibt 20 Wärmebild-Satelliten im All, um Waldbrände früh zu erkennen und Schäden für Energieversorger und Staaten zu begrenzen.",
+      "ref": "p1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "munich_eu",
+      "kicker": "Digitales Zentralbankgeld",
+      "headline": "EU-Staaten und Parlament einigen sich auf Rechtsrahmen für den digitalen Euro",
+      "gist": "Unterhändler der EU-Staaten und des Europaparlaments haben sich vorläufig auf die Regeln für den digitalen Euro geeinigt, den die Europäische Zentralbank ab 2029 einführen will. Damit soll Europa ein eigenes digitales Zahlungsmittel bekommen und unabhängiger von US-Konzernen wie Visa, Mastercard und PayPal werden.",
+      "what_happened": "In Brüssel haben sich Unterhändler der EU-Mitgliedstaaten und des Europaparlaments vorläufig auf das grundsätzliche Regelwerk für den digitalen Euro verständigt, wie die irische Ratspräsidentschaft mitteilte. Grundlage war ein Vorschlag der Europäischen Kommission vom Juni 2023. Verbraucher im Euro-Raum sollen die digitale Währung künftig in einer Smartphone-Geldbörse kostenlos als gesetzliches Zahlungsmittel nutzen können, auch offline und teilweise anonym. Händler sollen zur Annahme verpflichtet werden, mit Ausnahmen für Kleinstunternehmen. Das Guthaben ist eine direkte Verbindlichkeit der Europäischen Zentralbank (EZB), wird nicht verzinst und soll auch Menschen ohne Bankkonto offenstehen. Die EZB schätzt die Kosten bis 2029 auf rund 1,3 Milliarden Euro und plant für das kommende Jahr ein Pilotprojekt.",
+      "backstory": "Im europäischen digitalen Zahlungsverkehr dominieren heute vor allem US-Anbieter wie Visa, Mastercard und PayPal. EZB-Direktoriumsmitglied Piero Cipollone warnte, dass US-Konzerne kritische Teile der europäischen Infrastruktur besitzen und theoretisch den Stecker ziehen könnten. Bereits seit Juni 2023 lag deshalb ein Gesetzesvorschlag der EU-Kommission auf dem Tisch. Bis zuletzt stritten Parlament und Mitgliedstaaten allerdings darüber, wie Banken und Zahlungsdienstleister am digitalen Euro verdienen dürfen, wie hoch Händlergebühren ausfallen und welche Obergrenzen für das Guthaben in der digitalen Geldbörse gelten sollen. Diese Obergrenzen soll nun die EZB nach Beratungen der Mitgliedstaaten festlegen.",
+      "why_it_matters": "Für Verbraucher soll der digitale Euro eine staatlich garantierte Ergänzung zu Bargeld werden, die überall im Euro-Raum funktioniert. Für Banken und Fintechs verändert sich das Spiel: Guthaben im digitalen Euro liegen direkt bei der EZB statt auf einem Bankkonto, was bei hohen Obergrenzen Einlagen abziehen könnte. Gleichzeitig entsteht eine einheitliche europäische Zahlungsinfrastruktur, auf der Startups neue Dienste aufbauen können, ohne allein von US-Kartennetzwerken abhängig zu sein. Noch müssen allerdings der Rat der Mitgliedstaaten und das Parlament formal zustimmen, und auch die EZB muss die Ausgabe noch eigenständig beschließen.",
+      "takeaway": "Wer in Europa ein Fintech oder ein Bezahlprodukt baut, muss den digitalen Euro bis 2029 als neue Basisschicht einplanen. Prüfe früh, wie sich deine Zahlungsflüsse an eine EZB-Schnittstelle anbinden lassen und wo du Mehrwert bietest, den eine reine Zentralbank-Geldbörse nicht abdeckt.",
+      "who": {
+        "name": "Europäische Zentralbank (EZB)",
+        "description": "Die Europäische Zentralbank ist die gemeinsame Notenbank der Euro-Länder. Sie steuert die Geldpolitik im Euro-Raum, gibt Bargeld aus und entwickelt nun die technische Infrastruktur für den digitalen Euro, damit auch elektronisches Geld direkt von der Zentralbank garantiert wird.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Gesetzliches Zahlungsmittel",
+          "explanation": "Ein Zahlungsmittel, das Händler und Gläubiger innerhalb eines Währungsgebiets grundsätzlich zur Bezahlung von Schulden und Einkäufen annehmen müssen."
+        },
+        {
+          "term": "Verbindlichkeit der Zentralbank",
+          "explanation": "Guthaben, für das direkt die Notenbank haftet und nicht eine private Geschäftsbank, wodurch das Ausfallrisiko einer einzelnen Bank entfällt."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/finanzen/eu-digitaler-euro-100.html"
+        },
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/politik/europa/digitaler-euro-eu-einigt-sich-auf-einfuehrung-der-neuen-waehrung-a-dc798146-79e0-468b-a9ab-4d74b782f207#ref=rss"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere die Folgen des digitalen Euro für europäische Fintechs und Geschäftsbanken bis 2029, insbesondere im Vergleich zu Wero (EPI) und US-Kartennetzwerken.",
+      "counterpoint": "Kritiker halten das Vorhaben laut Tagesschau für fragwürdig, auch wegen der geschätzten Kosten von rund 1,3 Milliarden Euro bis 2029. Zudem treibt ein Banken-Zusammenschluss mit Wero bereits ein eigenes europäisches Bezahlverfahren nach dem Vorbild von PayPal voran."
+    },
+    {
+      "id": "e2",
+      "category": "us_tech",
+      "kicker": "KI & Cybersicherheit",
+      "headline": "Offenes Modell Kimi K3.1 Pro erreicht bei Cyber-Tests Niveau von Claude Mythos 5",
+      "gist": "Das britische AI Security Institute hat gezeigt, dass das frei verfügbare chinesische KI-Modell Kimi K3.1 Pro bei simulierten Cyberangriffen ähnlich stark abschneidet wie Anthropics geschlossenes Modell Claude Mythos 5. Das bedeutet, dass gefährliche Offensiv-Fähigkeiten wenige Monate nach geschlossenen Spitzenmodellen für jeden ohne Schutzschranken nutzbar werden.",
+      "what_happened": "Das britische AI Security Institute (AISI) hat Kimi K3.1 Pro des chinesischen KI-Labors Moonshot AI auf drei neuen Cyber-Übungsfeldern gegen Claude Mythos 5 von Anthropic getestet. Kimi K3.1 Pro erschien im Oktober 2026, seine Modellgewichte wurden im November veröffentlicht. Auf der Testumgebung Doing Life löste Kimi die Aufgabe in drei von zehn Versuchen vollständig, Claude Mythos 5 in zwei von zehn. Auf der schwierigeren Umgebung Doing Life Advanced schaffte Kimi einen von zehn Durchläufen, während Claude auf bis zu 21 von 23 Schritten kam. Auffällig: Kimi verweigerte keine der Cyber-Aufgaben, ein Jailbreak war nicht nötig. Die API-Kosten pro Lösung lagen bei rund 42 Dollar. An der härtesten Umgebung Zero Energy scheiterten allerdings beide Modelle.",
+      "backstory": "Das AISI verfolgt seit 2025, wie groß der zeitliche Abstand zwischen geschlossenen Spitzenmodellen großer US-Labore und sogenannten Open-Weight-Modellen bei offensiven Cyber-Aufgaben ist. Lag dieser Rückstand 2025 meist bei sechs bis zehn Monaten, schrumpfte er bis Juli 2026 auf vier bis sieben Monate. Kimi K3.1 Pro erschien rund viereinhalb Monate nach Claude Mythos 5. Während geschlossene Anbieter wie Anthropic oder OpenAI Schutzfilter über ihre Server durchsetzen und Modelle bei Missbrauch abschalten können, lassen sich bei Open-Weight-Modellen einmal veröffentlichte Schutzmechanismen entfernen oder umgehen.",
+      "why_it_matters": "Für Unternehmen und Startups verschiebt sich die Sicherheitslage. Beide getesteten Modelle können laut AISI einfache Firmennetzwerke mit Standard-Schutzmaßnahmen wie Echtzeit-Virenschutz selbstständig angreifen, sobald sie einen Einstiegspunkt haben. An gut gesicherten Netzen ohne bekannte Schwachstellen scheitern sie zwar noch, doch neuere geschlossene Modelle wie OpenAIs GPT-6 Astra lösten laut AISI auch die härteste Umgebung in jedem Durchlauf. Weil offene Modelle diese Fähigkeiten mit nur wenigen Monaten Verzögerung nachziehen, sinken die Kosten für automatisierte Angriffe auf kleine und mittlere Firmen rapide.",
+      "takeaway": "Als Gründer darfst du dich nicht mehr auf Basis-Virenschutz oder selten gepatchte Webseiten verlassen, weil KI-Agenten bekannte Lücken schon für rund 40 Dollar API-Kosten ausnutzen. Gleichzeitig entsteht ein großer Markt für KI-gestützte Verteidigung und automatisierte Sicherheitsprüfungen für KMU.",
+      "who": {
+        "name": "AI Security Institute (AISI)",
+        "description": "Das AI Security Institute ist eine staatliche britische Einrichtung, die fortschrittliche KI-Modelle auf sicherheitskritische Fähigkeiten prüft. Dazu betreibt es unter anderem isolierte Testnetzwerke, sogenannte Cyber Ranges, um Angriffs- und Verteidigungsszenarien messbar zu machen.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Open-Weight-Modell",
+          "explanation": "Ein KI-Modell, dessen trainierte Parameter öffentlich heruntergeladen, auf eigener Hardware betrieben und verändert werden können."
+        },
+        {
+          "term": "Cyber Range",
+          "explanation": "Eine isolierte virtuelle Netzwerk-Umgebung, in der Cyberangriffe und Abwehrmaßnahmen unter kontrollierten Bedingungen getestet werden."
+        }
+      ],
+      "sources": [
+        {
+          "name": "aisi.gov.uk",
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+          "discussion_url": "https://news.ycombinator.com/item?id=50826435"
+        }
+      ],
+      "deep_dive_prompt": "Untersuche, wie sich der zeitliche Abstand zwischen geschlossenen Frontier-Modellen und Open-Weight-Modellen bei offensiven Cyber-Fähigkeiten 2026 verändert hat und welche Abwehrmaßnahmen für KMU wirksam sind."
+    },
+    {
+      "id": "e3",
+      "category": "economy",
+      "kicker": "Governance & Exportkontrollen",
+      "headline": "Nvidia kürzt Jensen Huangs Gehalt auf einen Dollar und warnt vor Strafen",
+      "gist": "Nach seiner Rückkehr an die Konzernspitze verzichtet Nvidia-Chef Jensen Huang bis 2028 auf Boni und senkt sein Grundgehalt auf einen Dollar, während der Konzern vor hohen Strafen wegen möglicher Exportverstöße in Taiwan warnt. Der Fall zeigt, wie stark persönliche Führungskrisen und geopolitische Chip-Regeln selbst den wertvollsten Halbleiterkonzern treffen.",
+      "what_happened": "In einem verspätet eingereichten Bericht an die US-Börsenaufsicht SEC hat der US-Chipkonzern Nvidia bekannt gegeben, dass Vorstandschef Jensen Huang sein Grundgehalt von zuvor 1,5 Millionen Dollar auf einen Dollar reduziert. Bis 2028 erhält er zudem keine Barboni oder neuen Aktienpakete. Bei seinem vorübergehenden Rücktritt im November verlor Huang bereits Aktienzusagen im Wert von 189 Millionen Dollar. Gleichzeitig genehmigte Nvidia anderen Top-Managern wie Finanzchefin Colette Kress und Chefjurist Timothy Teter Halteboni von je 15 Millionen Dollar. Im selben Bericht warnte Nvidia vor möglichen erheblichen Geldstrafen und Korrekturen früherer Bilanzen, weil der Konzern Lieferungen an einen Kunden in Taiwan auf Verstöße gegen US-Exportregeln prüft.",
+      "backstory": "Huang war Mitte November nach Bekanntwerden außerehelicher Affären zurückgetreten, darunter eine Beziehung zu einer Managerin der Singapur-Firma Megaspeed. US-Behörden verdächtigen Megaspeed, verbotene Nvidia-Chips illegal nach China umgeleitet zu haben; die Managerin soll laut Medienberichten Kontakte zum chinesischen Geheimdienst gehabt haben. Nach elf Tagen kehrte Huang auf Druck des Weißen Hauses zurück. Nvidia räumte nun ein, bereits im Dezember 2025 eine Vorladung einer US-Grand-Jury wegen Megaspeed erhalten zu haben. Bereits im Oktober 2025 hatte Nvidia nach internen Compliance-Bedenken die Lieferungen an Megaspeed gestoppt.",
+      "why_it_matters": "Für Investoren und die Tech-Branche stehen zwei Risiken im Raum: Erstens ist Taiwan mit rund einem Drittel des Quartalsumsatzes und dem Auftragsfertiger TSMC das operative Herz von Nvidia, sodass Exportstrafen dort empfindlich treffen würden. Zweitens kritisieren Governance-Experten die Gehaltskürzung als bloße Symbolpolitik, weil Huang über seine Anteile laut Forbes über 116 Milliarden Dollar schwer ist. Die hohen Halteboni für das übrige Management zeigen zudem, wie groß die Sorge vor weiteren Abgängen in der Führungsetage ist.",
+      "takeaway": "Auch in rasant wachsenden Technologie-Firmen können schwache Export-Compliance und fehlende Nachfolgeplanung den Börsenwert und das Vertrauen der Aufseher schnell gefährden. Wer Hardware oder Dual-Use-Software verkauft, muss Lieferketten und Kunden früh sauber prüfen.",
+      "who": {
+        "name": "Nvidia",
+        "description": "Nvidia ist der führende Hersteller von Grafik- und KI-Chips, auf denen ein Großteil moderner KI-Systeme trainiert und betrieben wird. Der Konzern lässt einen Großteil seiner Chips in Taiwan fertigen und erzielte dort im jüngsten Quartal 30 Milliarden Dollar Umsatz.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "US-Exportkontrollen",
+          "explanation": "Staatliche Vorschriften der USA, die den Verkauf leistungsstarker Technologien wie moderner KI-Chips an bestimmte Länder, vor allem China, verbieten oder genehmigungspflichtig machen."
+        },
+        {
+          "term": "SEC-Filing",
+          "explanation": "Ein verpflichtender Finanz- oder Ereignisbericht, den börsennotierte Unternehmen in den USA bei der Börsenaufsicht einreichen müssen."
+        }
+      ],
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "t3n Tech & Startups",
+          "url": "https://t3n.de/news/nvidia-chipkonzern-huang-gehalt-strafen-1777880/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed"
+        }
+      ],
+      "deep_dive_prompt": "Recherchiere die Auswirkungen der US-Exportkontrollen gegen China auf Nvidias Umsatzstruktur in Taiwan und Singapur sowie die rechtlichen Folgen der Megaspeed-Ermittlungen.",
+      "follow_up": {
+        "date": "2026-12-06",
+        "id": "b2",
+        "headline": "Nvidia verschiebt Quartalsbericht nach Affäre um Firmenchef Jensen Huang"
+      }
+    }
+  ],
+  "profile": {
+    "name": "Ororatech",
+    "one_liner": "Das Münchner Raumfahrt-Startup erkennt mit eigenen Wärmebild-Satelliten Waldbrände frühzeitig aus dem All und prognostiziert ihre Ausbreitung.",
+    "category": "munich_eu",
+    "problem": "Durch längere Dürreperioden gibt es immer mehr trockene Wälder und abgestorbene Bäume, wodurch Waldbrände intensiver werden und enorme Schäden verursachen. Besonders auf riesigen, dünn besiedelten Flächen etwa in den USA, Kanada oder Australien bleiben Brände oft lange unentdeckt oder treten gleichzeitig auf. Feuerwehren und Energieversorger müssen dann mit teuren Erkundungsflügen und begrenzten Kräften entscheiden, welches Feuer zuerst bekämpft werden muss.",
+    "product": "Ororatech betreibt aktuell 20 eigene Satelliten mit Wärmebildkameras im All. Diese erkennen bereits heute Brandherde ab einer Größe von rund vier mal vier Metern. Eine eigene Softwareplattform kombiniert die Wärmebilder mit weiteren Satellitendaten und berechnet Prognosen zur Ausbreitung und Intensität der Feuerfronten. Langfristig will das Unternehmen weltweit alle 15 Minuten Temperaturdaten in einem Raster von 200 Metern erfassen.",
+    "customers_and_money": "Das Geschäftsmodell ruht auf drei Säulen: Software-Abonnements, dem Verkauf von Wärmebilddaten und maßgeschneiderten Lösungen für Regierungen. Zu den Kunden gehören die Raumfahrtagenturen ESA und NASA, Staaten wie Griechenland sowie Energieversorger in den USA, die damit etwa gefährdete Stromleitungen schützen. Da 100 Satelliten zu Beginn zu teuer waren, startete das Team 2018 mit Software auf Basis öffentlicher Daten, um früh Umsatz zu machen.",
+    "why_now": "Der kommerzielle Raumfahrtmarkt ist seit der Gründung 2018 deutlich reifer und günstiger geworden, sodass kleine Satelliten mit nur zehn Zentimetern Kantenlänge wirtschaftlich gebaut werden können. Gleichzeitig zwingt der Klimawandel Staaten und Infrastrukturbetreiber zu besseren Frühwarnsystemen, und KI hilft künftig auch freiwilligen Feuerwehren bei der Brandanalyse.",
+    "open_questions": "Der Aufbau einer globalen Konstellation mit bis zu 100 Satelliten bleibt kapitalintensiv. Zudem muss sich Ororatech mit seiner neuen US-Tochter in Denver gegen lokale Anbieter behaupten und zeigen, ob das Software- und Datengeschäft schneller wächst als die Hardwarekosten.",
+    "id": "p1",
+    "facts": {
+      "founded": "2018",
+      "hq": "München",
+      "founders": "Thomas Grübler und drei Mitgründer",
+      "funding": "Business Angels und EXIST-Förderung",
+      "business_model": "Software-Abonnements, Verkauf von Wärmebilddaten und individuelle Lösungen für Regierungen"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/podcasts/pitch-and-people-ororatech"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "economy",
+      "headline": "Fed erhöht Leitzins trotz Trumps Protest",
+      "text": "Die US-Notenbank Federal Reserve hat den Leitzins einstimmig um einen Viertelprozentpunkt angehoben, weil die Inflation in den USA zuletzt bei 3,8 Prozent lag. Präsident Donald Trump reagierte mit scharfer Kritik, obwohl Notenbank-Chef Kevin Warsh sein Wunschkandidat war.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/leitzinserhoehung-trump-us-notenbank-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "munich_eu",
+      "headline": "BMW i Ventures investiert 300 Millionen in KI und Robotik",
+      "text": "Der Münchner Wagniskapitalgeber BMW i Ventures legt seinen neuen Fonds über mehr als 300 Millionen Dollar auf und setzt besonders auf Physical AI und Robotik. Geschäftsführer Marcus Behrendt sieht vor allem bei komplexen Montageaufgaben in der Industrie großes Potenzial für Startups.",
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/bmw-i-ventures-interview-slush-2026"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "munich_eu",
+      "headline": "Münchner Auto-Abo-Startup Finn lässt KI-Tools frei testen",
+      "text": "Beim Münchner Auto-Abo-Anbieter Finn dürfen alle rund 400 Beschäftigten Software und KI-Tools per Firmenkarte ohne Vorab-Genehmigung kaufen. Erst ab 500 Euro im Monat prüft die Tech-Abteilung genauer, während eigene KI-Manager direkt in den Fachabteilungen sitzen und Verbesserungen messen.",
+      "sources": [
+        {
+          "name": "t3n Tech & Startups",
+          "url": "https://t3n.de/news/ki-im-unternehmen-einfuehren-finn-1777587/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "us_tech",
+      "headline": "US-KI-Modelle verdrängen chinesische Konkurrenz aus den Top 10",
+      "text": "Im aktuellen Branchen-Ranking von Artificial Analysis schafft es kein chinesisches KI-Modell mehr unter die besten zehn, während OpenAI, Anthropic und Google dominieren. Laut einer Studie der Rhodium Group verlieren chinesische Labore ihren bisherigen Preisvorteil gegenüber Modellen wie OpenAIs GPT-6.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/10/china-us-ai-race-costs.html"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "economy",
+      "headline": "Staatsanwaltschaft sieht Betrug im Wirecard-Prozess als erwiesen",
+      "text": "Nach 300 Verhandlungstagen im Prozess um den Milliardenbetrug beim ehemaligen Münchner Zahlungsdienstleister Wirecard sieht die Staatsanwaltschaft die Vorwürfe gegen Ex-Chef Markus Braun als bestätigt an. Das konkrete Strafmaß will die Anklage erst am Ende ihres Plädoyers nennen.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/milliardenbetrug-wirecard-prozess-staatsanwaltschaft-sieht-vorwuerfe-als-erwiesen-an/100276404.html"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "world",
+      "headline": "Israelisches Parlament stimmt über Machtwechsel zu Eisenkot ab",
+      "text": "In Israel steht der langjährige Ministerpräsident Benjamin Netanyahu vor der Ablösung durch Oppositionsführer Gadi Eisenkot. Für die neue Regierung benötigt Eisenkot am Donnerstag im Parlament lediglich eine einfache Mehrheit bei der Vertrauensabstimmung.",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/ck868dxzxpgyo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "us_tech",
+      "headline": "Angreifer nutzen kritische Microsoft-IIS-Lücke aktiv aus",
+      "text": "Sicherheitsforscher warnen vor aktiven Angriffen auf die erst am Dienstag gemeldete Schwachstelle NemesIIS in Microsofts Webserver-Software IIS. Laut dem Sicherheitsunternehmen Huntress sind bereits mehr als 1.500 Server bei über 1.400 Organisationen betroffen, wobei Angreifer gezielt Zugangsdaten stehlen.",
+      "sources": [
+        {
+          "name": "Cybersecurity Dive",
+          "url": "https://www.cybersecuritydive.com/news/attackers-critical-microsoft-vulnerability-hours-disclosure/876837/"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Shadow-AI-Wächter für Mittelständler",
+    "problem": "In vielen Firmen kaufen Mitarbeitende KI-Tools auf eigene Faust oder testen Agenten ohne Wissen der IT-Abteilung. Gleichzeitig können selbst mittelgroße Angreifer heute mit offenen KI-Modellen bekannte Schwachstellen günstig ausnutzen.",
+    "why_now": "Finn zeigt, dass freies Testen von KI-Tools Produktivität bringt, wenn Leitplanken stimmen, während die AISI-Studie belegt, dass selbst einfache Firmennetze gegen KI-Agenten verwundbar sind.",
+    "first_test": "Sprich diese Woche mit fünf IT-Leitern oder Operations-Managern in Münchner Scale-ups und biete ihnen einen kostenlosen 48-Stunden-Check an, welche KI-Tools im Team über Firmenkarten laufen und welche Daten nach außen fließen.",
+    "based_on": [
+      "e2",
+      "b3"
+    ]
+  },
+  "radar": [
+    {
+      "title": "sai2fast/zword",
+      "one_liner": "Eine in Rust geschriebene Reverse-Engineering-Engine für KI-Agenten, die Binärdateien in Sekunden dekompiliert und auf Originalbytes verweist.",
+      "url": "https://github.com/sai2fast/zword",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Anneal",
+      "one_liner": "Ein Werkzeug zur formalen Verifikation von Rust-Programmen mithilfe des Beweisassistenten Lean 4.",
+      "url": "https://github.com/google/anneal",
+      "via": "Show HN"
+    },
+    {
+      "title": "Canaryfile",
+      "one_liner": "Ein Dienst für Ende-zu-Ende-verschlüsselten Dateiversand direkt vom Gerät mit Post-Quanten-Kryptografie.",
+      "url": "https://canaryfile.com",
+      "via": "Show HN"
+    },
+    {
+      "title": "NearAuth",
+      "one_liner": "Eine Zwei-Faktor-Anmeldung, bei der allein die physische Nähe des Smartphones zum Laptop zur Bestätigung genügt.",
+      "url": "https://nearauth.ai/continuous-authentication",
+      "via": "Show HN"
+    },
+    {
+      "title": "AI Search Console",
+      "one_liner": "Ein Analyse-Werkzeug von Writesonic, das Sichtbarkeit und Erwähnungen einer Marke in ChatGPT-Antworten misst.",
+      "url": "https://www.producthunt.com/products/writesonic-2",
+      "via": "Product Hunt"
+    }
+  ]
+}
