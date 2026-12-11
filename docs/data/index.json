@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-10T10:49:47.050477+01:00",
-  "latest_daily": "2026-12-10",
+  "updated_at": "2026-12-11T22:04:43.519919+01:00",
+  "latest_daily": "2026-12-11",
   "latest_weekly": "2026-W49",
   "daily": [
+    {
+      "date": "2026-12-11",
+      "weekday_de": "Freitag",
+      "headline": "OpenAI bringt sein erstes nativ multimodales Flaggschiff GPT-6.3 Astra, während München einen neuen Life-Science-Accelerator erhält.",
+      "reading_time_min": 9,
+      "story_count": 10,
+      "schema": 2,
+      "path": "data/daily/2026-12-11.json"
+    },
     {
       "date": "2026-12-10",
       "weekday_de": "Donnerstag",
