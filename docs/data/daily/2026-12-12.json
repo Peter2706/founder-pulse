@@ -1,0 +1,296 @@
+{
+  "schema": 2,
+  "date": "2026-12-12",
+  "weekday_de": "Samstag",
+  "generated_at": "2026-12-12T10:55:14+01:00",
+  "reading_time_min": 9,
+  "word_count": 1719,
+  "stats": {
+    "sources_ok": 21,
+    "sources_total": 21,
+    "items": 192
+  },
+  "headline_of_day": "OpenAI verschiebt sein erstes Hardware-Gerät auf 2027, Volkswagen baut in Dresden künftig Chips statt Autos und ein Hackerangriff trifft hunderttausende Flugpassagiere.",
+  "in_60_seconds": [
+    {
+      "text": "OpenAI wird sein gemeinsam mit Ex-Apple-Designer Jony Ive entwickeltes Consumer-Gerät nicht mehr 2026 zeigen. Der erste Einblick verschiebt sich auf 2027, während ein Rechtsstreit mit Apple die Lieferkette belastet.",
+      "ref": "e1"
+    },
+    {
+      "text": "Volkswagen wandelt seine Gläserne Manufaktur in Dresden nach dem Aus der Autoproduktion in ein Chip-Entwicklungszentrum um. Die Zahl der Beschäftigten könnte langfristig von 280 auf bis zu 800 steigen.",
+      "ref": "e2"
+    },
+    {
+      "text": "Ein Cyberangriff auf den Londoner Zahlungsdienstleister Apexx hat persönliche Daten von rund 575.000 Passagieren bei Ryanair und Jet2 offengelegt. Auch Wizz Air meldete unbefugte Zugriffe auf Kundenkonten.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Startup Air2Growth baut modulare Anlagen zur Düngerproduktion direkt auf dem Bauernhof. Zwei Pilotprojekte sollen die Technik im Sommer im Praxiseinsatz testen.",
+      "ref": "p1"
+    },
+    {
+      "text": "US-Abgeordnete haben mit dem TRACE Act einen Gesetzentwurf vorgestellt, der Plattformen wie Hugging Face und GitHub zur Registrierung von Nutzern chinesischer Open-Weight-KI-Modelle verpflichten würde.",
+      "ref": "b1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "us_tech",
+      "kicker": "KI-Hardware",
+      "headline": "OpenAI verschiebt Enthüllung seines ersten Hardware-Geräts auf 2027",
+      "gist": "OpenAI wird sein gemeinsam mit dem früheren Apple-Designer Jony Ive entwickeltes KI-Gerät nicht mehr 2026 vorstellen, sondern erst 2027. Die Verzögerung zeigt, wie schwer der Schritt von reiner Software in die Hardware-Produktion fällt.",
+      "what_happened": "Das US-KI-Unternehmen OpenAI hat gegenüber dem Wirtschaftsmagazin Fortune bestätigt, dass es sein geplantes Endkundengerät nicht mehr im Jahr 2026 präsentieren wird. Einen genauen Grund für die Verschiebung auf 2027 nannte das Unternehmen nicht, obwohl der Verkauf ohnehin erst für 2027 vorgesehen war. Noch Anfang des Jahres hatte OpenAI einen ersten Einblick für 2026 in Aussicht gestellt. Laut Medienberichten soll das Design des ersten Geräts einer geplanten Produktfamilie bereits seit mindestens Juli 2026 feststehen. Gerüchten zufolge handelt es sich um einen bildschirmlosen Lautsprecher in Form eines Hockey-Pucks, der auf den neuen Agenten-Assistenten Dots aufbaut. Firmenchef Sam Altman sprach am Freitag lediglich von einem grundlegend neuen Formfaktor und bat die Presse, mögliche Leaks vorab nicht zu veröffentlichen.",
+      "backstory": "OpenAI bereitet laut Fortune einen Börsengang im kommenden Jahr vor und sucht nach neuen Einnahmequellen jenseits klassischer Software-Abos. Zwar nutzen 1,2 Milliarden Menschen ChatGPT jede Woche, doch laut Finanzchefin Sarah Friar zahlen 90 Prozent davon nichts. Ein eigenes Alltagsgerät soll Nutzer enger binden. Gleichzeitig steckt OpenAI in einem heftigen Rechtsstreit mit Apple um Geschäftsgeheimnisse rund um die neue Hardware. Laut einer Gerichtsakte vom 27. November beendete ein Zulieferer die Zusammenarbeit mit OpenAI aus Angst, Aufträge von Apple zu verlieren. Ein anderer Fertiger verlagerte Arbeiten für OpenAI auf Nachtschichten.",
+      "why_it_matters": "Die Verzögerung zeigt die Risiken von Hardware-Projekten für Software-Konzerne: Lieferketten, Materialbeschaffung und Fertigung lassen sich deutlich weniger flexibel steuern als Code-Updates. Zudem drängen Wettbewerber bereits in den Markt. Meta verkauft seit diesem Monat mit dem Muse Charm für 299 US-Dollar ein eigenes tragbares Gerät für seinen KI-Assistenten Muse. Für OpenAI kommt erschwerend hinzu, dass der geplante Agenten-Assistent Dots laut Unternehmensangaben sehr viel Rechenleistung benötigt und diese Kapazitäten erst eingeplant werden müssen.",
+      "takeaway": "Wer als Software-Gründer ein Hardware-Produkt plant, sollte deutlich längere Vorlaufzeiten und Abhängigkeiten bei Zulieferern einpreisen. Ein starker Wettbewerber kann indirekt über gemeinsame Fertigungspartner Druck auf die eigene Lieferkette ausüben.",
+      "who": {
+        "name": "OpenAI",
+        "description": "OpenAI ist das US-Unternehmen hinter dem KI-Chatbot ChatGPT, der wöchentlich von rund 1,2 Milliarden Menschen genutzt wird. Für das Hardware-Projekt übernahm OpenAI im Mai 2025 das Designstudio io des ehemaligen Apple-Chefdesigners Jony Ive.",
+        "facts": {
+          "founders": "Sam Altman (CEO)",
+          "funding": "Bewertung von 1,25 Billionen US-Dollar",
+          "business_model": "Abonnements für ChatGPT Pro und Plus sowie Ausbau des Werbegeschäfts für kostenlose Nutzer"
+        }
+      },
+      "terms": [
+        {
+          "term": "Agentischer Assistent",
+          "explanation": "Eine KI-Software, die nicht nur Fragen beantwortet, sondern selbstständig mehrstufige Aufgaben für Nutzer ausführt."
+        },
+        {
+          "term": "Formfaktor",
+          "explanation": "Die physische Bauform, Größe und Gestaltung eines elektronischen Geräts wie Smartphone, Lautsprecher oder Brille."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fortune",
+          "url": "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere die Hardware-Strategie von OpenAI mit Jony Ives Team io, die Rolle von Dots und die Konkurrenz zu Metas Muse Charm."
+    },
+    {
+      "id": "e2",
+      "category": "munich_eu",
+      "kicker": "Industrie & Halbleiter",
+      "headline": "Volkswagen baut Gläserne Manufaktur in Dresden zum Chip-Entwicklungszentrum um",
+      "gist": "Volkswagen verwandelt seine frühere Autofabrik in Dresden nach dem Produktionsende in einen Forschungsstandort für eigene Fahrzeugchips. Der Schritt soll Hunderte Arbeitsplätze sichern und dem Konzern mehr Kontrolle über künftige Auto-Elektronik geben.",
+      "what_happened": "Der deutsche Autokonzern Volkswagen hat mitgeteilt, die Gläserne Manufaktur in Dresden zu einem Forschungs- und Entwicklungszentrum für Halbleiter umzubauen. Gemeinsam mit Technologiepartnern sollen dort künftig eigene Chips der Familie Lambda 51 entstehen, die ab den 2030er-Jahren weltweit in allen Fahrzeugen des Konzerns zum Einsatz kommen sollen. Geplant sind Entwicklung und Prototypenbau vor Ort, während externe Partner später die Serienfertigung übernehmen. Zuletzt arbeiteten dort rund 280 Menschen. Laut Beschaffungsvorstand Karsten Schnake könnten es künftig 600 bis 800 Beschäftigte werden. Zusätzlich ist mit der Technischen Universität Dresden ein Innovationscampus für KI und Robotik geplant, und die Fahrzeugauslieferung bleibt bestehen.",
+      "backstory": "Nach dem endgültigen Aus der Autoproduktion in Dresden Ende vergangenen Jahres war die Zukunft des Prestige-Standorts zunächst offen. In der Gläsernen Manufaktur waren zuvor die Luxuslimousine Phaeton, der E-Golf und der ID.3 gebaut worden. Gleichzeitig steckt der Konzern bei mehreren klassischen Werken unter Druck: Für Zwickau, Emden, Hannover und den Audi-Standort Neckarsulm sieht die Konzernspitze laut Bericht keine wettbewerbsfähige Folgebelegung. Dresden liegt jedoch inmitten eines bestehenden Halbleiter-Clusters, was die Ansiedlung von Chip-Forschung erleichtert.",
+      "why_it_matters": "Moderne Fahrzeuge werden immer stärker von Software, Infotainment, Fahrassistenz und KI bestimmt, wofür maßgeschneiderte Prozessoren nötig sind. Indem Volkswagen das Chip-Design selbst in die Hand nimmt, verringert der Konzern die Abhängigkeit von externen Zulieferern. Gleichzeitig zeigt der Fall den Strukturwandel in der deutschen Autoindustrie: Während klassische Montagelinien wie in Zwickau um ihre Perspektive bangen, entstehen neue Arbeitsplätze in Halbleiterentwicklung, KI und Robotik.",
+      "takeaway": "Für Gründer im DeepTech-Umfeld zeigt der Umbau, wie stark etablierte Industriekonzerne nach Halbleiter-, KI- und Robotik-Kompetenz suchen. Standorte in Nähe starker technischer Universitäten wie Dresden oder München profitieren als Kooperationspartner besonders.",
+      "who": {
+        "name": "Volkswagen",
+        "description": "Volkswagen ist einer der größten Autokonzerne der Welt mit Hauptsitz in Deutschland. In der Gläsernen Manufaktur in Dresden produzierte der Konzern 24 Jahre lang Fahrzeuge, zuletzt das Elektroauto ID.3, bevor die Fertigung Ende des Vorjahres endete.",
+        "facts": {
+          "business_model": "Entwicklung, Produktion und weltweiter Vertrieb von Fahrzeugen",
+          "employees": "rund 280 Beschäftigte zuletzt in Dresden, künftig 600 bis 800 möglich"
+        }
+      },
+      "terms": [
+        {
+          "term": "Halbleiter-Prototypenbau",
+          "explanation": "Die frühe Fertigung einzelner Testchips, um deren Funktion vor der teuren Massenproduktion zu prüfen."
+        },
+        {
+          "term": "Infotainment",
+          "explanation": "Die Verbindung aus Informations- und Unterhaltungssystemen wie Navigation, Medien und Fahrzeugsteuerung im Auto."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/mobilitaet/volkswagen-glaeserne-manufaktur-in-dresden-wird-chip-entwicklungszentrum-a-427fc2a1-3f7c-4601-86b4-10122fc6ec91#ref=rss"
+        }
+      ],
+      "deep_dive_prompt": "Untersuche Volkswagens Halbleiterstrategie rund um die Chipfamilie Lambda 51 und die Rolle des Standorts Dresden im europäischen Chip-Ökosystem."
+    },
+    {
+      "id": "e3",
+      "category": "world",
+      "kicker": "Cybersicherheit",
+      "headline": "Cyberangriff auf Zahlungsdienstleister legt Daten von 575.000 Flugpassagieren offen",
+      "gist": "Ein Hackerangriff auf den Londoner Zahlungsdienstleister Apexx hat persönliche Daten von rund 575.000 Kunden der Fluggesellschaften Ryanair und Jet2 kompromittiert. Der Vorfall zeigt, wie verwundbar große Konzerne über ihre externen Software- und Zahlungspartner sind.",
+      "what_happened": "Bei einem Sicherheitsvorfall beim Zahlungsabwickler Apexx wurden laut Firmenangaben und Medienberichten Daten von etwa 500.000 Passagieren der irischen Billigfluglinie Ryanair sowie rund 75.000 Kunden des britischen Ferienfliegers Jet2 gestohlen. Betroffen sind vor allem Namen, Kontaktdaten und Buchungsnummern. Bei Jet2 wurden laut Financial Times zudem in 23 Fällen Zahlungsdaten eingesehen. Ryanair stoppte während der Untersuchung die Zahlungsabwicklung über Apexx und informierte die Datenschutzbehörden. Unabhängig davon meldete auch die ungarische Airline Wizz Air am Donnerstag unbefugte Zugriffe auf Kundenkonten, bei denen E-Mail-Adressen eingesehen wurden, und rief Nutzer zum Passwortwechsel auf.",
+      "backstory": "Fluggesellschaften und Reiseplattformen nutzen für Buchungen und Zahlungen ein dichtes Netz aus externen Dienstleistern, damit Kundendaten international verarbeitet werden können. Bereits im Oktober war ein Datenleck beim spanischen Reservierungssoftware-Anbieter Amadeus bekannt geworden, das rund 53.000 Buchungen von Cathay Pacific und 92.000 Kunden von Japan Airlines betraf. In derselben Woche meldeten zudem der australische Handelsriese Woolworths, die australische Post, die britische Verkaufsplattform Gumtree und die Hotelkette Premier Inn Sicherheitsvorfälle.",
+      "why_it_matters": "Selbst wenn die eigene IT eines Unternehmens sauber abgesichert ist, reicht eine Lücke bei einem einzigen Dienstleister, um Hunderttausende Kundendaten zu gefährden. Für Fluggesellschaften sind abgegriffene Buchungsnummern und Kontaktdaten besonders heikel, weil Angreifer damit gezielte Betrugsversuche starten oder Buchungen manipulieren können. Unternehmen müssen daher nicht nur ihre eigenen Systeme prüfen, sondern auch die Sicherheitsstandards und Zugriffsrechte ihrer gesamten Lieferkette streng kontrollieren.",
+      "takeaway": "Als Startup solltest du externe Dienste für Zahlungen oder Logins nach dem Prinzip minimaler Datenweitergabe anbinden. Wenn ein Zulieferer gehackt wird, fällt der Vertrauensverlust rechtlich und kommunikativ trotzdem auf dein Produkt zurück.",
+      "who": {
+        "name": "Apexx",
+        "description": "Apexx ist ein Zahlungsdienstleister mit Sitz in London, der für Unternehmen wie die Fluggesellschaften Ryanair und Jet2 Bezahlvorgänge technisch abwickelt.",
+        "facts": {
+          "hq": "London",
+          "business_model": "Zahlungsabwicklung als Dienstleistung für Unternehmenskunden"
+        }
+      },
+      "terms": [
+        {
+          "term": "Zahlungsdienstleister",
+          "explanation": "Ein spezialisiertes Unternehmen, das im Hintergrund Kreditkarten- und Online-Zahlungen für Händler oder Airlines abwickelt."
+        },
+        {
+          "term": "Datenleck",
+          "explanation": "Ein Vorfall, bei dem Unbefugte Zugriff auf vertrauliche oder personenbezogene Informationen eines Unternehmens erhalten."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/unternehmen/ryanair-wizzair-cyberangriff-100.html"
+        },
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere Supply-Chain-Angriffe auf Zahlungsdienstleister und Buchungssysteme in der Reisebranche anhand der Fälle Apexx und Amadeus."
+    }
+  ],
+  "profile": {
+    "name": "Air2Growth",
+    "one_liner": "Das Münchner Startup entwickelt modulare Anlagen, mit denen Landwirte eigenen Dünger direkt auf dem Hof herstellen können.",
+    "category": "munich_eu",
+    "problem": "Die klassische Düngerproduktion verursacht hohe CO2-Emissionen und findet meist in großen zentralen Anlagen im Ausland statt. Dadurch sind landwirtschaftliche Betriebe stark von globalen Lieferketten und geopolitischen Krisen abhängig, was immer wieder zu Lieferengpässen und stark steigenden Preisen führt.",
+    "product": "Air2Growth baut kompakte, modulare Anlagen für die dezentrale Düngerproduktion direkt am Hof. Landwirte sollen damit ihren Bedarf vor Ort und unabhängig von langen Transportwegen decken. Im kommenden Sommer sollen zwei mehrwöchige bis mehrmonatige Pilotprojekte die Technik im Alltag testen.",
+    "customers_and_money": "Zielgruppe sind landwirtschaftliche Betriebe, zunächst mit Fokus auf einen Marktstart in Bayern. Bislang finanziert sich das Team bewusst ohne klassisches Risikokapital durch Preisgelder und eigene Mittel, prüft aber angesichts der Kapitalintensität von Hardware künftig den Einstieg von Business Angels.",
+    "why_now": "Geopolitische Spannungen haben die Anfälligkeit globaler Düngerlieferketten offengelegt, während der Druck auf die Landwirtschaft steigt, Emissionen zu senken. Gleichzeitig bietet das Münchner Ökosystem rund um den Makerspace und die TUM Venture Labs Infrastruktur für frühe Hardware-Teams.",
+    "open_questions": "Noch ist offen, ob die Anlagen in den beiden Sommer-Piloten im rauen Hofalltag zuverlässig laufen und sich für Landwirte wirtschaftlich rechnen. Zudem erschwert der aktuelle Fokus vieler Investoren auf KI und Defense die Finanzierung von Nachhaltigkeits-Hardware.",
+    "id": "p1",
+    "facts": {
+      "hq": "München",
+      "founders": "Tim Kothe (Team entstand bei Jugend gründet)",
+      "funding": "bisher gebootstrapped, unter anderem über Preisgelder aus Wettbewerben",
+      "business_model": "Modulare Düngerproduktionsanlagen für landwirtschaftliche Betriebe"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/air2growth-7-fragen"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "us_tech",
+      "headline": "US-Abgeordnete wollen Plattformen für chinesische Open-Weight-KI registrieren lassen",
+      "text": "Die US-Abgeordneten Josh Gottheimer und John Moolenaar haben den Gesetzentwurf TRACE Act vorgestellt. Plattformen wie Hugging Face und GitHub müssten Nutzer bestimmter KI-Modelle aus China wie Qwen oder DeepSeek registrieren. Die Politik begründet dies mit Cyberangriffen, doch der Entwurf träfe auch legale Entwickler weltweit.",
+      "sources": [
+        {
+          "name": "impidev.substack.com",
+          "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+          "discussion_url": "https://news.ycombinator.com/item?id=50852005"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "us_tech",
+      "headline": "Chainalysis kauft israelisches KI-Zahlungsstartup Gen Labs für rund 100 Millionen Dollar",
+      "text": "Das Blockchain-Analyseunternehmen Chainalysis übernimmt das israelische Startup Gen Labs, das Infrastruktur für Zahlungen durch KI-Agenten entwickelt. Der Kaufpreis soll bei rund 100 Millionen US-Dollar in Aktien liegen. Die drei Gründer wechseln in die globale Führungsebene von Chainalysis.",
+      "sources": [
+        {
+          "name": "CTech",
+          "url": "https://www.calcalistech.com/ctechnews/article/rjul11eegxx"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "us_tech",
+      "headline": "Zoox-Mitgründer stellt Lieferroboter Roobot ohne Liefergebühr vor",
+      "text": "Hyprlabs, das neue Startup des früheren Zoox-Chefs Tim Kentley-Klay, hat in San Francisco den Lieferroboter Roobot präsentiert. Das Gerät mit übergroßen Reifen soll Essen von Restaurants liefern, ohne dass Kunden eine Liefergebühr zahlen. Stattdessen verlangt Hyprlabs zehn Prozent Plattformgebühr von den Restaurants.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "munich_eu",
+      "headline": "Münchner Foodtech Circular Grain erhält 125.000 Euro für Drink aus Biertreber",
+      "text": "Das Münchner Startup Circular Grain verarbeitet übrig gebliebenen Biertreber aus Brauereien zu einem proteinreichen Pflanzendrink namens Tremi. Die Deutsche Bundesstiftung Umwelt fördert das von drei Gründerinnen aufgebaute Team mit rund 125.000 Euro. Laut Startup bleiben die Reste danach weiter als Tierfutter nutzbar.",
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/circular-grain-finanzierung"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "munich_eu",
+      "headline": "Sechs TUM-Forschende erhalten bis zu zwölf Millionen Euro ERC-Förderung",
+      "text": "Der Europäische Forschungsrat fördert sechs Wissenschaftlerinnen und Wissenschaftler der Technischen Universität München mit ERC Consolidator Grants von jeweils bis zu zwei Millionen Euro. Die Projekte reichen von DNA-Quantensensoren über GPU-beschleunigte KI-Klimamodelle bis zu neuer Bauchspeicheldrüsenkrebs-Forschung. Die TUM zählt damit insgesamt 292 ERC Grants.",
+      "sources": [
+        {
+          "name": "TUM News",
+          "url": "https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/sechs-forschende-erhalten-erc-consolidator-grants"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "economy",
+      "headline": "Volvo beruft Krisentreffen ein, Aktie fällt auf Rekordtief",
+      "text": "Der schwedische Autobauer Volvo, der mehrheitlich zum chinesischen Konzern Geely gehört, hat seine Belegschaft zu einem Krisentreffen einberufen. Konzernchef Håkan Samuelsson bezeichnete die Lage per E-Mail als kritisch, worauf die Aktie zeitweise um 14 Prozent auf ein Rekordtief fiel. Belastend wirken schwache China-Verkäufe, verzögerte Modelle und US-Zölle.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/mobilitaet/hakan-samuelsson-volvo-beruft-krisentreffen-ein-aktie-stuerzt-auf-rekordtief-a-4a251418-01da-475f-af3a-673d80142fc8#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "world",
+      "headline": "US-Kongress verabschiedet Übergangshaushalt und wendet Shutdown ab",
+      "text": "Kurz vor Ablauf der Finanzierungsfrist hat der US-Senat ein bereits vom Repräsentantenhaus gebilligtes Haushaltsgesetz verabschiedet. Damit verhindern die Abgeordneten in letzter Minute einen Stillstand der US-Regierungsgeschäfte. Für das Inkrafttreten fehlt nur noch die Unterschrift von Präsident Donald Trump.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/ausland/amerika/usa-kein-shutdown-100.html"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "VendorPulse – Echtzeit-Sicherheitsmonitor für Zahlungs- und Buchungspartner",
+    "problem": "Mittelgroße Online-Plattformen, Reiseanbieter und SaaS-Startups binden Dutzende externe Zahlungs- und API-Dienstleister an. Fällt ein solcher Partner wie Apexx einem Hackerangriff zum Opfer, erfahren betroffene Firmen oft zu spät davon und tragen den Vertrauensschaden gegenüber ihren Kunden.",
+    "why_now": "Der Datenabfluss bei Apexx mit 575.000 betroffenen Airline-Passagieren zeigt erneut die Verwundbarkeit von Lieferketten. Gleichzeitig verlangen europäische Datenschutzbehörden schnelle Meldungen und klare Notfallpläne.",
+    "first_test": "Sprich diese Woche mit zehn technischen Leitern kleiner E-Commerce- oder Reise-Startups in München und prüfe, wie sie Sicherheitsvorfälle bei ihren Zahlungsanbietern überwachen und automatische Failover-Regeln testen.",
+    "based_on": [
+      "e3"
+    ]
+  },
+  "radar": [
+    {
+      "title": "sai2fast/zword",
+      "one_liner": "In Rust geschriebene Reverse-Engineering-Engine für KI-Agenten, die Binärdateien in Sekunden dekompiliert.",
+      "url": "https://github.com/sai2fast/zword",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "anshpay/simbox",
+      "one_liner": "Werkzeug, um Apple-Simulatoren und macOS-Umgebungen nahezu nativ auf Linux ohne Mac-Hardware auszuführen.",
+      "url": "https://github.com/anshpay/simbox",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "AI Era",
+      "one_liner": "Eine offene, interaktive Zeitleiste zur Geschichte der Künstlichen Intelligenz seit dem Jahr 1700.",
+      "url": "https://eraofai.org/",
+      "via": "Show HN"
+    },
+    {
+      "title": "Underlay",
+      "one_liner": "Tool zum Ausführen von Arch Linux im Vollbildmodus auf einem Mac ganz ohne Dual-Boot.",
+      "url": "https://seg6.space/underlay/",
+      "via": "Show HN"
+    }
+  ]
+}

@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-11T22:04:43.519919+01:00",
-  "latest_daily": "2026-12-11",
+  "updated_at": "2026-12-12T10:55:14.988730+01:00",
+  "latest_daily": "2026-12-12",
   "latest_weekly": "2026-W49",
   "daily": [
+    {
+      "date": "2026-12-12",
+      "weekday_de": "Samstag",
+      "headline": "OpenAI verschiebt sein erstes Hardware-Gerät auf 2027, Volkswagen baut in Dresden künftig Chips statt Autos und ein Hackerangriff trifft hunderttausende Flugpassagiere.",
+      "reading_time_min": 9,
+      "story_count": 11,
+      "schema": 2,
+      "path": "data/daily/2026-12-12.json"
+    },
     {
       "date": "2026-12-11",
       "weekday_de": "Freitag",
