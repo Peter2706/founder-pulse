@@ -10,3 +10,7 @@ data/raw/*.articles.md
 data/raw/*.articles.json
 # Agent drafts (sources as IDs); the compiled issue lives in docs/data/daily/
 data/drafts/
+
+# Local secrets (API keys) - NEVER commit
+.env
+.env.*
