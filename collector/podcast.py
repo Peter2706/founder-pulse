@@ -49,7 +49,8 @@ KEEP_AUDIO_DAYS = 10
 OUT_SAMPLE_RATE = 44100
 CHAPTER_GAP_MS = 420
 POST_CHIME_GAP_MS = 200
-INTER_REQUEST_DELAY_SEC = 4.5  # Gentle pacing for Google AI Studio Free Tier RPM
+INTER_REQUEST_DELAY_SEC = 21.0  # Google AI Studio Free Tier is 3 RPM / 10 RPD
+MAX_DAILY_CHUNKS = 7            # Stay comfortably below the 10 requests/day Free Tier cap
 
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
 URL_RE = re.compile(r"https?://\S+")
@@ -240,11 +241,10 @@ def build_fallback_script(issue: dict) -> list[dict]:
     return turns
 
 
-def group_into_chapters(turns: list[dict], max_words_per_chunk: int = 520) -> list[dict]:
+def group_into_chapters(turns: list[dict], max_words_per_chunk: int = 580, max_chunks: int = MAX_DAILY_CHUNKS) -> list[dict]:
     """
-    Group turns by chapter while splitting any unusually long chapter so every
-    single Gemini TTS request stays comfortably under token/duration limits.
-    Returns list of {"title": str | None, "is_chapter_start": bool, "turns": list[dict]}.
+    Group turns cleanly by chapter (one request per chapter, max `max_chunks` total)
+    so the whole daily episode stays safely inside Google AI Studio's 10 RPD Free Tier.
     """
     chapters: list[dict] = []
     cur_title = "Überblick"
@@ -280,6 +280,23 @@ def group_into_chapters(turns: list[dict], max_words_per_chunk: int = 520) -> li
         cur_words += w
 
     flush()
+
+    # If we still exceed max_chunks (e.g. >7 chapters), merge the two smallest adjacent chunks
+    while len(chapters) > max_chunks:
+        best_i = 0
+        best_sum = 10**9
+        for i in range(len(chapters) - 1):
+            w_sum = sum(len(x["text"].split()) for x in chapters[i]["turns"] + chapters[i + 1]["turns"])
+            if w_sum < best_sum:
+                best_sum = w_sum
+                best_i = i
+        merged = {
+            "title": chapters[best_i]["title"] or chapters[best_i + 1]["title"],
+            "is_chapter_start": chapters[best_i]["is_chapter_start"],
+            "turns": chapters[best_i]["turns"] + chapters[best_i + 1]["turns"],
+        }
+        chapters[best_i : best_i + 2] = [merged]
+
     return chapters
 
 
@@ -344,14 +361,17 @@ def _call_gemini_tts(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=180, context=SSL_CTX) as resp:
+            with urllib.request.urlopen(req, timeout=150, context=SSL_CTX) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             break
         except urllib.error.HTTPError as exc:
-            err_body = exc.read().decode("utf-8", errors="replace")[:400]
+            err_body = exc.read().decode("utf-8", errors="replace")[:450]
             last_err = f"HTTP {exc.code}: {err_body}"
+            # Stop immediately if the daily Free Tier quota is exhausted
+            if exc.code == 429 and "free_tier_requests" in err_body and "limit: 10" in err_body:
+                raise RuntimeError(f"Gemini TTS Tageslimit (10 Requests/Tag im Free Tier) erreicht: {last_err}") from exc
             if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
-                wait = 12 * (attempt + 1) if exc.code == 429 else 5 * (attempt + 1)
+                wait = 22 * (attempt + 1) if exc.code == 429 else 5 * (attempt + 1)
                 print(f"  [Gemini TTS] {exc.code} — warte {wait}s (Versuch {attempt + 2}/4)...")
                 time.sleep(wait)
                 continue
@@ -448,6 +468,8 @@ def render_podcast(
 
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     final_mp3 = AUDIO_DIR / f"{date}.mp3"
+    cache_dir = ROOT / "data" / "drafts" / ".pod_cache" / date
+    cache_dir.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="fp_gemini_pod_") as tmp:
         tmp_dir = Path(tmp)
@@ -466,17 +488,21 @@ def render_podcast(
         chapters: list[dict] = []
         cursor = 0.0
 
-        print(f"[Podcast] Gemini Native TTS ({model}, {voice_a} & {voice_b}) — {len(chunks)} Kapitel-Blöcke...")
+        print(f"[Podcast] Gemini Native TTS ({model}, {voice_a} & {voice_b}) — {len(chunks)} Blöcke...")
 
         for idx, ch in enumerate(chunks):
-            if idx > 0:
-                time.sleep(INTER_REQUEST_DELAY_SEC)
-            label = ch["title"] or f"Teil {idx + 1}"
+            label = ch["title"] or f"Fortsetzung {idx + 1}"
             w_cnt = sum(len(t["text"].split()) for t in ch["turns"])
-            print(f"  [{idx + 1}/{len(chunks)}] {label} ({w_cnt} Wörter)...")
-            wav_p = tmp_dir / f"chap_{idx:03d}.wav"
-            dur = _call_gemini_tts(ch["turns"], api_key, model, voice_a, voice_b, wav_p)
-            print(f"       -> {dur:.1f}s Audio")
+            wav_p = cache_dir / f"chunk_{idx:03d}.wav"
+            if wav_p.exists() and wav_p.stat().st_size > 1000:
+                dur = _ffprobe_duration(wav_p)
+                print(f"  [{idx + 1}/{len(chunks)}] {label} ({w_cnt} Wörter) -> Cache ({dur:.1f}s)")
+            else:
+                if idx > 0:
+                    time.sleep(INTER_REQUEST_DELAY_SEC)
+                print(f"  [{idx + 1}/{len(chunks)}] {label} ({w_cnt} Wörter)...")
+                dur = _call_gemini_tts(ch["turns"], api_key, model, voice_a, voice_b, wav_p)
+                print(f"       -> {dur:.1f}s Audio")
 
             if ch["is_chapter_start"] and ch["title"]:
                 if idx > 0:
@@ -519,6 +545,7 @@ def render_podcast(
 
     total_sec = int(round(_ffprobe_duration(final_mp3) or cursor))
     size_mb = round(final_mp3.stat().st_size / (1024 * 1024), 2)
+    shutil.rmtree(cache_dir, ignore_errors=True)
     print(f"[Podcast] Fertig: {final_mp3.relative_to(ROOT)} ({total_sec // 60}:{total_sec % 60:02d} min, {size_mb} MB, {len(chapters)} Kapitel)")
 
     return {
