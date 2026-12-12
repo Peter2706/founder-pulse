@@ -37,10 +37,19 @@ const ICON = {
   chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
   up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>',
   left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
+  headphones: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
+  download: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
 };
 
 /* ------------------------------------------------------------ storage (never fatal) */
-const KEYS = { theme: 'fp_theme', read: 'fp_read_ids', bookmarks: 'fp_bookmarks', ideas: 'fp_ideas' };
+const KEYS = {
+  theme: 'fp_theme',
+  read: 'fp_read_ids',
+  bookmarks: 'fp_bookmarks',
+  ideas: 'fp_ideas',
+  audioPos: 'fp_audio_pos',
+  audioRate: 'fp_audio_rate',
+};
 
 function loadJSON(key, fallback) {
   try {
@@ -198,6 +207,212 @@ function actionsHtml(uid, { prompt = '', compact = false } = {}) {
   </div>`;
 }
 
+/* ------------------------------------------------------------ podcast player */
+function fmtClock(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, '0')}`;
+}
+
+function podcastHtml(audio, issue) {
+  const voices = arr(audio.voices).length ? audio.voices.join(' & ') : 'Lukas & Maya';
+  const dur = audio.duration_sec ? fmtClock(audio.duration_sec) : `~${minutes(audio.duration_min, 15)} Min.`;
+  const size = audio.size_mb ? ` · ${esc(audio.size_mb)} MB` : '';
+  const chaps = arr(audio.chapters);
+  const chapHtml = chaps.length
+    ? `<div class="pod-chapters" role="group" aria-label="Kapitel">${chaps
+        .map(
+          (c, i) =>
+            `<button type="button" class="pod-chap${i === 0 ? ' is-current' : ''}" data-pod-seek="${Number(c.start_sec) || 0}"><span>${esc(c.title)}</span><span class="pod-chap-t">${fmtClock(c.start_sec)}</span></button>`
+        )
+        .join('')}</div>`
+    : '';
+
+  return `<section class="podcast" id="s-podcast" aria-label="Ausgabe als Podcast anhören" data-pod-date="${esc(issue.date)}">
+    <div class="pod-top">
+      <button type="button" class="pod-play" data-pod-toggle aria-label="Podcast abspielen">
+        <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+      <div class="pod-info">
+        <div class="pod-kicker">${ICON.headphones}<span>Audio-Briefing</span></div>
+        <div class="pod-title">Ausgabe anhören</div>
+        <div class="pod-sub">${esc(voices)} · ${esc(dur)}${size}</div>
+      </div>
+      <div class="pod-ctrls">
+        <button type="button" class="pod-pill" data-pod-skip="-15" aria-label="15 Sekunden zurück">−15s</button>
+        <button type="button" class="pod-pill" data-pod-skip="15" aria-label="15 Sekunden vor">+15s</button>
+        <button type="button" class="pod-pill" data-pod-rate aria-label="Wiedergabegeschwindigkeit">1×</button>
+        <a class="pod-pill" href="${esc(audio.path)}" download="founder-pulse-${esc(issue.date)}.mp3" title="MP3 für unterwegs herunterladen" aria-label="MP3 herunterladen">${ICON.download}</a>
+      </div>
+    </div>
+    <div class="pod-progress">
+      <span class="pod-time" data-pod-cur>0:00</span>
+      <input class="pod-seek" type="range" min="0" max="${Number(audio.duration_sec) || 100}" value="0" step="1" aria-label="Wiedergabeposition" />
+      <span class="pod-time" data-pod-dur>${esc(dur)}</span>
+    </div>
+    ${chapHtml}
+    <p class="pod-error" data-pod-err hidden></p>
+    <audio preload="metadata" src="${esc(audio.path)}"></audio>
+  </section>`;
+}
+
+let activeAudioEl = null;
+
+function stopActiveAudio() {
+  if (activeAudioEl) {
+    try { activeAudioEl.pause(); } catch (e) { /* ignore */ }
+    activeAudioEl = null;
+  }
+}
+
+function initPodcastPlayer(container, issue) {
+  const root = $('#s-podcast', container);
+  if (!root || !issue?.audio) return;
+  const audio = $('audio', root);
+  const toggleBtn = $('[data-pod-toggle]', root);
+  const seek = $('.pod-seek', root);
+  const curEl = $('[data-pod-cur]', root);
+  const durEl = $('[data-pod-dur]', root);
+  const rateBtn = $('[data-pod-rate]', root);
+  const errEl = $('[data-pod-err]', root);
+  const chapBtns = $$('[data-pod-seek]', root);
+
+  const rates = [1, 1.25, 1.5, 1.75];
+  let rateIdx = Math.max(0, rates.indexOf(Number(loadJSON(KEYS.audioRate, 1))));
+  const applyRate = () => {
+    const r = rates[rateIdx] || 1;
+    audio.playbackRate = r;
+    rateBtn.textContent = `${r}×`;
+  };
+  applyRate();
+
+  const savedPositions = loadJSON(KEYS.audioPos, {});
+  const savedSec = Number(savedPositions[issue.date] || 0);
+  const savePos = () => {
+    const map = loadJSON(KEYS.audioPos, {});
+    map[issue.date] = Math.floor(audio.currentTime || 0);
+    // Keep last 14 saved positions
+    const keys = Object.keys(map).sort().reverse().slice(0, 14);
+    const trimmed = {};
+    keys.forEach((k) => { trimmed[k] = map[k]; });
+    saveJSON(KEYS.audioPos, trimmed);
+  };
+
+  const updateChapters = (t) => {
+    if (!chapBtns.length) return;
+    let activeIdx = 0;
+    chapBtns.forEach((btn, idx) => {
+      if (t >= Number(btn.dataset.podSeek || 0) - 0.5) activeIdx = idx;
+    });
+    chapBtns.forEach((btn, idx) => btn.classList.toggle('is-current', idx === activeIdx));
+  };
+
+  const syncUi = () => {
+    const cur = audio.currentTime || 0;
+    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (Number(issue.audio.duration_sec) || 0);
+    if (dur > 0) {
+      seek.max = Math.floor(dur);
+      durEl.textContent = fmtClock(dur);
+    }
+    seek.value = Math.floor(cur);
+    curEl.textContent = fmtClock(cur);
+    updateChapters(cur);
+  };
+
+  const setMediaSession = () => {
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: issue.headline_of_day || `Founder Pulse ${issue.date}`,
+        artist: 'Founder Pulse · Lukas & Maya',
+        album: longDate(issue.date),
+      });
+      navigator.mediaSession.setActionHandler('play', () => audio.play().catch(() => {}));
+      navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+      navigator.mediaSession.setActionHandler('seekbackward', () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+      navigator.mediaSession.setActionHandler('seekforward', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); });
+      navigator.mediaSession.setActionHandler('seekto', (d) => { if (d.seekTime != null) audio.currentTime = d.seekTime; });
+    } catch (e) { /* ignore unsupported handlers */ }
+  };
+
+  audio.addEventListener('loadedmetadata', () => {
+    if (savedSec > 5 && Number.isFinite(audio.duration) && savedSec < audio.duration - 15) {
+      audio.currentTime = savedSec;
+    }
+    syncUi();
+  });
+
+  let lastSavedTick = 0;
+  audio.addEventListener('timeupdate', () => {
+    syncUi();
+    if (Math.abs((audio.currentTime || 0) - lastSavedTick) >= 5) {
+      lastSavedTick = audio.currentTime || 0;
+      savePos();
+    }
+  });
+
+  audio.addEventListener('play', () => {
+    activeAudioEl = audio;
+    root.classList.add('is-playing');
+    toggleBtn.setAttribute('aria-label', 'Podcast pausieren');
+    setMediaSession();
+  });
+
+  audio.addEventListener('pause', () => {
+    root.classList.remove('is-playing');
+    toggleBtn.setAttribute('aria-label', 'Podcast abspielen');
+    savePos();
+  });
+
+  audio.addEventListener('ended', () => {
+    root.classList.remove('is-playing');
+    toggleBtn.setAttribute('aria-label', 'Podcast abspielen');
+    const map = loadJSON(KEYS.audioPos, {});
+    delete map[issue.date];
+    saveJSON(KEYS.audioPos, map);
+  });
+
+  audio.addEventListener('error', () => {
+    errEl.textContent = 'Audiodatei konnte gerade nicht geladen werden.';
+    errEl.hidden = false;
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    if (audio.paused) audio.play().catch(() => {});
+    else audio.pause();
+  });
+
+  $$('[data-pod-skip]', root).forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const delta = Number(btn.dataset.podSkip || 0);
+      const max = Number.isFinite(audio.duration) ? audio.duration : (Number(issue.audio.duration_sec) || 0);
+      audio.currentTime = Math.max(0, Math.min(max || Infinity, (audio.currentTime || 0) + delta));
+      syncUi();
+    });
+  });
+
+  rateBtn.addEventListener('click', () => {
+    rateIdx = (rateIdx + 1) % rates.length;
+    applyRate();
+    saveJSON(KEYS.audioRate, rates[rateIdx]);
+  });
+
+  seek.addEventListener('input', () => {
+    audio.currentTime = Number(seek.value || 0);
+    syncUi();
+  });
+
+  chapBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      audio.currentTime = Number(btn.dataset.podSeek || 0);
+      syncUi();
+      if (audio.paused) audio.play().catch(() => {});
+    });
+  });
+}
+
 /* A registry of the stories on the current page, so buttons can find their data. */
 let storyIndex = new Map();
 function register(uid, data) {
@@ -224,6 +439,10 @@ function renderIssueV2(d) {
     <h1 class="issue-title">${esc(d.headline_of_day)}</h1>
     <p class="issue-meta">Etwa ${minutes(d.reading_time_min, 8)} Minuten Lesezeit: ${esc(countText)}.</p>
   </header>`);
+
+  if (d.audio && d.audio.path) {
+    parts.push(podcastHtml(d.audio, d));
+  }
 
   const titleOf = (ref) => {
     const hit = ex.find((e) => e.id === ref) || briefs.find((b) => b.id === ref);
@@ -285,6 +504,7 @@ function renderIssueV2(d) {
 
   const toc = [
     { group: 'Überblick' },
+    { id: 's-podcast', text: 'Als Podcast anhören', when: Boolean(d.audio && d.audio.path) },
     { id: 's-sixty', text: 'Der Tag in 60 Sekunden', when: sixty.length },
     { group: 'Ausführlich erklärt', when: ex.length },
     ...ex.map((e) => ({ id: `s-${e.id}`, text: e.headline, cat: e.category, uid: `${date}:${e.id}` })),
@@ -792,11 +1012,13 @@ async function route() {
       const entry = list.find((e) => e.date === key) || list[0];
       if (key && entry.date !== key) history.replaceState(null, '', `#/heute/${entry.date}`);
       if (state.daily?.date !== entry.date) {
+        stopActiveAudio();
         setStatus('Ausgabe wird geladen …');
         state.daily = await fetchJSON(entry.path);
         storyIndex = new Map();
         const rendered = state.daily.schema === 2 ? renderIssueV2(state.daily) : renderIssueV1(state.daily);
         mountIssue($('#dailyIssue'), $('#dailyToc'), rendered);
+        initPodcastPlayer($('#dailyIssue'), state.daily);
         window.scrollTo(0, 0);
       }
       setStatus('');

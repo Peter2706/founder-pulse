@@ -41,6 +41,7 @@ for _stream in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252; 
 
 import articles as article_mod  # noqa: E402
 import fetch_daily  # noqa: E402
+import podcast as podcast_mod  # noqa: E402
 import update_index  # noqa: E402
 
 ROOT = HERE.parent
@@ -526,6 +527,24 @@ def validate(draft, date: str) -> Report:
         check_label(rep, f"radar[{i}].title", rd.get("title"), 10)
         check_text(rep, f"radar[{i}].one_liner", rd.get("one_liner"), "radar.one_liner")
 
+    # optional 2-speaker podcast script
+    pod = draft.get("podcast_script")
+    if pod is not None:
+        if not isinstance(pod, list) or len(pod) < 6:
+            rep.err("podcast_script: falls vorhanden, Liste mit mindestens 6 Sprecher-Einträgen [{speaker, text, chapter?}]")
+        else:
+            for i, turn in enumerate(pod):
+                if not isinstance(turn, dict):
+                    rep.err(f"podcast_script[{i}]: muss ein Objekt {{speaker, text}} sein")
+                    break
+                sp = str(turn.get("speaker", "")).upper()
+                if sp not in ("A", "B"):
+                    rep.err(f"podcast_script[{i}].speaker: muss 'A' oder 'B' sein")
+                    break
+                if not isinstance(turn.get("text"), str) or not turn["text"].strip():
+                    rep.err(f"podcast_script[{i}].text: darf nicht leer sein")
+                    break
+
     # one story = one event: the same anchor source must not carry two stories
     dupes = sorted({a for a in anchors if anchors.count(a) > 1})
     if dupes:
@@ -670,7 +689,7 @@ def cmd_check(date: str) -> int:
 
 def commit_and_push(paths: list[str], message: str, push: bool) -> int:
     """Commits exactly `paths` (nothing else that happens to be staged) and pushes."""
-    res = git("add", "--", *paths)
+    res = git("add", "-A", "--", *paths)
     if res.returncode:
         print(f"[FEHLER] git add: {res.stderr.strip() or res.stdout.strip()}")
         return 2
@@ -710,14 +729,21 @@ def cmd_publish(date: str, push: bool) -> int:
     print_report(rep)
     if rep.errors:
         return 1
+    compiled = compile_draft(draft, date)
+    paths = [f"docs/data/daily/{date}.json", "docs/data/index.json", f"data/raw/{date}.json"]
+    try:
+        audio_meta = podcast_mod.render_podcast(compiled, date, custom_script=draft.get("podcast_script"))
+        compiled["audio"] = audio_meta
+        paths.append(f"docs/data/audio/{date}.mp3")
+        paths.extend(podcast_mod.prune_old_audio())
+    except Exception as exc:
+        print(f"[HINWEIS] Podcast-Erzeugung übersprungen ({exc}). Textausgabe wird trotzdem veröffentlicht.")
     out = DAILY_DIR / f"{date}.json"
     DAILY_DIR.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(compile_draft(draft, date), ensure_ascii=False, indent=2), encoding="utf-8")
+    out.write_text(json.dumps(compiled, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Kompiliert: {out.relative_to(ROOT)}")
     update_index.main()
-    return commit_and_push(
-        [f"docs/data/daily/{date}.json", "docs/data/index.json", f"data/raw/{date}.json"],
-        f"Daily briefing {date}", push)
+    return commit_and_push(paths, f"Daily briefing {date}", push)
 
 
 def cmd_weekly_prepare() -> int:

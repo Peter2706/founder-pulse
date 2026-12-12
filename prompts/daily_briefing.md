@@ -107,9 +107,20 @@ Wortzahlen in Klammern sind Pflicht-Rahmen, `check` prüft sie.
   },
   "radar": [
     { "source": "ID", "title": "Name des Tools/Repos", "one_liner": "Was es tut (5-30)" }
+  ],
+  "podcast_script": [
+    { "speaker": "A", "chapter": "Überblick", "text": "Willkommen bei Founder Pulse … (gesprochener Dialog, 2–4 Sätze pro Wechsel)" },
+    { "speaker": "B", "text": "Co-Host hakt nach, erklärt Begriffe und ordnet für Gründer ein …" }
   ]
 }
 ```
+
+Regeln für `podcast_script` (wird von `publish` automatisch mit 2 Stimmen als MP3 gerendert):
+- Zwei Sprecher im lockeren, natürlichen Gespräch auf Deutsch: `A` (Lukas, führt strukturiert durch die Fakten) und `B` (Maya, stellt neugierige Rückfragen, übersetzt Fachbegriffe, bringt die Münchner/Gründer-Perspektive rein).
+- Deckt **alle** Teile der Ausgabe ab: kurzer Überblick, alle 3 Erklär-Stories, das Startup-Profil, die Kurzmeldungen, die Idee des Tages und kurz das Builder-Radar.
+- Umfang: etwa **40 bis 60 kurze Sprecherwechsel** (insgesamt ~1.800–2.500 Wörter, das ergibt ca. **13 bis 18 Minuten** angenehme Hörzeit für unterwegs).
+- Setze `chapter` (kurzes 1–3-Wort-Label wie `"Überblick"`, `"KI-Hardware"`, `"VW Dresden"`, `"Profil: Air2Growth"`, `"Kurz notiert"`, `"Idee & Radar"`) jeweils beim ersten Satz eines neuen Abschnitts.
+- Echtes gesprochenes Deutsch (keine Aufzählungszeichen, keine URLs, keine erfundenen Fakten — nur was in der Ausgabe steht).
 
 Regeln, die `check` außerdem prüft:
 - genau 3 `explainers` mit `id` e1, e2, e3; mindestens eine davon `munich_eu`, höchstens eine `world`.
