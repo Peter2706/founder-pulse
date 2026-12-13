@@ -1,0 +1,350 @@
+{
+  "schema": 2,
+  "date": "2026-12-13",
+  "weekday_de": "Sonntag",
+  "generated_at": "2026-12-13T09:58:00+01:00",
+  "reading_time_min": 9,
+  "word_count": 1881,
+  "stats": {
+    "sources_ok": 21,
+    "sources_total": 21,
+    "items": 183
+  },
+  "headline_of_day": "Europa plant eigene Satelliten gegen Starlink, während bei Nvidia die Zweifel wachsen und Setpoint 330 Millionen Dollar einsammelt.",
+  "in_60_seconds": [
+    {
+      "text": "Nokia und ICEYE entwickeln gemeinsam ein europäisches Satellitenfunknetz für Regierungen und Militär, um unabhängiger von SpaceX zu werden.",
+      "ref": "e1"
+    },
+    {
+      "text": "Nach einem verspäteten Quartalsbericht prüfen US-Behörden und Kongressabgeordnete, welche Rolle Präsident Trump bei der Rückkehr von Nvidia-Chef Jensen Huang spielte.",
+      "ref": "e2"
+    },
+    {
+      "text": "Die Finanz-KI-Plattform Setpoint erhält rund 330 Millionen Dollar vom Investor Hg, um die Kreditprüfung für Vermögenswerte nach Europa zu bringen.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das kanadische Quanten-Startup Nord Quantique sammelt 64 Millionen Dollar ein und wird mit 1,4 Milliarden Dollar bewertet.",
+      "ref": "p1"
+    },
+    {
+      "text": "Das Gilchinger Drohnen-Startup Quantum Systems sichert sich einen mehrjährigen NATO-Rahmenvertrag für sein Aufklärungssystem Twister.",
+      "ref": "b1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "munich_eu",
+      "kicker": "Europäische Raumfahrt",
+      "headline": "Nokia und ICEYE bauen eigenes Satellitennetz als Alternative zu Elon Musks Starlink",
+      "gist": "Der finnische Netzwerkausrüster Nokia und der Satellitenbauer ICEYE entwickeln ab 2027 ein eigenes Satellitenfunksystem für Regierungen und Streitkräfte. Damit wollen sie Europas Abhängigkeit vom US-Anbieter SpaceX verringern.",
+      "what_happened": "Nokia und das ebenfalls im finnischen Espoo ansässige Raumfahrtunternehmen ICEYE haben eine Partnerschaft für ein souveränes Satellitenfunksystem angekündigt. Laut einem Reuters-Bericht sollen erste Tests der gesamten Übertragungskette vom Endgerät bis zum Satelliten im Jahr 2027 starten, erste Kommunikationssatelliten könnten 2028 folgen. Ein Termin für den regulären Betrieb steht noch nicht fest. Anders als beim US-Dienst Starlink von SpaceX, bei dem Kunden nur Datentarife mieten, sollen Staaten oder Staatenbündnisse eigene Satelliten und Bodenstationen kaufen oder vertraglich absichern können. Nokia liefert dafür verschlüsselte Netzwerktechnik gegen Störsender, ICEYE baut die Satelliten für niedrige Umlaufbahnen zwischen 160 und 2.000 Kilometern Höhe. Konkrete Investitionssummen nannten die Firmen bislang nicht.",
+      "backstory": "Auslöser für den europäischen Vorstoß sind Erfahrungen aus dem Ukraine-Krieg. Laut dem Militärfachdienst Janes behinderten Einschränkungen bei Starshield, der militärischen Variante von Starlink, im Herbst zeitweise ukrainische Einsätze. Im Oktober unterzeichneten Nokia und ICEYE eine unverbindliche Absichtserklärung mit dem Verteidigungsministerium in Kiew, im Dezember folgten Gespräche mit den Präsidenten Wolodymyr Selenskyj und Alexander Stubb. Parallel plant die EU zwar das eigene Satellitennetz IRIS² mit 348 Satelliten, dessen erste Starts sind jedoch erst für 2029 vorgesehen. Zudem schlug die EU-Kommission im Mai vor, Funkfrequenzen für direkte Smartphone-Satellitenverbindungen für europäische Anbieter zu reservieren. Der Rückstand bleibt allerdings groß: SpaceX betreibt über 11.000 aktive Satelliten, während ICEYE seine eigenen Satelliten zuletzt noch mit SpaceX-Raketen starten musste und deshalb im November ein Übernahmeangebot über 2,1 Milliarden Euro für den italienischen Raketenbauer Avio abgab.",
+      "why_it_matters": "Für Regierungen und Streitkräfte entscheidet verlässliche Kommunikation im Krisenfall über Handlungsfähigkeit. Wenn Mobilfunkmasten und Glasfaserkabel ausfallen, gibt es bislang kaum Alternativen zu US-Anbietern. Gelingt es Nokia und ICEYE, eine funktionierende Flotte aufzubauen, entsteht ein neuer Markt für europäische Verteidigungs- und Raumfahrtzulieferer. Gleichzeitig zeigt das geplante Milliardenangebot für Avio, dass Europa ohne eigene Raketenstartkapazitäten verwundbar bleibt. Selbst ein unabhängiges Netz für die Ukraine würde nach Expertenschätzungen 100 bis 200 Satelliten und mehrere Milliarden Euro kosten, für die es bislang weder einen festen Auftrag noch eine geklärte Finanzierung gibt.",
+      "takeaway": "Souveräne Infrastruktur wird in Europa vom politischen Schlagwort zum konkreten Beschaffungsmarkt. Für Gründer lohnt sich der Blick auf Zulieferkomponenten wie Verschlüsselung, Bodenstationen oder Software zur Flottensteuerung, statt direkt gegen riesige Plattformen wie SpaceX anzutreten.",
+      "who": {
+        "name": "Nokia und ICEYE",
+        "description": "Nokia ist ein traditionsreicher finnischer Konzern für Mobilfunk- und Netzwerktechnik. ICEYE ist ein junges Raumfahrtunternehmen aus Espoo, das seit 2018 insgesamt 87 Radarsatelliten ins All gebracht hat und nun auch Kommunikationssatelliten bauen will.",
+        "facts": {
+          "hq": "Espoo, Finnland",
+          "business_model": "Verkauf von Satelliten und Bodenstationen sowie Dienste für Staaten"
+        }
+      },
+      "terms": [
+        {
+          "term": "Starshield",
+          "explanation": "Die militärische Variante des Satelliteninternets Starlink von SpaceX, die von der US-Regierung verwaltet wird."
+        },
+        {
+          "term": "Niedrige Erdumlaufbahn",
+          "explanation": "Umlaufbahn in 160 bis 2.000 Kilometern Höhe, die kurze Signalverzögerungen ermöglicht, aber große Satellitenflotten erfordert."
+        },
+        {
+          "term": "IRIS²",
+          "explanation": "Geplantes verschlüsseltes Satellitenfunknetz der Europäischen Union mit 348 Satelliten, dessen erste Starts für 2029 vorgesehen sind."
+        }
+      ],
+      "sources": [
+        {
+          "name": "t3n Tech & Startups",
+          "url": "https://t3n.de/news/nokia-iceye-satellitenfunk-spacex-europa-1778398/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed"
+        },
+        {
+          "name": "The Guardian World",
+          "url": "https://www.theguardian.com/business/2026/dec/13/can-europe-create-satellite-rival-to-elon-musk-starlink"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere die technischen und regulatorischen Hürden für europäische Starlink-Alternativen wie IRIS², Nokia/ICEYE und Eutelsat OneWeb bis 2030.",
+      "counterpoint": "SpaceX kritisierte den EU-Vorstoß, Funkfrequenzen für europäische Anbieter zu reservieren. Ein eingeschränkter Zugang zum europäischen Spektrum könne die Konnektivität in der Ukraine verschlechtern, wo Starlink im Krieg gegen Russland eine zentrale Rolle spielt."
+    },
+    {
+      "id": "e2",
+      "category": "economy",
+      "kicker": "US-Politik & Chips",
+      "headline": "Verspäteter Quartalsbericht bringt Nvidia und Trumps Rolle bei Huangs Rückkehr unter Druck",
+      "gist": "Nvidias verspäteter Quartalsbericht offenbart laufende Ermittlungen von US-Behörden und wirft neue Fragen zur Rolle von Präsident Donald Trump bei der Rückkehr von Konzernchef Jensen Huang auf. Die Aktie des Chipkonzerns liegt nun 47 Prozent unter ihrem Oktober-Hoch.",
+      "what_happened": "Achtzehn Tage nachdem US-Präsident Donald Trump gegenüber dem Sender CNBC erklärt hatte, er habe direkt und indirekt mit dem Verwaltungsrat von Nvidia über die Wiedereinsetzung von Konzernchef Jensen Huang gesprochen, wächst der politische und rechtliche Druck. In seinem am Mittwoch veröffentlichten, verspäteten Quartalsbericht (Form 10-Q) räumte Nvidia ein, dass sowohl das US-Justizministerium als auch die Börsenaufsicht SEC, das Handelsministerium und mehrere Bundesstaaten gegen das Unternehmen ermitteln, teils auch wegen Handlungen von Huang. Laut dem Bericht sicherten ranghohe Mitarbeiter des Weißen Hauses dem Verwaltungsrat über externe Anwälte zu, es gebe keine Bedenken zur nationalen Sicherheit. Trump und Vizepräsident JD Vance werden in dem Dokument jedoch nicht erwähnt. Am Freitag forderte die demokratische Abgeordnete Maxine Waters die SEC per Brief auf, eine Untersuchung einzuleiten. Die Nvidia-Aktie verlor in der Woche acht Prozent und schloss bei 127,53 Dollar.",
+      "backstory": "Die Widersprüche zwischen öffentlichen Aussagen und Pflichtberichten treiben die Debatte an. Während Vizepräsident JD Vance im vergangenen Monat erklärt hatte, ihm sei gesagt worden, gegen Huang laufe keine Untersuchung des Justizministeriums, bestätigt der neue Quartalsbericht genau solche Ermittlungen. Huang selbst hatte vergangene Woche in einer nicht-öffentlichen Anhörung vor dem Geheimdienstausschuss des Repräsentantenhauses ausgesagt, Vance habe ihn kontaktiert und Unterstützung signalisiert. Der frühere SEC-Vorsitzende Gary Gensler wies bei CNBC auf die Lücke zwischen Trumps öffentlichen Äußerungen und der offiziellen Darstellung im Nvidia-Bericht hin. Zusätzliche Brisanz entsteht, weil Trumps eigene Investments in Nvidia und andere Firmen am Tag von Huangs Rückkehr rechnerisch um bis zu 38,5 Millionen Dollar gestiegen wären.",
+      "why_it_matters": "Wenn die Demokraten im Januar die Mehrheit in beiden Kammern des US-Kongresses übernehmen, dürften die Untersuchungen rund um mögliche Interessenkonflikte und vertrauliche Vorabinformationen deutlich schärfer geführt werden. Für Investoren an der Wall Street ist vor allem unklar, ob Nvidia alle wesentlichen Absprachen mit der Regierung ordnungsgemäß offengelegt hat. Das Vertrauen in die Unternehmensführung leidet sichtbar, denn die Kursgewinne nach Huangs überraschender Rückkehr sind fast vollständig verschwunden. Da Nvidia das zentrale Rückgrat der globalen KI-Infrastruktur liefert, strahlt jede politische oder rechtliche Unsicherheit direkt auf Tech-Märkte und Chip-Lieferketten weltweit aus.",
+      "takeaway": "Auch bei Tech-Riesen gilt: Öffentliche Aussagen von Politikern oder Managern ersetzen keine saubere Dokumentation in Pflichtberichten. Wer ein wachsendes Unternehmen führt, sollte Absprachen mit Behörden oder Investoren immer schriftlich und rechtlich eindeutig festhalten.",
+      "who": {
+        "name": "Nvidia und Jensen Huang",
+        "description": "Nvidia ist der weltweit führende Entwickler von Spezialchips für Künstliche Intelligenz. Jensen Huang ist Mitgründer und wiedereingesetzter Konzernchef des US-Unternehmens, das aktuell mit behördlichen Ermittlungen und sinkendem Börsenwert kämpft.",
+        "facts": {
+          "founders": "Jensen Huang (Mitgründer)",
+          "business_model": "Entwicklung und Verkauf von KI- und Grafikchips"
+        }
+      },
+      "terms": [
+        {
+          "term": "Form 10-Q",
+          "explanation": "Verpflichtender vierteljährlicher Finanz- und Risikobericht, den börsennotierte US-Unternehmen bei der Börsenaufsicht SEC einreichen müssen."
+        },
+        {
+          "term": "SEC",
+          "explanation": "Die US-Börsenaufsichtsbehörde Securities and Exchange Commission, die den Wertpapierhandel überwacht und Offenlegungspflichten prüft."
+        }
+      ],
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/11/nvidia-10-q-jensen-huang-reinstatement-trump-sec.html"
+        }
+      ],
+      "deep_dive_prompt": "Welche rechtlichen Konsequenzen drohen US-Konzernen bei widersprüchlichen Angaben zwischen öffentlichen Statements und SEC-Pflichtberichten?",
+      "follow_up": {
+        "date": "2026-12-10",
+        "id": "e3",
+        "headline": "Nvidia kürzt Jensen Huangs Gehalt auf einen Dollar und warnt vor Strafen"
+      }
+    },
+    {
+      "id": "e3",
+      "category": "us_tech",
+      "kicker": "Fintech & KI",
+      "headline": "Kredit-Plattform Setpoint sammelt 330 Millionen Dollar von Investor Hg für Europa ein",
+      "gist": "Das US-Fintech Setpoint erhält rund 330 Millionen Dollar Wachstumskapital vom europäischen Software-Investor Hg, um in Europa zu expandieren. Die KI-Plattform automatisiert die Prüfung und Abwicklung von Krediten, die durch reale Vermögenswerte abgesichert sind.",
+      "what_happened": "Setpoint hat eine Wachstumsfinanzierung über rund 330 Millionen Dollar abgeschlossen, angeführt vom Investor Hg. Die drei Gründer Stuart Wall, Ben Rubenstein und Michael Lam bleiben am Ruder und behalten laut Unternehmensangaben bedeutende Anteile. Mit dem frischen Kapital will Setpoint in den europäischen Markt eintreten und dabei auf das Netzwerk von Hg zurückgreifen. Gleichzeitig fließen Mittel in neue KI-Funktionen, insbesondere sogenannte agentische Systeme, die manuelle Arbeitsschritte zwischen Kreditgebern und Kreditnehmern übernehmen sollen. Unterstützt wird die Produktentwicklung von Hg Catalyst Labs, dem internen KI-Inkubator des Investors. Die Transaktion steht noch unter dem Vorbehalt üblicher behördlicher Genehmigungen und soll im ersten Quartal 2027 abgeschlossen werden.",
+      "backstory": "Vermögensbesicherte Finanzierungen, kurz ABF, zählen zu den am schnellsten wachsenden Bereichen im privaten Kreditmarkt. Dabei verleihen Banken oder Kreditfonds Geld gegen konkrete Sicherheiten wie Autokredite, Hypotheken, Konsumentenkredite oder Darlehen für kleine Unternehmen. Trotz des enormen Volumens basiert ein Großteil der operativen Arbeit bis heute auf Tabellenkalkulationen und E-Mails. Mit dem Wachstum des Sektors schauen Regulierer und Geldgeber jedoch genauer hin und verlangen unabhängige Prüfungen der Sicherheiten, bevor Geld fließt. Setpoint löst dieses Problem über drei Module namens Data OS, Capital OS und Insight OS sowie den Service PledgeCheck, der jede hinterlegte Sicherheit einzeln auf Einmaligkeit und korrekte Meldung prüft.",
+      "why_it_matters": "Der Deal zeigt, wohin großes Wachstumskapital derzeit fließt: weg von allgemeinen Chatbots, hin zu tief integrierter Software für komplexe, regulierte Finanzmärkte. Wenn ein Milliardenmarkt noch mit Excel-Tabellen und E-Mails arbeitet, entsteht durch verlässliche Datenstandards ein starker Netzwerkeffekt. Je mehr Kreditgeber und Kreditnehmer auf derselben Plattform arbeiten, desto schneller und sicherer laufen Transaktionen ab. Für europäische Banken und Kreditfonds bedeutet der geplante Markteintritt von Setpoint, dass auch hierzulande der Druck steigt, manuelle Kreditprüfungen zu automatisieren und Prüfprozesse gegenüber Investoren lückenlos nachzuweisen.",
+      "takeaway": "Langweilige, hochregulierte Branchen bieten oft bessere Chancen als sichtbare Konsumenten-Apps. Wer unstrukturierte Daten aus Excel und E-Mails in verlässliche Prüfprozesse überführt, schafft hohe Wechselkosten und starke Netzwerkeffekte.",
+      "who": {
+        "name": "Setpoint",
+        "description": "Setpoint ist ein US-Softwareunternehmen, das eine KI-Plattform für vermögensbesicherte Finanzierungen betreibt. Über 230 Kreditgeber, Fonds und Kreditvermittler nutzen das System, um über 550 Milliarden Dollar jährliches Transaktionsvolumen abzuwickeln.",
+        "facts": {
+          "founders": "Stuart Wall, Ben Rubenstein, Michael Lam",
+          "funding": "rund 330 Mio. $ Wachstumskapital (durch Hg)",
+          "business_model": "Software-Plattform und spezialisierte Prüfservices für vermögensbesicherte Kredite"
+        }
+      },
+      "terms": [
+        {
+          "term": "Asset-Backed Finance (ABF)",
+          "explanation": "Finanzierungsform, bei der Banken oder Kreditfonds Geld gegen konkrete Pools aus Vermögenswerten wie Autokrediten oder Hypotheken verleihen."
+        },
+        {
+          "term": "Agentische KI",
+          "explanation": "KI-Systeme, die nicht nur Texte beantworten, sondern mehrstufige Arbeitsabläufe wie Datenprüfungen oder Berichte selbstständig ausführen."
+        }
+      ],
+      "sources": [
+        {
+          "name": "FinTech Global",
+          "url": "https://fintech.global/2026/12/10/setpoint-lands-330m-to-take-abf-verification-to-europe/"
+        }
+      ],
+      "deep_dive_prompt": "Wie verändert Software-Automatisierung den Markt für Private Credit und Asset-Backed Finance in Europa?"
+    }
+  ],
+  "profile": {
+    "name": "Nord Quantique",
+    "one_liner": "Kanadisches Quantencomputing-Startup, das Fehlerkorrektur direkt auf Ebene einzelner Qubits baut.",
+    "category": "us_tech",
+    "problem": "Quantencomputer versprechen enorme Rechenleistung, doch ihre Grundbausteine – sogenannte Qubits – sind extrem anfällig für Störungen. Dieses Rauschen führt zu Rechenfehlern und verhindert bislang, dass Quantencomputer im großen Maßstab zuverlässig für Wirtschaft und Wissenschaft nutzbar sind.",
+    "product": "Nord Quantique entwickelt supraleitende Qubits mit einer Architektur, die Fehlerkorrektur direkt auf der Ebene einzelner Qubits ermöglicht. Dieser Ansatz soll weniger Energie verbrauchen als herkömmliche Methoden und bis 2030 ein System mit 256 logischen, also fehlerresistenten Qubits liefern.",
+    "customers_and_money": "Das Unternehmen finanziert seine Entwicklung über Risikokapital sowie staatliche Forschungsprogramme in den USA und Kanada. Zu den Geldgebern gehören Fidelity, BDC Capital und der Telekom-Investor Bell Ventures. Zusätzlich erhielt die Firma zehn Millionen Dollar aus dem US-Programm DARPA QBI.",
+    "why_now": "Sowohl Regierungen als auch Unternehmen befürchten, dass künftige Quantencomputer in Kombination mit KI-Systemen heutige Internet-Verschlüsselungen knacken könnten. Gleichzeitig suchen Telekomkonzerne wie Bell nach Anwendungen, bei denen Quantentechnik und KI künftig zusammenarbeiten.",
+    "open_questions": "Hardware-lastige Quantenforschung ist extrem teuer, vor allem wegen teurer Kühlsysteme und spezieller Elektronik. Bis zum angepeilten Zieljahr 2030 für ein System mit 256 logischen Qubits muss sich erst noch zeigen, ob der Ansatz im Wettbewerb mit Rivalen wie Xanadu oder Photonic skaliert.",
+    "id": "p1",
+    "facts": {
+      "founded": "2020",
+      "hq": "Sherbrooke, Québec, Kanada",
+      "founders": "Julien Camirand Lemyre, Philippe St-Jean",
+      "funding": "64 Mio. $ Series A (bei 1,4 Mrd. $ Bewertung)",
+      "employees": "bis zu 100 bis Jahresende"
+    },
+    "sources": [
+      {
+        "name": "BetaKit",
+        "url": "https://betakit.com/quantum-unicorn-nord-quantique-closes-series-a-round-at-64-million-usd/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "munich_eu",
+      "headline": "Gilchinger Drohnen-Startup Quantum Systems erhält NATO-Rahmenvertrag",
+      "text": "Das bayerische Deeptech-Unternehmen Quantum Systems hat einen mehrjährigen Rahmenvertrag mit der NATO-Beschaffungsagentur NSPA abgeschlossen. Über das Abkommen können Mitgliedstaaten künftig die Aufklärungsdrohne Twister samt der Steuerungssoftware Mosaic UXS abrufen, ohne dass die Firma konkrete Bestellmengen oder Vertragssummen nennt.",
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/quantum-systems-erhaelt-nspa-rahmenvertrag-fuer-twister"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "munich_eu",
+      "headline": "Zwei TUM-Forschende erhalten den Gottfried Wilhelm Leibniz-Preis 2027",
+      "text": "Die Robotikerin Prof. Angela Schoellig und der Biologe Prof. Marcus Conrad von der Technischen Universität München werden mit dem wichtigsten deutschen Forschungspreis ausgezeichnet. Die Deutsche Forschungsgemeinschaft dotiert die Auszeichnung mit bis zu 2,5 Millionen Euro, die sieben Jahre lang frei einsetzbar sind.",
+      "sources": [
+        {
+          "name": "TUM News",
+          "url": "https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/angela-schoellig-und-marcus-conrad-erhalten-leibniz-preis"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "economy",
+      "headline": "Wirtschaftsministerium sagt fast fünf Milliarden Euro für klimafreundliche Industrie zu",
+      "text": "Das Bundeswirtschaftsministerium fördert 13 Industrieprojekte über 15 Jahre laufende CO₂-Differenzverträge mit maximal 4,92 Milliarden Euro. Der Staat gleicht dabei Mehrkosten klimaneutraler Verfahren aus, rechnet intern aber je nach künftigen Energie- und CO₂-Preisen nur mit 30 bis 70 Prozent Auszahlung.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/deutschland/klimaneutralitaet-wirtschaftsministerium-sagt-fuenf-milliarden-euro-fuer-industrie-zu/100277310.html"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "economy",
+      "headline": "Schwäche der Autoindustrie erleichtert Rüstungsfirmen die Fachkräftesuche",
+      "text": "Entlassungen bei deutschen Autobauern und Zulieferern helfen der stark wachsenden Rüstungsbranche bei der Suche nach Personal. Wie der Chef des Panzergetriebe-Herstellers RENK gegenüber CNBC erklärte, sind gut ausgebildete Fachkräfte derzeit von der Fabrikhalle bis zur Führungsebene deutlich leichter zu finden.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/13/auto-slump-defense-renk.html"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "us_tech",
+      "headline": "OpenAI verfehlt Umsatzziel im Firmenkundengeschäft um 42 Prozent",
+      "text": "Laut einem Bericht des Wall Street Journal hat der KI-Entwickler OpenAI seine Umsatzziele für das vierte Quartal in wichtigen Bereichen verfehlt. Neben Problemen bei Werbeerlösen und früheren Preissenkungen soll nun das neue Modell GPT-6.3 Astra vor dem geplanten Börsengang neuen Schwung bringen.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/tech/openai-verfehlt-umsatzziele-teils-deutlich-a-a1a841b0-72b3-423a-9eba-4b022ed48346#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "economy",
+      "headline": "Kanada und Indien einigen sich auf umfassendes Handelsabkommen",
+      "text": "Kanadas Premierminister Mark Carney gab den Abschluss von Verhandlungen über ein Handelsabkommen mit Indien bekannt. Die Vereinbarung sieht Zollsenkungen bei Agrarprodukten sowie Investitionszusagen vor und soll Zölle auf 95 Prozent des bilateralen Handels abbauen oder reduzieren.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/13/canada-clinches-india-trade-deal-with-farm-tariff-concessions.html"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "munich_eu",
+      "headline": "Schwedisches LegalTech Legora startet Gratis-Programm für Rechtsberatungsstellen",
+      "text": "Nach Finanzierungsrunden über insgesamt 1,2 Milliarden Euro legt das schwedische KI-Unternehmen Legora das Pro-bono-Programm Legora for Good auf. Damit erhalten gemeinnützige Rechtsberatungsstellen Zugang zu der juristischen KI-Software, die sie sich kommerziell nicht leisten könnten.",
+      "sources": [
+        {
+          "name": "EU-Startups",
+          "url": "https://www.eu-startups.com/2026/12/fresh-off-a-record-breaking-year-stockholms-legora-brings-its-legal-ai-to-those-who-cannot-afford-it/"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Nachweis-Assistent für europäische Verteidigungs- und Infrastrukturzulieferer",
+    "problem": "Junge Hardware- und Software-Startups scheitern bei staatlichen Ausschreibungen wie NATO-Rahmenverträgen oder europäischen Raumfahrtprojekten oft nicht an der Technik, sondern an komplexen Sicherheits-, Compliance- und Herkunftsnachweisen.",
+    "why_now": "Europa investiert verstärkt in souveräne Satelliten- und Drohnensysteme, und durch den Abbau in der Autoindustrie wechseln viele erfahrene Ingenieure zu jungen Deeptech-Zulieferern, die ihre Prozesse schnell zertifizieren müssen.",
+    "first_test": "Sprich diese Woche mit fünf Münchner Luftfahrt-, Drohnen- oder Robotik-Startups, welche Nachweise bei NSPA- oder Behörden-Ausschreibungen die meiste Zeit kosten, und baue einen ersten Dokumenten-Generator für genau einen Standard.",
+    "based_on": [
+      "e1",
+      "b1",
+      "b4"
+    ]
+  },
+  "radar": [
+    {
+      "title": "zword",
+      "one_liner": "Rust-Engine für KI-Agenten, die komplette Programm-Binaries in Sekunden dekompiliert und jede Antwort direkt mit den Original-Bytes belegt.",
+      "url": "https://github.com/sai2fast/zword",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "tear",
+      "one_liner": "TypeScript-Werkzeug für deterministische Simulationen und modellbasiertes Testen, um komplexe Software-Abläufe systematisch zu überprüfen.",
+      "url": "https://github.com/anomalyco/tear",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "No Slop UI",
+      "one_liner": "Sammlung von Regeln und Skills, die verhindern sollen, dass KI-Agenten generische oder unsaubere Benutzeroberflächen erzeugen.",
+      "url": "https://no-slop-ui.dev/",
+      "via": "Show HN"
+    },
+    {
+      "title": "Safe C / C++",
+      "one_liner": "Ansatz für speichersicheres C und C++, bei dem typische Speicherfehler bereits beim Kompilieren erkannt werden.",
+      "url": "https://safe-c-project.github.io/",
+      "via": "Show HN"
+    }
+  ],
+  "audio": {
+    "path": "data/audio/2026-12-13.mp3",
+    "duration_sec": 597,
+    "duration_min": 10,
+    "size_mb": 6.83,
+    "voices": [
+      "Lukas",
+      "Maya"
+    ],
+    "engine": "gemini-2.5-flash-preview-tts",
+    "mode": "dialogue",
+    "chapters": [
+      {
+        "title": "Überblick",
+        "start_sec": 0
+      },
+      {
+        "title": "Satelliten-Alternative",
+        "start_sec": 55
+      },
+      {
+        "title": "Nvidia-Krise",
+        "start_sec": 186
+      },
+      {
+        "title": "Setpoint 330 Mio. $",
+        "start_sec": 291
+      },
+      {
+        "title": "Profil: Nord Quantique",
+        "start_sec": 373
+      },
+      {
+        "title": "Kurz notiert",
+        "start_sec": 451
+      },
+      {
+        "title": "Idee & Radar",
+        "start_sec": 532
+      }
+    ]
+  }
+}

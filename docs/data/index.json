@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-12T10:55:14.988730+01:00",
-  "latest_daily": "2026-12-12",
+  "updated_at": "2026-12-13T10:06:43.672343+01:00",
+  "latest_daily": "2026-12-13",
   "latest_weekly": "2026-W49",
   "daily": [
+    {
+      "date": "2026-12-13",
+      "weekday_de": "Sonntag",
+      "headline": "Europa plant eigene Satelliten gegen Starlink, während bei Nvidia die Zweifel wachsen und Setpoint 330 Millionen Dollar einsammelt.",
+      "reading_time_min": 9,
+      "story_count": 11,
+      "schema": 2,
+      "path": "data/daily/2026-12-13.json"
+    },
     {
       "date": "2026-12-12",
       "weekday_de": "Samstag",
