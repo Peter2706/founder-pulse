@@ -1,0 +1,346 @@
+{
+  "schema": 2,
+  "date": "2026-12-14",
+  "weekday_de": "Montag",
+  "generated_at": "2026-12-14T15:52:51+01:00",
+  "reading_time_min": 9,
+  "word_count": 1857,
+  "stats": {
+    "sources_ok": 20,
+    "sources_total": 21,
+    "items": 160
+  },
+  "headline_of_day": "Chinas Chip-Rückstand wächst auf sechs Jahre, während Black Forest Labs in die Robotik einsteigt und Deutschland 2026 zum Übernahme-Rekordmarkt wird.",
+  "in_60_seconds": [
+    {
+      "text": "Laut SMIC-Mitgründer Xie Zhifeng liegt Chinas Chipfertigung fünf bis sechs Jahre hinter dem Weltmarktführer TSMC zurück. Gleichzeitig erwartet er für die nächsten zehn Jahre eine anhaltende Knappheit bei Speicherchips.",
+      "ref": "e1"
+    },
+    {
+      "text": "Das Freiburger KI-Unicorn Black Forest Labs übernimmt das Zürcher Startup Mimic Robotics für eine dreistellige Millionensumme. Damit baut der Bildmodell-Entwickler künftig komplette Robotersysteme.",
+      "ref": "e2"
+    },
+    {
+      "text": "2026 wird laut JP Morgan ein Rekordjahr für Fusionen und Übernahmen mit globalen Investmentbanking-Umsätzen von 98 Milliarden Dollar. Deutsche Industrie- und Tech-Firmen sind dabei besonders begehrt.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Startup DragonSec AI prüft mit Open-Source-Bibliotheken automatisch, ob KI-generierter Code gegen Architekturregeln verstößt, und kommt auf über 400.000 Downloads pro Monat.",
+      "ref": "p1"
+    },
+    {
+      "text": "Ein globaler Ausfall von Microsofts Cloud-Dienst Azure hat am Montagmorgen den Flugbetrieb gestört. Allein Indiens größte Airline IndiGo musste mehr als 250 Flüge streichen.",
+      "ref": "b1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "us_tech",
+      "kicker": "Halbleiter-Wettlauf",
+      "headline": "SMIC-Mitgründer sieht Chinas Chipfertigung sechs Jahre hinter TSMC",
+      "gist": "Chinas größter Auftragsfertiger SMIC hinkt dem taiwanischen Rivalen TSMC laut Mitgründer Xie Zhifeng fünf bis sechs Jahre hinterher, und der Abstand wächst. Für Startups weltweit bedeutet das nicht nur geopolitische Spannungen, sondern auch eine laut Xie zehnjährige Knappheit bei Speicherchips.",
+      "what_happened": "Xie Zhifeng, der 2001 zum Gründungsteam des chinesischen Chipherstellers SMIC gehörte, erklärte in einem Interview mit Tencent News, dass Chinas modernste Chipfertigung heute fünf bis sechs Jahre hinter TSMC zurückliegt. Früher habe der Rückstand nur rund ein Jahr betragen. Als Hauptgrund nennt Xie die von den USA angeführten Exportkontrollen für Chipmaschinen, insbesondere für moderne Belichtungsanlagen des niederländischen Herstellers ASML. SMIC erreicht mit seinem aktuellen N+3-Verfahren zwar eine ähnliche Transistordichte wie TSMC Ende 2020 mit dem N6-Prozess, muss dafür aber auf ältere Maschinen zurückgreifen und viele Arbeitsschritte wiederholen. Das senkt die Ausbeute und treibt die Kosten hoch. Zudem warnte Xie vor einer Kapitalblase bei chinesischen KI-Chip-Startups und rechnet damit, dass der weltweite Mangel an Arbeitsspeicher und SSDs noch zehn Jahre anhält.",
+      "backstory": "Moderne Computerchips werden mithilfe von Licht auf Siliziumscheiben gedruckt. Für die kleinsten Strukturen benötigt man sogenannte EUV-Maschinen, die weltweit nur der niederländische Konzern ASML baut. Weil die USA und ihre Verbündeten den Export dieser Maschinen nach China verbieten, fehlt SMIC das wichtigste Werkzeug. Hinzu kommen laut Xie Zhifeng Engpässe bei Prüfgeräten für Siliziumscheiben, bei Software für das Chipdesign und bei Spezialmaterialien. Um dennoch konkurrenzfähig zu bleiben, nutzt SMIC ältere DUV-Anlagen mit Mehrfachbelichtung, was aber fehleranfällig ist. Viele chinesische KI-Chip-Startups gingen laut Xie an der Technologiebörse in Shanghai an den Start, bevor sie überhaupt Geld verdienten, obwohl ihnen eine verlässliche Fertigung fehlt.",
+      "why_it_matters": "Die Einschätzung eines chinesischen Insiders bestätigt, dass die westlichen Exportkontrollen Chinas Aufholjagd spürbar bremsen. Statt TSMC und Nvidia direkt zu kopieren, rät Xie China zu einem Technologiewechsel hin zu 3D-Chips, bei denen Recheneinheiten und Speicher direkt übereinandergestapelt werden. Für die gesamte Tech-Branche besonders brisant ist jedoch seine Prognose zum Speichermarkt: Weil der KI-Boom den Bedarf an Speicher exponentiell wachsen lässt, während neue Fabriken nur langsam entstehen, dürfte der Mangel an Arbeitsspeicher und Flash-Speichern laut Xie noch bis Mitte der 2030er-Jahre anhalten. Das hält die Hardware-Preise für Rechenzentren und Endgeräte dauerhaft hoch.",
+      "takeaway": "Hardware-Engpässe verschwinden nicht über Nacht. Wenn du KI-Anwendungen baust, solltest du Rechen- und Speicherkosten von Anfang an knapp kalkulieren und prüfen, ob kleinere, effiziente Modelle statt teurer Spitzen-Hardware für deinen Anwendungsfall ausreichen.",
+      "who": {
+        "name": "SMIC (Semiconductor Manufacturing International Corporation)",
+        "description": "SMIC ist Chinas größter Auftragsfertiger für Computerchips, der im Auftrag anderer Firmen wie Huawei Smartphone- und KI-Prozessoren herstellt. Der Konzern konkurriert direkt mit dem Weltmarktführer TSMC aus Taiwan.",
+        "facts": {
+          "founded": "2001 (Gründungsteam mit Xie Zhifeng)",
+          "founders": "u. a. Xie Zhifeng",
+          "business_model": "Auftragsfertigung von Halbleitern (Foundry)"
+        }
+      },
+      "terms": [
+        {
+          "term": "EUV-Lithografie",
+          "explanation": "Extrem-ultraviolette Belichtungstechnik, mit der extrem feine Schaltkreise für modernste Computerchips auf Siliziumscheiben gedruckt werden."
+        },
+        {
+          "term": "Foundry",
+          "explanation": "Ein Unternehmen, das keine eigenen Chips entwirft, sondern im Auftrag anderer Firmen die physischen Halbleiter in Fabriken herstellt."
+        },
+        {
+          "term": "Compute-in-Memory",
+          "explanation": "Eine Chip-Architektur, bei der Rechenwerk und Speicher direkt verbunden sind, damit Daten keine langen Wege zwischen getrennten Bauteilen zurücklegen müssen."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/co-founder-of-chinas-leading-chipmaker-says-country-is-now-five-or-six-years-behind-tsmc-collapsing-from-one-year-at-its-best-smic-blames-us-restrictions-on-chipmaking-equipment"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere die Auswirkungen der US-Exportkontrollen auf SMIC und vergleiche das N+3-Verfahren mit TSMCs N6- sowie modernen 3nm-Prozessen."
+    },
+    {
+      "id": "e2",
+      "category": "munich_eu",
+      "kicker": "KI und Robotik",
+      "headline": "Black Forest Labs übernimmt Schweizer Startup Mimic Robotics",
+      "gist": "Das Freiburger KI-Unicorn Black Forest Labs kauft das Zürcher Startup Mimic Robotics für eine dreistellige Millionensumme. Damit steigt der bisher für Bildmodelle bekannte Anbieter direkt in die Entwicklung kompletter Robotersysteme ein.",
+      "what_happened": "Black Forest Labs, ein auf generative KI-Modelle spezialisiertes Unternehmen aus Freiburg, übernimmt das Schweizer Robotik-Startup Mimic Robotics. Den Kaufpreis in dreistelliger Millionenhöhe machte der Mimic-Investor Founderful auf LinkedIn öffentlich. Durch den Zusammenschluss entsteht die neue Sparte Black Forest Labs Robotics, und die gesamte Belegschaft von Black Forest Labs wächst auf mehr als 175 Mitarbeitende. Mimic Robotics hatte zuvor insgesamt mehr als 20 Millionen US-Dollar von Investoren eingesammelt. Mit der Übernahme erweitert das Freiburger Unternehmen sein Geschäftsfeld von reiner Software für Bilder und Videos auf physische Robotik.",
+      "backstory": "Mimic Robotics wurde erst 2024 in Zürich von den drei ETH-Forschern Elvis Nava, Stephan-Daniel Gravert und Stefan Weirich gegründet. Das junge Unternehmen entwickelt sowohl KI-Modelle zur Steuerung von Robotern als auch eigene Roboterhände. In der KI-Branche wächst derzeit das Interesse an sogenannter physischer KI, also Modellen, die nicht nur Texte oder Bilder erzeugen, sondern Maschinen in der realen Welt präzise steuern. Für Black Forest Labs ist der Zukauf der nächste logische Schritt, um die eigene Erfahrung mit visuellen KI-Modellen auf Bewegungsabläufe und Hardware zu übertragen.",
+      "why_it_matters": "Die Übernahme zeigt, wie schnell europäische KI-Unternehmen wachsen und sich strategisch verbreitern. Statt sich auf reine Software-Anwendungen zu beschränken, verbinden führende Teams nun generative KI-Modelle mit Hardware-Kompetenz aus der DACH-Region. Dass ein erst 2024 gegründetes Spin-off der ETH Zürich bereits für eine dreistellige Millionensumme übernommen wird, unterstreicht die hohe Nachfrage nach Robotik-Talenten und spezialisierten Steuerungsmodellen. Für den Standort Europa entsteht damit ein neuer starker Akteur an der Schnittstelle von KI und Industrie-Robotik.",
+      "takeaway": "Ausgründungen aus Spitzenuniversitäten wie der ETH Zürich oder der TUM können extrem schnell strategischen Wert aufbauen, wenn sie tiefe Forschung mit einem klaren Hardware- oder Software-Fokus verbinden.",
+      "who": {
+        "name": "Black Forest Labs",
+        "description": "Black Forest Labs ist ein deutsches KI-Unternehmen aus Freiburg, das mit mehr als einer Milliarde Dollar bewertet wird und bisher vor allem für KI-Modelle zur Erzeugung von Bildern und Videos bekannt war.",
+        "facts": {
+          "hq": "Freiburg",
+          "business_model": "Entwicklung von KI-Modellen für Bild, Video und künftig Robotik",
+          "employees": "mehr als 175 (nach Übernahme)"
+        }
+      },
+      "terms": [
+        {
+          "term": "Unicorn",
+          "explanation": "Ein noch nicht börsennotiertes Startup, das von privaten Investoren mit mindestens einer Milliarde US-Dollar bewertet wird."
+        },
+        {
+          "term": "ETH-Spin-off",
+          "explanation": "Ein Unternehmen, das aus Forschungsprojekten der Eidgenössischen Technischen Hochschule Zürich heraus gegründet wurde."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Deutsche Startups",
+          "url": "https://www.deutsche-startups.de/2026/12/12/black-forest-labs-mcmakler-almedia-rematiq-emil-kenjo-innok-robotics/"
+        },
+        {
+          "name": "Deutsche Startups",
+          "url": "https://www.deutsche-startups.de/2026/12/14/pitch-it-zabr-black-forest-labs-hv-capital-earlybird-amnis-seven-senders/"
+        }
+      ],
+      "deep_dive_prompt": "Recherchiere die technologische Architektur von Black Forest Labs und wie Mimic Robotics seine Roboterhände mit visuellen KI-Modellen kombiniert."
+    },
+    {
+      "id": "e3",
+      "category": "world",
+      "kicker": "M&A-Rekordjahr",
+      "headline": "Deutschland wird 2026 zum Top-Ziel für Milliarden-Übernahmen",
+      "gist": "2026 ist laut der Investmentbank JP Morgan ein Rekordjahr für Fusionen und Übernahmen mit globalen Gebührenumsätzen von 98 Milliarden Dollar. Vor allem ausländische Käufer greifen in Deutschland zu, was Experten zwischen Wachstumschance und Ausverkauf bewerten.",
+      "what_happened": "Im Jahr 2026 erreicht das Volumen weltweiter Fusionen und Übernahmen neue Höchststände. Nach Berechnungen von JP Morgan kletterten die globalen Investmentbanking-Umsätze auf 98 Milliarden Dollar und damit auf den höchsten Stand seit 2021, wovon rund 40 Milliarden Dollar direkt aus dem Übernahmegeschäft stammen. Maßgeblich verantwortlich sind Megadeals über zehn Milliarden Dollar, darunter zwei prominente Transaktionen in Deutschland: Ende April vereinbarte der finnische Konzern Kone den Kauf des Düsseldorfer Aufzugbauers TK Elevator für 34,4 Milliarden Dollar, und Ende Mai übernahm der US-Fahrdienstleister Uber den Essenslieferdienst Delivery Hero für 18,9 Milliarden Dollar. Laut der Beratungsgesellschaft KPMG war Deutschland im ersten Halbjahr 2026 innerhalb der EU das bevorzugte Ziel ausländischer Käufer.",
+      "backstory": "Nach einer ruhigeren Phase seit 2021 hat sich nicht die schiere Anzahl der Übernahmen erhöht, sondern vor allem die Größe einzelner Transaktionen. Laut KPMG verbinden deutsche Firmen industrielle Technologie, Ingenieurskunst, Prozesswissen und hochwertige Daten. Diese Kombination wird für globale Wachstumsmärkte wie KI-Infrastruktur, Rechenzentren, Automatisierung und Robotik immer wertvoller. Gleichzeitig stehen laut M&A-Professor Christoph Schalast im deutschen Mittelstand rund 130.000 Unternehmen vor einer ungelösten Nachfolge, was ausländischen Investoren zusätzliche Kaufgelegenheiten eröffnet.",
+      "why_it_matters": "Die Welle an Übernahmen löst in Deutschland eine Grundsatzdebatte aus. Gewerkschaften befürchten den Verlust von Technologieführerschaft, geistigem Eigentum und langfristig auch Arbeitsplätzen, wenn Entscheidungen nicht mehr im Inland fallen. Ökonomen wie ZEW-Präsident Achim Wambach sehen dagegen überwiegend Chancen, weil Käufer neue globale Märkte erschließen und Kapital für notwendige Transformationen im Klima- und KI-Sektor mitbringen. Bei kritischer Infrastruktur und Rüstung behält sich der Staat über das Außenwirtschaftsgesetz ohnehin ein Veto vor.",
+      "takeaway": "Für Gründerinnen und Gründer im B2B- und DeepTech-Bereich ist das ein positives Signal: Internationale Konzerne zahlen 2026 wieder hohe Preise für deutsche Technologie- und Datenkompetenz, was attraktive Exit-Perspektiven schafft.",
+      "who": {
+        "name": "KPMG & JP Morgan (M&A-Marktanalyse)",
+        "description": "JP Morgan ist eine der weltweit größten Investmentbanken, die Konzerne bei Käufen berät, während die Wirtschaftsprüfungsgesellschaft KPMG regelmäßig die internationalen Kapitalströme bei Unternehmensübernahmen auswertet.",
+        "facts": {
+          "business_model": "Finanzberatung, Investmentbanking und Wirtschaftsprüfung"
+        }
+      },
+      "terms": [
+        {
+          "term": "M&A (Mergers & Acquisitions)",
+          "explanation": "Der Sammelbegriff für Unternehmenszusammenschlüsse (Fusionen) und den Kauf ganzer Firmen oder Geschäftsbereiche (Übernahmen)."
+        },
+        {
+          "term": "Hidden Champions",
+          "explanation": "Oft wenig bekannte, meist mittelständische Unternehmen, die in einer speziellen Nische weltweite Marktführer sind."
+        },
+        {
+          "term": "Außenwirtschaftsgesetz",
+          "explanation": "Ein deutsches Gesetz, mit dem der Staat ausländische Übernahmen in sicherheitsrelevanten Branchen prüfen und untersagen kann."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/unternehmen/fusionen-uebernahmen-jpmorgan-rekordjahr-100.html"
+        }
+      ],
+      "deep_dive_prompt": "Untersuche die größten M&A-Transaktionen in Deutschland 2026 und wie das Außenwirtschaftsgesetz Übernahmen in den Bereichen KI und Infrastruktur reguliert."
+    }
+  ],
+  "profile": {
+    "name": "DragonSec AI",
+    "one_liner": "Das Münchner Startup baut Open-Source-Tests und Sicherheitswerkzeuge, die von KI geschriebenen Code automatisch auf Architekturregeln und Schwachstellen prüfen.",
+    "category": "munich_eu",
+    "problem": "Künstliche Intelligenz schreibt Software-Code heute deutlich schneller, als menschliche Entwicklerteams ihn manuell überprüfen können. Dadurch entstehen zwei Engpässe: Oft verletzt KI-generierter Code die festgelegte Software-Architektur eines Projekts, indem etwa die Fachlogik unerlaubt direkt auf die Datenbank zugreift, oder er reißt unbemerkt neue Sicherheitslücken auf.",
+    "product": "DragonSec AI entwickelt mit ArchUnitTS und ArchUnitPython zwei Open-Source-Bibliotheken, mit denen Teams Architekturregeln als ganz normale automatisierte Tests in TypeScript-, JavaScript- und Python-Projekten schreiben. Verstößt eine Änderung gegen eine Regel, schlägt der Build fehl und ein Coding-Agent erhält eine direkte Fehlermeldung zur Korrektur. Daneben bietet die Firma Open-Core-Werkzeuge für Schwachstellenanalysen und automatisiertes Red Teaming.",
+    "customers_and_money": "Die Open-Source-Bibliotheken von DragonSec AI verzeichnen laut Gründer Lukas Nießen bereits über 400.000 Paket-Downloads pro Monat bei einer Teamgröße von nur fünf Personen. Das kommerzielle Geschäftsmodell basiert auf dem Open-Core-Ansatz für Unternehmenskunden: Ziel ist es, in einem Jahr 30 deutsche Großunternehmen, darunter zehn DAX-Konzerne, als feste Nutzer der Werkzeuge zu gewinnen.",
+    "why_now": "Immer mehr Unternehmen setzen autonome Coding-Agenten in ihrer Softwareentwicklung ein, die in kurzer Zeit tausende Zeilen Code erzeugen. Ohne automatisierte Leitplanken direkt im Testprozess wird die manuelle Code-Prüfung zum Flaschenhals. Weil es laut Nießen am Markt keine passende Lösung gab, entwickelte er die Werkzeuge selbst.",
+    "open_questions": "Gründer Lukas Nießen betont offen, dass der Markt für KI-Engineering gerade verteilt wird und schnelles Wachstum viel Venture Capital erfordert. Er selbst würde für besseres Fundraising und Netzwerk heute eher in San Francisco statt in München gründen.",
+    "id": "p1",
+    "facts": {
+      "hq": "München",
+      "founders": "Lukas Nießen",
+      "business_model": "Open-Source-Bibliotheken und Open-Core-Sicherheitswerkzeuge für Unternehmen",
+      "employees": "5"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/dragonsec-ai-7-fragen"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "economy",
+      "headline": "Globaler Microsoft-Azure-Ausfall zwingt Indiens größte Airline zu über 250 Flugstreichungen",
+      "text": "Eine weltweite Störung bei Microsofts Cloud-Dienst Azure hat am Sonntagabend begonnen und den Betrieb der größten indischen Fluggesellschaft IndiGo lahmgelegt. Über 250 Inlandsflüge mussten am Montag gestrichen werden, bevor die Systeme schrittweise wieder anliefen.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/14/india-indigo-flights-cancelled-microsoft-outage.html"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "munich_eu",
+      "headline": "Deutsche Telekom integriert KI-Assistenten direkt ins Handynetz",
+      "text": "Die Deutsche Telekom startet am Dienstag den Magenta AI Assistenten, der Telefongespräche live in 17 Sprachen übersetzt, zusammenfasst und Fakten während des Gesprächs recherchiert. Anders als bei Smartphone-Apps funktioniert der mit OpenAI und ElevenLabs gebaute Dienst direkt im Netz, selbst bei Anrufen ins alte Festnetz.",
+      "sources": [
+        {
+          "name": "t3n Tech & Startups",
+          "url": "https://t3n.de/news/telekom-startet-ki-assistent-im-handynetz-das-kann-der-magenta-ai-assistent-1778462/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "economy",
+      "headline": "China streicht deutschen ASML-Zulieferer Sindlhauser von Sanktionsliste",
+      "text": "Peking hebt die im Juli verhängten Exportkontrollen gegen die deutsche Firma Sindlhauser Materials GmbH auf, die Präzisionsbeschichtungen für den Chipmaschinen-Hersteller ASML liefert. Das chinesische Handelsministerium signalisiert damit eine leichte Entspannung im Handelsstreit mit der EU.",
+      "sources": [
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-14/china-lifts-sanctions-german-company-sindlhauser-materials-asml-supply-chain"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "world",
+      "headline": "Großbritannien sanktioniert russischen Geheimdienst FSB nach Energie-Cyberangriff",
+      "text": "Die britische Regierung macht das Zentrum 16 des russischen Inlandsgeheimdienstes FSB für einen Cyberangriff auf den britischen Energiesektor im Juni verantwortlich und verhängt Sanktionen. Die Energieversorgung war laut London zwar nicht gefährdet, der Vorfall zeige aber die Zunahme KI-beschleunigter hybrider Angriffe.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/14/uk-cyberattack-russia-energy.html"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "us_tech",
+      "headline": "Sicherheitsforscher locken KI-Angriffsagenten mit Tetris und Nethack in die Falle",
+      "text": "Forschende der Security-Firma Tracebit platzierten in einer Testumgebung klassische Spiele wie Tetris und ein unlösbares Nethack-Level neben Sicherheitslücken. Die meisten getesteten KI-Angriffsagenten ließen sich ablenken und verschwendeten im Schnitt fast 58 Minuten mit dem Versuch, das Spiel zu lösen.",
+      "sources": [
+        {
+          "name": "t3n Tech & Startups",
+          "url": "https://t3n.de/news/ki-agenten-gaming-falle-1778446/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "us_tech",
+      "headline": "Open-Source-KI-Router LiteLLM sammelt 24,7 Millionen Dollar ein",
+      "text": "Das Startup LiteLLM entwickelt eine Open-Source-Software, die Anfragen von Firmen automatisch an verschiedene KI-Modelle verteilt. In einer kombinierten Seed- und Series-A-Runde unter Führung des US-Investors Kleiner Perkins sammelt das Unternehmen 24,7 Millionen Dollar ein und meldet bereits 25 Millionen Dollar wiederkehrenden Jahresumsatz.",
+      "sources": [
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/pro/all-deals/2026/12/08/litellm-24-million-ai-auto-routing"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "economy",
+      "headline": "BP verkauft Nordsee-Förderung für 3,6 Milliarden Dollar",
+      "text": "Der britische Energiekonzern BP beendet nach mehr als 60 Jahren seine Öl- und Gasförderung in der Nordsee und verkauft das Geschäft für 3,6 Milliarden Dollar. Der Schritt erfolgt kurz vor dem Strategietag des Konzerns unter Führung von Chefin Meg O’Neill.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/14/bp-oil-gas-deal-north-sea-production.html"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Honeypot-Testsuite für KI-Coding-Agenten",
+    "problem": "Unternehmen binden immer häufiger autonome KI-Agenten in ihre Code-Repositories und Cloud-Umgebungen ein. Bisher prüfen Standard-Tests nur, ob der erzeugte Code kompiliert, aber nicht, ob sich der Agent durch Ablenkungen, Endlosschleifen oder fehlerhafte Cloud-APIs aus dem Konzept bringen lässt.",
+    "why_now": "Das Tracebit-Experiment zeigt, wie leicht sich KI-Agenten in Zeitfresser locken lassen, während DragonSec AI beweist, dass Entwicklerteams automatisierte Leitplanken direkt im Testlauf suchen.",
+    "first_test": "Baue ein leichtgewichtiges CLI-Tool mit fünf typischen Ablenkungs- und Fehler-Szenarien für Coding-Agenten und teste es diese Woche kostenlos mit drei Münchner Software-Teams, die bereits Claude Code oder ähnliche Agenten einsetzen.",
+    "based_on": [
+      "b5",
+      "b1"
+    ]
+  },
+  "radar": [
+    {
+      "title": "anomalyco/tear",
+      "one_liner": "TypeScript-Werkzeug für deterministische Simulationen und modellbasiertes Testing zur Code-Verifikation.",
+      "url": "https://github.com/anomalyco/tear",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "ACE-Music/ACE-Music-V1-Flash",
+      "one_liner": "Open-Source-Musikmodell, das aus Texteingaben ganze Songs lokal auf dem eigenen Rechner schneller als in Echtzeit generiert.",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "anshpay/simbox",
+      "one_liner": "Führt Apple-Simulatoren für iOS, watchOS und tvOS sowie SwiftUI-Tests ohne Mac nahezu nativ auf Linux aus.",
+      "url": "https://github.com/anshpay/simbox",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Searchlight",
+      "one_liner": "Mac-Suchwerkzeug, das neben lokalen Apps und Dateien auch vergangene Codex- und Claude-Arbeitsverläufe durchsucht.",
+      "url": "https://www.producthunt.com/products/searchlight-3",
+      "via": "Product Hunt"
+    }
+  ],
+  "audio": {
+    "path": "data/audio/2026-12-14.mp3",
+    "duration_sec": 586,
+    "duration_min": 10,
+    "size_mb": 6.7,
+    "voices": [
+      "Lukas",
+      "Maya"
+    ],
+    "engine": "gemini-2.5-flash-preview-tts",
+    "mode": "dialogue",
+    "chapters": [
+      {
+        "title": "Überblick",
+        "start_sec": 0
+      },
+      {
+        "title": "Halbleiter-Wettlauf",
+        "start_sec": 36
+      },
+      {
+        "title": "Black Forest Labs",
+        "start_sec": 152
+      },
+      {
+        "title": "M&A-Rekordjahr",
+        "start_sec": 219
+      },
+      {
+        "title": "Profil: DragonSec AI",
+        "start_sec": 309
+      },
+      {
+        "title": "Kurz notiert",
+        "start_sec": 395
+      },
+      {
+        "title": "Idee & Radar",
+        "start_sec": 513
+      }
+    ]
+  }
+}
