@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-14T15:57:40.363363+01:00",
+  "updated_at": "2026-12-16T12:22:34.008019+01:00",
   "latest_daily": "2026-12-14",
-  "latest_weekly": "2026-W49",
+  "latest_weekly": "2026-W51",
   "daily": [
     {
       "date": "2026-12-14",
@@ -104,6 +104,13 @@
     }
   ],
   "weekly": [
+    {
+      "week_id": "2026-W51",
+      "date_range": "10. Dez – 14. Dez 2026",
+      "title": "Chip-Krise, Agenten-Regulierung und Europas Souveränitäts-Schub: Wenn KI aus dem Chat in die reale Infrastruktur drängt",
+      "reading_time_min": 48,
+      "path": "data/weekly/2026-W51.json"
+    },
     {
       "week_id": "2026-W49",
       "date_range": "03. Dez – 06. Dez 2026",
