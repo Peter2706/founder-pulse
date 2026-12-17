@@ -1,0 +1,325 @@
+{
+  "schema": 2,
+  "date": "2026-12-17",
+  "weekday_de": "Donnerstag",
+  "generated_at": "2026-12-17T12:18:07+01:00",
+  "reading_time_min": 10,
+  "word_count": 1975,
+  "stats": {
+    "sources_ok": 20,
+    "sources_total": 21,
+    "items": 184
+  },
+  "headline_of_day": "Die EU zwingt TikTok zum Umbau, Google reglementiert fremde KI-Agenten und schließt mit Indien ein historisches Handelsabkommen.",
+  "in_60_seconds": [
+    {
+      "text": "Die EU-Kommission verhängt eine Rekordstrafe von 1,9 Milliarden Euro gegen TikTok und zwingt die App, suchtfördernde Funktionen wie endloses Scrollen abzuschalten.",
+      "ref": "e1"
+    },
+    {
+      "text": "Ab Februar 2027 müssen externe KI-Agenten für den Zugriff auf Gmail und Drive zwingend Googles eigene MCP-Server nutzen und abgeleitete Daten nach 30 Tagen löschen.",
+      "ref": "e2"
+    },
+    {
+      "text": "Nach fast 20 Jahren Verhandlung schließen die Europäische Union und Indien ein umfassendes Handelsabkommen für fast zwei Milliarden Menschen.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Startup Doctario halbiert mit KI die Kosten für die Privatabrechnung in Kliniken und hat bereits 915.000 Euro eingesammelt.",
+      "ref": "p1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "munich_eu",
+      "kicker": "EU-Digitalregulierung",
+      "headline": "EU-Kommission verhängt 1,9 Milliarden Euro Strafe gegen TikTok wegen Suchtdesign",
+      "gist": "Die EU-Kommission hat gegen TikTok eine Rekordstrafe von 1,9 Milliarden Euro verhängt, weil das Design der App Nutzer süchtig macht. Damit greift Europas Digitalgesetz erstmals direkt in die Produktarchitektur einer globalen Plattform ein.",
+      "what_happened": "Die EU-Kommission hat die bislang höchste Geldstrafe nach dem Gesetz über digitale Dienste (Digital Services Act, kurz DSA) verhängt. Die chinesische Video-Plattform TikTok muss 1,9 Milliarden Euro zahlen, weil sie laut Brüssel zu wenig gegen Risiken für das geistige und körperliche Wohlbefinden ihrer Nutzer unternimmt. Kritisiert werden konkret das endlose Scrollen, die automatische Videowiedergabe, häufige Push-Nachrichten und stark personalisierte Feeds. Laut EU-Untersuchungen schauen Nutzer über 500 Videos am Tag, und 15 Prozent der Minderjährigen in der EU verbringen täglich mehr als vier Stunden in der App. Neben der Geldstrafe verpflichtet Brüssel TikTok zu einem Umbau seines Geschäftsmodells in Europa: Das unendliche Scrollen muss deaktiviert, endlose Videoloops gestoppt und technische Unterbrechungen der Bildschirmzeit eingebaut werden. Laut Prognose der EU-Kommission könnten diese Änderungen ab Sommer 2027 greifen.",
+      "backstory": "Seit dem Inkrafttreten des Digital Services Act prüft die EU-Kommission, wie große Online-Plattformen mit gesellschaftlichen Risiken umgehen. Im Fokus stand bei TikTok vor allem der sogenannte Kaninchenbau-Effekt: Hochgradig personalisierte Feeds ziehen besonders junge Menschen tief in einzelne Themen hinein und fördern laut EU-Untersuchungen Schlafmangel, geringeres Selbstwertgefühl, Angstzustände sowie den Verlust von Selbstkontrolle. TikTok hatte unter dem Druck aus Brüssel bereits erste Anpassungen vorgenommen, die nach Einschätzung der EU-Kommission jedoch nicht ausreichen. Rechtlich hätte der DSA sogar Bußgelder von bis zu sechs Prozent des weltweiten Jahresumsatzes erlaubt. Beim Mutterkonzern ByteDance lag der Umsatz 2025 laut Wall Street Journal bei rund 200 Milliarden Dollar und der Nettogewinn bei 42 Milliarden Dollar.",
+      "why_it_matters": "Die Entscheidung setzt einen Präzedenzfall für die gesamte Tech-Branche. Zum ersten Mal erzwingt eine große Regulierungsbehörde nicht nur Transparenzberichte oder eine Geldstrafe, sondern greift tief in das Kerndesign eines digitalen Produkts ein. Wenn endloses Scrollen und automatische Wiedergabe in Europa verboten werden, sinkt die durchschnittliche Verweildauer und damit potenziell das Werbeinventar der Plattformen. Für soziale Netzwerke, Video-Apps und Spiele-Anbieter bedeutet das, dass auf maximale Nutzungszeit optimierte Mechaniken in Europa künftig ein direktes Rechtsrisiko darstellen.",
+      "takeaway": "Wenn du ein Konsumenten-Produkt oder eine App baust, solltest du Bindung nicht über Suchtmechaniken wie endloses Scrollen erzeugen. Echter Nutzwert schlägt manipulative Retention, weil Regulierer in Europa inzwischen direkt Produktfunktionen verbieten können.",
+      "who": {
+        "name": "TikTok (ByteDance)",
+        "description": "TikTok ist eine Video-App des chinesischen Konzerns ByteDance, auf der Nutzer kurze Videos ansehen und teilen können. Ein Algorithmus wählt automatisch das nächste Video aus, um Nutzer möglichst lange in der App zu halten. In der EU nutzen rund 190 Millionen Menschen die Plattform, darunter viele Minderjährige.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Digital Services Act (DSA)",
+          "explanation": "Ein EU-Gesetz, das große Online-Plattformen zu mehr Nutzerschutz, Transparenz und zur Eindämmung schädlicher Designs verpflichtet."
+        },
+        {
+          "term": "Kaninchenbau-Effekt",
+          "explanation": "Das Phänomen, dass ein Empfehlungsalgorithmus Nutzer durch immer ähnlichere Videos tief in ein Thema oder eine Stimmung hineinzieht."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/eu-strafe-tiktok-100.html"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere die rechtlichen Anforderungen des EU Digital Services Act (DSA) an das Produktdesign von Social-Media- und Consumer-Apps sowie mögliche Folgen des TikTok-Urteils für andere Plattformen."
+    },
+    {
+      "id": "e2",
+      "category": "us_tech",
+      "kicker": "KI-Plattformen & MCP",
+      "headline": "Google zwingt fremde KI-Agenten in Workspace auf eigene MCP-Server und kappt Datenspeicherung",
+      "gist": "Ab Februar 2027 dürfen externe KI-Agenten nur noch über Googles eigene MCP-Server auf Gmail und Drive zugreifen und abgeleitete Daten maximal 30 Tage speichern. Damit zieht Google die Kontrolle über das Ökosystem rund um fremde KI-Assistenten deutlich enger.",
+      "what_happened": "Google hat mit dem neuen Workspace AI Tools Addendum neue Regeln für KI-Werkzeuge veröffentlicht, die auf Nutzerdaten in Gmail, Drive oder Kalender zugreifen. Ab dem 1. Februar 2027 dürfen externe KI-Tools nicht mehr direkt die regulären Programmierschnittstellen von Google aufrufen, sondern müssen zwingend über Googles eigene Model-Context-Protocol-Server (MCP) und die Workspace-Kommandozeile gehen. Zudem begrenzt Google die Speicherdauer für sogenannte Google Technical Information auf 30 Tage. Darunter fallen unter anderem Vektor-Embeddings für die semantische Suche, Speicherindizes, Nutzerprofile und Erkenntnisse, die aus dem Zugriff auf Workspace gewonnen wurden. Sobald ein Nutzer den Zugriff widerruft, müssen alle Daten sofort gelöscht werden. Ab dem 1. April 2027 wird zudem bei intensiverer Nutzung abgerechnet: Der kostenlose Standard-Tarif deckelt Projekte auf 5.000 Anfragen pro Tag und Produkt.",
+      "backstory": "Immer mehr Nutzer verbinden ihren Posteingang oder ihre Cloud-Ablage mit externen KI-Agenten wie Claude von Anthropic, damit diese E-Mails beantworten oder Dateien sortieren. Bislang liefen diese Verbindungen meist über klassische Programmierschnittstellen, bei denen Drittanbieter eigene Suchindizes und ein dauerhaftes Gedächtnis über das Postfach eines Nutzers aufbauen konnten. Gleichzeitig drängt Google selbst massiv mit eigenen Gemini-Agenten in Workspace und steht im direkten Wettbewerb mit Anthropic und anderen KI-Anbietern um den Arbeitsplatz der Zukunft. Google begründet den Schritt damit, dass Organisationen so die Kontrolle über ihre Daten behalten, während Kritiker und Entwickler beobachten, wie stark dies fremde Agenten einschränkt.",
+      "why_it_matters": "Für KI-Startups, die auf fremden Büro-Daten aufbauen, ändern sich die Spielregeln grundlegend. Ein externer KI-Agent darf künftig kein dauerhaftes Langzeitgedächtnis mehr aus Gmail- oder Drive-Inhalten vorhalten, sondern muss Indizes alle 30 Tage neu aufbauen oder teurere Anfragen zahlen. Zwar betont Google, dass über 99 Prozent der aktiven Entwickler im kostenlosen Kontingent bleiben und firmeninterne Agenten ausgenommen sind. Unklar bleibt laut Bericht jedoch, ob beliebte Dienste wie Claude oder ChatGPT ihre bestehenden Integrationen komplett umbauen müssen.",
+      "takeaway": "Baust du ein KI-Startup auf Plattformen wie Google Workspace auf, darfst du dich nicht auf dauerhaft gecachte Nutzerdaten verlassen. Plane deine Architektur so, dass Kontext kurzlebig bleibt und Schnittstellen-Limits von Tag eins an einkalkuliert sind.",
+      "who": {
+        "name": "Google Workspace",
+        "description": "Google Workspace ist das Büro-Softwarepaket von Google mit Diensten wie Gmail, Google Drive und Google Kalender. Millionen Privatpersonen und Unternehmen speichern dort ihre E-Mails und Dokumente, auf die zunehmend KI-Assistenten zugreifen sollen.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Model Context Protocol (MCP)",
+          "explanation": "Ein offener Standard, über den KI-Modelle und Agenten einheitlich auf externe Programme, Dateien und Datenquellen zugreifen können."
+        },
+        {
+          "term": "Vektor-Embeddings",
+          "explanation": "Zahlenreihen, die Texte oder Dokumente mathematisch abbilden, damit eine KI sie nach Bedeutung statt nach exakten Stichwörtern durchsuchen kann."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Android Authority",
+          "url": "https://www.androidauthority.com/google-ai-agent-rules-gmail-drive-mcp-30-day-limit-3747088/"
+        }
+      ],
+      "deep_dive_prompt": "Welche technischen und geschäftlichen Folgen hat Googles Workspace AI Tools Addendum ab Februar 2027 für Drittanbieter von KI-Agenten und MCP-Integrationen?"
+    },
+    {
+      "id": "e3",
+      "category": "world",
+      "kicker": "Welthandel & Geopolitik",
+      "headline": "EU und Indien schließen nach fast 20 Jahren Verhandlung historisches Handelsabkommen",
+      "gist": "Die Europäische Union und Indien haben in Brüssel ein umfassendes Freihandelsabkommen für fast zwei Milliarden Menschen unterzeichnet. Angesichts amerikanischer Zollkonflikte und chinesischer Dominanz sichern sich beide Wirtschaftsräume neue Absatzmärkte und stabilere Lieferketten.",
+      "what_happened": "In Brüssel haben die Europäische Union und Indien ein Handelsabkommen besiegelt, über das fast zwei Jahrzehnte verhandelt wurde. Der Vertrag, den EU-Kommissionspräsidentin Ursula von der Leyen als Mutter aller Abkommen bezeichnete, umfasst einen gemeinsamen Markt von knapp zwei Milliarden Menschen, etwa ein Viertel der globalen Wirtschaftsleistung und ein Drittel des Welthandels. Konkret baut der Pakt Zölle für über 96 Prozent der EU-Exporte nach Indien und 99 Prozent der indischen Exporte in die EU ab. Im Gegenzug öffnet Indien seinen bisher stark abgeschotteten Automarkt: Das zollbegünstigte Kontingent für europäische Fahrzeuge steigt vom ersten Jahr an von 175.000 auf bis zu 300.000 Autos jährlich im 14. Jahr. Auch Zölle auf europäischen Wein sinken von 150 auf 20 Prozent, und auf Olivenöl entfallen sie ganz. Zudem wollen beide Seiten bei Halbleitern, künstlicher Intelligenz, Quantencomputing, Pharma und sauberer Energie enger zusammenarbeiten.",
+      "backstory": "Indien galt lange als zögerlicher Partner beim freien Welthandel und stieg 2019 sogar aus einem großen asiatischen Handelspakt mit China aus, weil es eine Schwemme billiger Importe fürchtete. Erst im Juli 2022 nahm Neu-Delhi die Gespräche mit Brüssel wieder auf. Durch die aggressive Zollpolitik von US-Präsident Donald Trump und die starke Stellung Chinas bei kritischen Lieferketten wuchs auf beiden Seiten der Druck, verlässliche Alternativen zu schaffen. Für den indischen Premierminister Narendra Modi krönt der EU-Vertrag eine Woche voller Handelsdiplomatie nach Einigungen mit den USA und Kanada.",
+      "why_it_matters": "Ökonomen bewerten das Abkommen als besonders stark, weil sich beide Volkswirtschaften ergänzen statt direkt zu konkurrieren: Indien liefert arbeitsintensive Güter wie Smartphones, Textilien, Autoteile und Medikamente, während Europa Maschinen, Flugzeuge, Elektronikkomponenten und Medizintechnik exportiert. Das Abkommen muss zwar noch vom Europäischen Parlament bestätigt werden, und laut der Denkfabrik GTRI gelangen schon rund 55 Prozent der indischen Exporte zollfrei in die EU. Zudem bleiben strenge europäische Umwelt- und CO2-Grenzausgleichsregeln sowie Pestizid- und Chemieauflagen für indische Firmen eine hohe Hürde.",
+      "takeaway": "Für europäische Hardware-, Industrie- und Deep-Tech-Startups wird Indien als Produktionsstandort und Absatzmarkt deutlich attraktiver. Wer Lieferketten weg von den USA oder China diversifizieren will, sollte indische Partner und den leichteren Marktzugang früh prüfen.",
+      "who": {
+        "name": "Europäische Union und Indien",
+        "description": "Die Europäische Union mit ihren 27 Mitgliedstaaten und Indien gehören zu den größten Wirtschaftsräumen der Welt. Schon heute handeln beide Seiten Güter und Dienstleistungen im Wert von knapp 220 Milliarden Dollar pro Jahr; mehr als 6.000 europäische Firmen beschäftigen in Indien rund drei Millionen Menschen.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "CO2-Grenzausgleich (CBAM)",
+          "explanation": "Ein EU-Mechanismus, der auf importierte Güter einen CO2-Preis erhebt, um europäische Klimavorgaben gegen günstigere Importe abzusichern."
+        },
+        {
+          "term": "Importkontingent",
+          "explanation": "Eine festgelegte Höchstmenge von Waren, die zu vergünstigten Zöllen in ein Land eingeführt werden darf."
+        }
+      ],
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c61wrrqwve1do?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "deep_dive_prompt": "Welche Chancen und regulatorischen Hürden ergeben sich durch das EU-Indien-Handelsabkommen für deutsche Industrie-, Auto- und Deep-Tech-Unternehmen?"
+    }
+  ],
+  "profile": {
+    "name": "Doctario",
+    "one_liner": "Münchner KI-Startup automatisiert die Privatabrechnung in Krankenhäusern und senkt deren Kosten um bis zu 50 Prozent.",
+    "category": "munich_eu",
+    "problem": "Krankenhäuser müssen ärztliche Leistungen für Privatpatienten aufwendig in Ziffern der Gebührenordnung für Ärzte (GOÄ) übersetzen. Dafür fehlen oft spezialisierte Fachkräfte, weshalb viele Kliniken externe Verrechnungsstellen beauftragen. Diese verlangen nach Angaben von Doctario meist vier bis fünf Prozent des Rechnungsbetrags, lassen den Verwaltungsaufwand aber oft in den Kliniken.",
+    "product": "Die KI-Software von Doctario liest Arztbriefe, OP-Berichte und Befunde aus und schlägt passende GOÄ-Ziffern, Steigerungsfaktoren und Begründungen vor. Jeder Vorschlag ist direkt mit der Belegstelle in der Patientenakte verknüpft, damit Fachkräfte und Ärzte ihn prüfen und freigeben können. Danach übernimmt Doctario Rechnungsversand, Zahlungsüberwachung und Mahnwesen.",
+    "customers_and_money": "Doctario berechnet nach eigenen Angaben eine Gebühr, die ausschließlich auf tatsächlich eingegangene Zahlungen erhoben wird. Gut ein Jahr nach der Gründung nutzen bereits eine zweistellige Anzahl an Krankenhäusern die Software und rechnen darüber jährlich Privatleistungen im dreistelligen Millionenbereich ab. Bei den Oberberg Kliniken sank die Bearbeitungszeit pro Fall um rund 60 Prozent.",
+    "why_now": "Der finanzielle Druck auf Krankenhäuser wächst, während gleichzeitig Abrechnungsfachkräfte fehlen und moderne KI-Modelle komplexe medizinische Texte sicher strukturieren können. Zudem hat Doctario die im Gesundheitswesen nötigen Sicherheitsnachweise früh aufgebaut: Seit Februar 2026 ist das Startup nach ISO 27001 zertifiziert und besitzt ein BSI-C5-Testat vom Typ 1.",
+    "open_questions": "Das geplante C5-Testat vom Typ 2 steht erst für 2027 an und muss im laufenden Betrieb bestätigt werden. Außerdem bleibt abzuwarten, ob etablierte Verrechnungsstellen und große Klinik-Software-Anbieter ähnliche KI-Funktionen nachrüsten und den Preisdruck verschärfen.",
+    "id": "p1",
+    "facts": {
+      "founded": "Oktober 2025",
+      "hq": "München",
+      "founders": "Samuel Pemsel, Leander Löw, Niklas Tyler",
+      "funding": "915.000 Euro (u. a. Altitude, Maximilian Greschke, Carla Naumann)",
+      "business_model": "Gebühr auf tatsächlich eingegangene Privatabrechnungs-Zahlungen",
+      "employees": "7"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/doctario-mit-ki-die-abrechnungskosten-von-kliniken-halbieren"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "us_tech",
+      "headline": "Google zahlt eine Milliarde Dollar Strafe wegen KI in Schulcomputern",
+      "text": "Die US-Handelsbehörde FTC hat gegen Google eine Rekordstrafe von einer Milliarde Dollar verhängt, weil der Konzern KI-Zusammenfassungen und seinen Gemini-Chatbot ohne Elternzustimmung in Suchmaschinen für Schulen integriert und dabei Daten von Kindern unter 13 Jahren genutzt hatte. Google kündigte nun an, Schulen und Eltern eine Suchversion ohne KI-Funktionen anzubieten.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/unternehmen/google-milliardenstrafe-ki-schulcomputer-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "us_tech",
+      "headline": "Google startet spezialisiertes Cybersicherheits-Modell Gemini Titanium",
+      "text": "Mit Gemini Titanium stellt Google ein neues KI-Modell vor, das speziell für komplexe Aufgaben in der Cyberabwehr entwickelt wurde. Da Angreifer verstärkt KI-Agenten für automatisierte Attacken nutzen, soll Titanium über das geschützte Fairwind-Programm ausgewählten Sicherheitspartnern helfen, Schwachstellen schneller zu finden und kritische Systeme zu schützen.",
+      "sources": [
+        {
+          "name": "blog.google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "discussion_url": "https://news.ycombinator.com/item?id=50921547"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "us_tech",
+      "headline": "Redis bestätigt Datendiebstahl über kompromittierte GitHub-Tokens",
+      "text": "Der Datenbank-Anbieter Redis hat einen Sicherheitsvorfall öffentlich gemacht, bei dem Angreifer am 14. Dezember über gestohlene GitHub-Tokens bösartige Workflows in interne Repositories einschleusten. Dadurch gelangten Zugangsdaten sowie 8,4 Megabyte an Backups aus 26 kleineren Kundendatenbanken nach außen; Redis tauschte umgehend seine Signaturschlüssel aus.",
+      "sources": [
+        {
+          "name": "redis.io",
+          "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+          "discussion_url": "https://news.ycombinator.com/item?id=50923985"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "economy",
+      "headline": "Apple und Micron vereinbaren 8,5-Milliarden-Deal für US-Speicherchips",
+      "text": "Der US-Speicherhersteller Micron und Apple erweitern ihre Zusammenarbeit um langfristige Abnahmeverträge im Umfang von rund 8,5 Milliarden Dollar. Micron wird ab 2028 im Werk Manassas in Virginia erstmals stromsparenden LPDDR5X-Speicher auf US-Boden für Apples eigene 5G-Mobilfunkmodems fertigen und über eine Milliarde Dollar in den Standortausbau investieren.",
+      "sources": [
+        {
+          "name": "apple.com",
+          "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+          "discussion_url": "https://news.ycombinator.com/item?id=50920167"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "munich_eu",
+      "headline": "Münchner Digital-Health-Startup Breathment sammelt 1,2 Millionen Euro ein",
+      "text": "Das 2022 gegründete Münchner Startup Breathment hat eine Seed-Runde über 1,2 Millionen Euro abgeschlossen. Seine App nutzt die Smartphone-Kamera als virtuellen Therapeuten für Menschen mit Lungenerkrankungen wie COPD, erfasst Atmung sowie Bewegungen in Echtzeit und erreicht über Krankenkassen bereits mehr als zehn Millionen Versicherte in Deutschland und der Schweiz.",
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/breathment-seed-finanzierung"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "economy",
+      "headline": "Ifo-Geschäftsklima steigt im Dezember zum achten Mal in Folge leicht",
+      "text": "Die Stimmung in der deutschen Wirtschaft hat sich laut dem Münchner Ifo-Institut im Dezember leicht um 0,1 Punkte auf 90,7 Punkte verbessert und liegt damit auf dem höchsten Stand seit Frühjahr 2023. Während Unternehmen ihre aktuelle Lage etwas positiver bewerten, blicken sie skeptischer auf künftige Geschäfte; Ökonomen sehen die Erholung stark von Staatsausgaben getragen.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/konjunktur/ifo-geschaeftsklima-dezember-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "munich_eu",
+      "headline": "Bundestag beschließt Reformpaket für stärkeren Mieterschutz",
+      "text": "Der Bundestag hat ein Reformpaket zur Verschärfung des Mietrechts verabschiedet, um Mieter besser vor stark steigenden Wohnkosten zu schützen. Vorgesehen sind unter anderem strengere Vorgaben für Indexmieten, Kurzzeit-Mietverträge sowie die Vermietung von möblierten Wohnungen.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/bundestag-mietrecht-aenderungen-100.html"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Ephemeral-MCP-Gateway für sichere KI-Agenten",
+    "problem": "Viele Unternehmen wollen KI-Agenten mit E-Mails, Drive-Dateien und internen Entwickler-Tools verbinden, scheitern aber an strikten Aufbewahrungsfristen und Geheimnis-Leaks wie bei Redis oder Googles neuer 30-Tage-Grenze.",
+    "why_now": "Ab Februar 2027 zwingt Google externe Agenten auf MCP-Server mit 30-Tage-Löschpflicht, und aktuelle GitHub-Token-Angriffe zeigen den Bedarf an kontrollierten Agenten-Schnittstellen.",
+    "first_test": "Baue einen schlanken Open-Source-MCP-Proxy mit automatischem 30-Tage-Ablauf für Vektor-Indizes und biete ihn zehn KI-Agenten-Startups in München kostenlos zum Testen an.",
+    "based_on": [
+      "e2",
+      "b3"
+    ]
+  },
+  "radar": [
+    {
+      "title": "DeskDive",
+      "one_liner": "Schlanke Open-Source-Alternative in Rust zur Steuerung von Linux, Windows und macOS per KI-Modell und MCP.",
+      "url": "https://github.com/lymvista/DeskDive",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "ACE-Music-V1-Flash",
+      "one_liner": "Open-Source-KI-Modell, das Textvorgaben lokal auf dem eigenen Rechner in Echtzeit in komplette Songs verwandelt.",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Undertone",
+      "one_liner": "Browser-App, die verschlüsselte Nachrichten komplett offline über unhörbare Ultraschalltöne zwischen Geräten überträgt.",
+      "url": "https://sparkyniner.github.io/undertone/",
+      "via": "Show HN"
+    },
+    {
+      "title": "LocalGPT",
+      "one_liner": "Open-Source-App für iOS und Android im ChatGPT-Design zur Anbindung an einen eigenen lokalen Sprachmodell-Server.",
+      "url": "https://github.com/yazinsai/localgpt",
+      "via": "Show HN"
+    }
+  ],
+  "audio": {
+    "path": "data/audio/2026-12-17.mp3",
+    "duration_sec": 647,
+    "duration_min": 11,
+    "size_mb": 7.4,
+    "voices": [
+      "Lukas",
+      "Maya"
+    ],
+    "engine": "gemini-2.5-flash-preview-tts",
+    "mode": "dialogue",
+    "chapters": [
+      {
+        "title": "Überblick",
+        "start_sec": 0
+      },
+      {
+        "title": "TikTok-Strafe",
+        "start_sec": 39
+      },
+      {
+        "title": "Google & MCP",
+        "start_sec": 146
+      },
+      {
+        "title": "EU-Indien-Deal",
+        "start_sec": 262
+      },
+      {
+        "title": "Profil: Doctario",
+        "start_sec": 353
+      },
+      {
+        "title": "Kurz notiert",
+        "start_sec": 463
+      },
+      {
+        "title": "Idee & Radar",
+        "start_sec": 572
+      }
+    ]
+  }
+}
