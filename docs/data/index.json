@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-17T12:27:49.446341+01:00",
-  "latest_daily": "2026-12-17",
+  "updated_at": "2026-12-19T21:42:39.329466+01:00",
+  "latest_daily": "2026-12-19",
   "latest_weekly": "2026-W51",
   "daily": [
+    {
+      "date": "2026-12-19",
+      "weekday_de": "Samstag",
+      "headline": "Anthropic knackt zwei Billionen Dollar Börsenwert, während die USA 47 Firmen im Nvidia-Schmuggelskandal sanktionieren und Münchens Enmacc 75 Millionen Euro einsammelt.",
+      "reading_time_min": 9,
+      "story_count": 11,
+      "schema": 2,
+      "path": "data/daily/2026-12-19.json"
+    },
     {
       "date": "2026-12-17",
       "weekday_de": "Donnerstag",

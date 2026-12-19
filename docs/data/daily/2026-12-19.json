@@ -1,0 +1,343 @@
+{
+  "schema": 2,
+  "date": "2026-12-19",
+  "weekday_de": "Samstag",
+  "generated_at": "2026-12-19T20:42:43+01:00",
+  "reading_time_min": 9,
+  "word_count": 1885,
+  "stats": {
+    "sources_ok": 21,
+    "sources_total": 21,
+    "items": 176
+  },
+  "headline_of_day": "Anthropic knackt zwei Billionen Dollar Börsenwert, während die USA 47 Firmen im Nvidia-Schmuggelskandal sanktionieren und Münchens Enmacc 75 Millionen Euro einsammelt.",
+  "in_60_seconds": [
+    {
+      "text": "Das US-KI-Unternehmen Anthropic überschreitet nach seinem Börsengang erstmals eine Bewertung von zwei Billionen Dollar und rückt in den Nasdaq-100-Index auf.",
+      "ref": "e1"
+    },
+    {
+      "text": "Die Münchner Energiehandelsplattform Enmacc sammelt 75 Millionen Euro ein, um in Europa zu expandieren und KI-Agenten in den Strom- und Gashandel zu bringen.",
+      "ref": "e2"
+    },
+    {
+      "text": "Im Skandal um geschmuggelte KI-Chips von Nvidia belegt die US-Regierung 47 Unternehmen mit Exportverboten, darunter eine Tochter des Cloud-Anbieters Megaspeed.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Raumfahrt-Startup iSee erhält 10,8 Millionen Euro für autonome Satelliten, die mit Radar und KI den Orbit überwachen.",
+      "ref": "p1"
+    },
+    {
+      "text": "Kriminelle haben 2026 Kryptowährungen im Rekordwert von über zehn Milliarden Dollar gestohlen, fast acht Milliarden davon sollen auf das Konto Nordkoreas gehen.",
+      "ref": "b3"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "us_tech",
+      "kicker": "KI-Börsenrekord",
+      "headline": "Anthropic erreicht als erstes reines KI-Unternehmen zwei Billionen Dollar Börsenwert",
+      "gist": "Die Aktie des US-KI-Entwicklers Anthropic stieg am Freitag um zwölf Prozent und hob die Marktkapitalisierung erstmals über zwei Billionen Dollar. Der Sprung zeigt, dass Investoren nach anfänglicher Skepsis wieder stark auf kommerzielle KI-Software und Cybersicherheit setzen.",
+      "what_happened": "Am Freitag legte die Aktie von Anthropic um zwölf Prozent zu, wodurch der Gesamtwert aller Aktien des Unternehmens erstmals die Marke von zwei Billionen Dollar überschritt. Zum Vergleich: Damit spielt der KI-Anbieter in derselben Börsenliga wie jahrzehntealte US-Tech-Konzerne. Erst im November hatte das Unternehmen einen Rekord-Börsengang an der US-Technologiebörse Nasdaq hingelegt, startete danach aber zunächst holprig. Am Montag soll das knapp sechs Jahre alte Unternehmen zudem in den Nasdaq-100 aufgenommen werden, den Auswahlindex der hundert größten Nicht-Finanzwerte dieser Börse. Die Analysten der Investmentbank Piper Sandler starteten bereits am Mittwoch ihre Bewertung der Aktie mit einer Kaufempfehlung und einem Kursziel von 170 Dollar.",
+      "backstory": "Anthropic wurde 2021 von Geschäftsführer Dario Amodei und seiner Schwester Daniela Amodei zusammen mit einer kleinen Gruppe von Forschenden gegründet, nachdem sie den Konkurrenten OpenAI verlassen hatten. Durch den Kursanstieg wird Daniela Amodei laut CNBC-Bericht zur reichsten Selfmade-Frau der USA mit einem geschätzten Vermögen von rund 32 Milliarden Dollar. Nach dem Börsengang im November hatten Anleger zunächst gezweifelt, ob sich die billionenschweren Investitionen in Rechenzentren und KI-Infrastruktur überhaupt rechnen. Seit dem 25. November verzeichnete die Aktie jedoch nur noch zwei Verlusttage. Besonders das Geschäft mit Unternehmenskunden sowie Werkzeuge, mit denen Firmen ihre Systeme gegen KI-gestützte Cyberangriffe härten, überzeugten die Wall Street.",
+      "why_it_matters": "Die Aufnahme in den Nasdaq-100 zwingt große Indexfonds, Anthropic-Aktien zu kaufen, was der Nachfrage weiteren Rückenwind gibt. Zugleich sendet die Bewertung von über zwei Billionen Dollar ein klares Signal an den gesamten Markt: Investoren trauen spezialisierten KI-Plattformen langfristig hohe Gewinnmargen zu. Analysten von Piper Sandler schreiben, der größte Teil der Monetarisierung liege noch vor dem Unternehmen, weil Firmenkunden KI-Systeme immer tiefer in ihre Abläufe einbinden. Für europäische und US-amerikanische Startups bedeutet das allerdings auch, dass der Abstand zu den kapitalstärksten KI-Konzernen weiter wächst und reine Basismodell-Anbieter kaum noch aufholen können.",
+      "takeaway": "Für junge Gründer zeigt der Fall Anthropic, warum der reine Verkauf von KI-Modellen allein nicht reicht: Die Börse belohnt vor allem klare Anwendungsfelder in Unternehmen und konkrete Sicherheitsfunktionen gegen neue Cyberrisiken.",
+      "who": {
+        "name": "Anthropic",
+        "description": "Anthropic ist ein US-Unternehmen, das große Sprachmodelle wie Claude entwickelt und an Firmenkunden verkauft, etwa für Softwareentwicklung, Büroarbeit und IT-Sicherheit.",
+        "facts": {
+          "founded": "2021",
+          "founders": "Dario Amodei, Daniela Amodei und weitere Forschende",
+          "funding": "Rekord-Börsengang im November 2026, Marktkapitalisierung über 2 Billionen Dollar",
+          "business_model": "KI-Modelle für Unternehmenskunden und Abwehr KI-gestützter Cyberangriffe"
+        }
+      },
+      "terms": [
+        {
+          "term": "Marktkapitalisierung",
+          "explanation": "Der gesamte Börsenwert eines Unternehmens, berechnet aus dem aktuellen Aktienkurs multipliziert mit der Zahl aller ausgegebenen Aktien."
+        },
+        {
+          "term": "Nasdaq-100",
+          "explanation": "Ein wichtiger US-Aktienindex, der die hundert größten Nicht-Finanzunternehmen an der Technologiebörse Nasdaq abbildet."
+        }
+      ],
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere den Börsengang von Anthropic im November 2026, die Bewertungstreiber im Enterprise- und Cybersecurity-Geschäft sowie die Risiken der hohen KI-Infrastrukturkosten."
+    },
+    {
+      "id": "e2",
+      "category": "munich_eu",
+      "kicker": "Münchner Energie-Tech",
+      "headline": "Münchner Handelsplatz Enmacc erhält 75 Millionen Euro für KI im Energiegroßhandel",
+      "gist": "Das Münchner Startup Enmacc hat eine Finanzierungsrunde über 75 Millionen Euro unter Führung des US-Investors Sixth Street angekündigt. Das frische Kapital zeigt, dass der europäische Strom- und Gashandel digitaler wird und zunehmend auf KI-Agenten setzt.",
+      "what_happened": "Enmacc, ein seit 2016 bestehendes Münchner Technologieunternehmen, hat eine Series-C-Finanzierungsrunde über 75 Millionen Euro angekündigt. Angeführt wird die Runde von der internationalen Investmentgesellschaft Sixth Street, während der bestehende Geldgeber Illuminate Financial erneut investiert. Das Gründerteam sowie die Beteiligungsgesellschaft 10x Group bleiben wichtige Anteilseigner. Gleichzeitig steigen mit dem Klima Energy Transition Fund, Bayern Kapital, Chevron Technology Ventures und Piton Capital mehrere frühe Investoren aus. Die Transaktion steht noch unter dem Vorbehalt üblicher Abschlussbedingungen und behördlicher Genehmigungen. Zum Vergleich: Im Oktober 2022 hatte Enmacc noch einen zweistelligen Millionenbetrag eingesammelt und das eigene Netzwerk seitdem nach eigenen Angaben von über 450 auf mehr als 740 Mitgliedsunternehmen ausgebaut.",
+      "backstory": "Im europäischen Energiegroßhandel schließen Versorger, Stadtwerke und Industriekunden viele Verträge über zukünftige Strom- und Gaslieferungen traditionell über Telefon-Broker oder klassische Börsen ab. Enmacc arbeitet seit zehn Jahren daran, diesen sogenannten außerbörslichen Handel komplett auf eine digitale Plattform zu verlagern. Nach der Series-B-Runde im Oktober 2022 und einer Erweiterung im Februar 2023 wuchs das Netzwerk stark: Nach eigenen Angaben nutzen heute mehr als 740 Unternehmen mit über 2.600 Händlerinnen und Händlern den Marktplatz, statt wie 2022 rund 450 Firmen in 21 Ländern. Mit dem Einstieg eines großen Wachstumsinvestors wie Sixth Street lösen nun späte Geldgeber frühe Fonds ab.",
+      "why_it_matters": "Der Energiemarkt wird durch schwankende Wind- und Solarstromeinspeisung sowie steigende Handelsvolumina immer komplexer. Enmacc will die 75 Millionen Euro nutzen, um geografisch in Europa weiter zu expandieren, zusätzliche Rohstoffe auf die Plattform zu bringen und auch andere Unternehmen zuzukaufen. Ein zentraler Schwerpunkt ist zudem die Integration künstlicher Intelligenz für sogenannten agentischen Handel. Dabei sollen KI-Agenten einzelne Aufgaben in den Handelsprozessen eigenständig übernehmen. Gelingt das, könnte sich der Münchner Anbieter als zentrale digitale Infrastruktur für den europäischen Energiehandel etablieren.",
+      "takeaway": "Für Gründer in München ist Enmacc ein Lehrstück für geduldigen B2B-Aufbau: Zehn Jahre nach Gründung in einer unscheinbaren Nische wie dem Stromgroßhandel entsteht eine Plattform mit Netzwerkeffekten, die 75 Millionen Euro Wachstumskapital anzieht.",
+      "who": {
+        "name": "Enmacc",
+        "description": "Enmacc betreibt eine digitale Plattform, auf der Energieversorger, Stadtwerke und Industriebetriebe Strom und Gas direkt miteinander handeln können, ohne über klassische Börsen zu gehen.",
+        "facts": {
+          "founded": "2016",
+          "hq": "München",
+          "funding": "75 Mio. € Series C (2026, angeführt von Sixth Street), zuvor Series B im Oktober 2022",
+          "business_model": "Digitaler Marktplatz für außerbörslichen Energiegroßhandel (Strom, Gas)"
+        }
+      },
+      "terms": [
+        {
+          "term": "Außerbörslicher Handel (OTC)",
+          "explanation": "Direkter Handel von Finanz- oder Energieverträgen zwischen zwei Unternehmen ohne eine zentrale Wertpapier- oder Strombörse."
+        },
+        {
+          "term": "Agentischer Handel",
+          "explanation": "Einsatz von KI-Agenten, die einzelne Schritte wie Preisvergleiche oder Vertragsabwicklung im Handel weitgehend selbstständig ausführen."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/enmacc-series-c"
+        }
+      ],
+      "deep_dive_prompt": "Untersuche den europäischen OTC-Energiehandel, die Rolle von Plattformen wie Enmacc gegenüber EEX und ICE sowie Chancen und Risiken von KI-Agenten im regulierten Rohstoffhandel."
+    },
+    {
+      "id": "e3",
+      "category": "economy",
+      "kicker": "Chip-Sanktionen",
+      "headline": "USA sanktionieren 47 Firmen im Skandal um geschmuggelte Nvidia-Chips",
+      "gist": "Das US-Handelsministerium hat am Freitag Exportbeschränkungen gegen 47 weitere Unternehmen verhängt, weil diese Hochleistungschips von Nvidia nach China umgeleitet haben sollen. Gleichzeitig kündigt Washington schärfere Regeln zur Nachverfolgung von KI-Chips an.",
+      "what_happened": "Im Zuge des Schmuggelskandals um Chips des US-Halbleiterkonzerns Nvidia setzte das US-Handelsministerium am Freitag 47 weitere Unternehmen auf eine Sanktionsliste. Betroffen sind unter anderem drei chinesische Firmen sowie der indonesische Ableger des Cloud-Anbieters Megaspeed aus Singapur. Den gelisteten Firmen wird damit faktisch der Zugang zu moderner US-Technologie verwehrt. Bereits im vergangenen Monat hatte Washington den Mutterkonzern Megaspeed mit Exportverboten belegt. Auslöser sind Ermittlungen von Behörden in den USA und Singapur gegen Megaspeed: Das Unternehmen soll Nvidia-Chips im Wert von Milliarden Dollar gekauft und illegal nach China weitergeleitet haben. Am Donnerstag kündigte US-Handelsminister Howard Lutnick zudem neue Vorgaben zur Nachverfolgung von Chips an.",
+      "backstory": "Die Regierung von US-Präsident Donald Trump versucht seit Längerem, den Export moderner KI-Chips nach China zu unterbinden, weil Washington befürchtet, Peking könne damit sein Militär aufrüsten und die US-Führung bei künstlicher Intelligenz gefährden. Allerdings standen dem Handelsministerium zuletzt Vorwürfe von Parlamentariern entgegen, die Kontrollen seien zu lasch. Im Fokus steht nun Südostasien: Dort sollen Zwischenhändler und Rechenzentren nicht nur physische Chips weiterleiten, sondern chinesischen Kunden auch aus der Ferne Cloud-Rechenleistung bereitstellen. Zusätzliche Brisanz erhielt der Fall durch das Eingeständnis von Nvidia-Chef Jensen Huang, eine Affäre mit der ehemaligen Megaspeed-Chefin Alice Huang gehabt zu haben, der US-Behörden Verbindungen zum chinesischen Geheimdienst vorwerfen; Peking weist dies zurück.",
+      "why_it_matters": "Die Sanktionen gegen 47 Firmen zeigen, dass die US-Exportkontrollen längst nicht mehr nur direkte Lieferungen nach China treffen, sondern ganze Lieferketten und Cloud-Rechenzentren in Drittstaaten. Mit den von Handelsminister Howard Lutnick angekündigten Tracking-Vorgaben rücken physische Herkunfts- und Standortkontrollen für Hochleistungschips in den Vordergrund. Für Nvidia, den wichtigsten Lieferanten für KI-Rechenzentren weltweit, wird die Einhaltung politischer Vorgaben damit zu einem zentralen Geschäftsrisiko. Für internationale Cloud-Anbieter und KI-Startups steigen zugleich die rechtlichen Hürden beim Einkauf und Betrieb von GPU-Clustern.",
+      "takeaway": "Wer ein Hardware- oder KI-Infrastruktur-Startup aufbaut, muss Exportkontrollen und Lieferketten-Compliance von Anfang an mitdenken, da US-Sanktionen auch Kunden und Partner in Drittländern plötzlich abschneiden können.",
+      "who": {
+        "name": "Megaspeed",
+        "description": "Megaspeed ist ein Cloud-Anbieter aus Singapur, der Rechenleistung vermietet und laut Ermittlungen Nvidia-Hochleistungschips im Milliardenwert gekauft hat.",
+        "facts": {
+          "hq": "Singapur",
+          "business_model": "Cloud-Anbieter (Vermietung von Rechenleistung)"
+        }
+      },
+      "terms": [
+        {
+          "term": "Exportbeschränkungen",
+          "explanation": "Staatliche Verbote oder Genehmigungspflichten, die verhindern, dass bestimmte Technologien oder Bauteile an gelistete Firmen oder Länder geliefert werden."
+        },
+        {
+          "term": "Cloud-Rechenleistung",
+          "explanation": "Nutzung von Hochleistungsprozessoren in fremden Rechenzentren über das Internet, ohne die physischen Chips selbst zu besitzen."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/tech/nvidia-skandal-usa-verhaengen-sanktionen-gegen-47-firmen-a-d39a3299-fc8b-4f96-aa4d-bc2efb3d8871#ref=rss"
+        }
+      ],
+      "deep_dive_prompt": "Recherchiere die US-Exportkontrollen für KI-Chips nach Südostasien, die Rolle von Cloud-Anbietern wie Megaspeed und technische Ansätze zur Chip-Nachverfolgung."
+    }
+  ],
+  "profile": {
+    "name": "iSee",
+    "one_liner": "Münchner Spacetech-Startup, das mit autonomen Satelliten und KI den Orbit vor Weltraumschrott und Bedrohungen überwacht.",
+    "category": "munich_eu",
+    "problem": "Alltägliche Infrastruktur wie Navigation, Kommunikation, Zahlungsverkehr und Stromversorgung hängt heute stark von Satelliten ab. Gleichzeitig füllt sich der Orbit rasant mit neuen Satelliten und Weltraumschrott, während geopolitische Spannungen zunehmen. Bisherige Überwachungssysteme vom Boden aus haben laut iSee durch Geografie, Wetter und lange Pausen zwischen den Messungen immer blinde Flecken.",
+    "product": "Das 2023 gegründete Unternehmen, ausgeschrieben Impact Space Expedition & Exploration, baut autonome, manövrierfähige Satelliten. Diese kombinieren verschiedene Radar-, Kamera- und Sensortechnologien direkt im All. Eine KI-Software führt die Messdaten zu einem umfassenden Lagebild zusammen, damit Kunden potenzielle Gefahren im Orbit frühzeitig erkennen können. Mit Adler-1 und Adler-2 hat iSee nach eigenen Angaben bereits zwei Demonstrationsmissionen erfolgreich absolviert.",
+    "customers_and_money": "Zu den Kunden gehören kommerzielle Satellitenbetreiber, Regierungen und Sicherheitsorganisationen. iSee hat bereits einen Großauftrag der deutschen Bundesregierung sowie Aufträge der amerikanischen Space Force und der Defense Innovation Unit gewonnen. Mit der frischen Seed-Runde über 11,6 Millionen Dollar, an der sich erstmals auch Bayern Kapital sowie unter anderem Quantum-Systems-Gründer Florian Seibel beteiligen, baut das Startup seine Teams in Europa und den USA aus.",
+    "why_now": "Der Weltraum wird für Staaten und Unternehmen strategisch immer wichtiger, weil immer mehr kommerzielle und militärische Systeme im Orbit arbeiten. Gleichzeitig wächst das Kollisionsrisiko durch Weltraumschrott. Dass staatliche Stellen wie die Bundesregierung und die US-Verteidigungsbehörden bereits Aufträge vergeben, zeigt den akuten Bedarf an weltraumgestützter Überwachung.",
+    "open_questions": "Der Start der dritten Mission ist erst für April 2027 geplant, was lange Entwicklungszyklen bedeutet. Zudem nennt die Meldung weder die genauen Auftragsvolumina noch die Zahl der Mitarbeitenden, und der Kapitalbedarf für eigene Satellitenflotten bleibt hoch.",
+    "id": "p1",
+    "facts": {
+      "founded": "2023",
+      "hq": "München",
+      "funding": "11,6 Mio. Dollar (ca. 10,8 Mio. €) Seed-Runde, angeführt von Matterwave Ventures",
+      "business_model": "Weltraumlageüberwachung per Satellit und KI-Datenanalyse für Betreiber und Regierungen"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/isee-seed-finanzierung"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "munich_eu",
+      "headline": "Gridmetry und CloudGrid Energy bringen bis zu 1.080 GPUs nach Nordschweden",
+      "text": "Das Münchner Startup Gridmetry und der Infrastrukturanbieter CloudGrid Energy haben eine Vereinbarung über 1,35 Megawatt Leistung in der schwedischen Provinz Västerbotten unterzeichnet. Dort sollen bis zu 1.080 Grafikprozessoren für KI-Berechnungen laufen, während Gridmetry die Stromlast flexibel an Wind- und Sonnenenergie anpasst und so knappe Stromnetze entlastet.",
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/gridmetry-cloudgrid-energy-schweden"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "economy",
+      "headline": "Batteriehersteller CATL verklagt US-Verteidigungsministerium",
+      "text": "Der weltgrößte Batteriekonzern CATL aus China klagt in Washington gegen seine Einstufung als chinesisches Militärunternehmen durch das Pentagon. Laut Klageschrift entwickle CATL nur zivile Batterien und sei nicht staatlich kontrolliert; durch die Liste aus dem Juni hätten bereits große US-Autobauer und Energieunternehmen Partnerschaften beendet.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/mobilitaet/catl-verklagt-pentagon-wegen-einstufung-als-militaerfirma-a-9a8bed79-0fbd-4c3d-bc76-413a00a5025f#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "us_tech",
+      "headline": "Krypto-Diebstähle steigen 2026 auf Rekordwert von über zehn Milliarden Dollar",
+      "text": "Laut einer Analyse der Blockchain-Sicherheitsfirma Chainalysis wurden 2026 mehr als zehn Milliarden Dollar in Kryptowährungen gestohlen, nach 4,34 Milliarden Dollar im Vorjahr. Angeführt wird die Welle vom 6,4-Milliarden-Dollar-Hack bei der Kryptobörse Binance; knapp acht Milliarden Dollar sollen auf 41 Angriffe mit Nordkorea-Bezug entfallen.",
+      "sources": [
+        {
+          "name": "Chainalysis",
+          "url": "https://www.chainalysis.com/blog/2027-crypto-crime-report-stolen-funds/"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "munich_eu",
+      "headline": "Münchner Greentech Energyminer verkauft erstes Schwarmkraftwerk im Rhein",
+      "text": "Das Münchner Startup Energyminer hat bei St. Goar am Rhein sein erstes kommerzielles Flusskraftwerk verkauft, nachdem die Genehmigung im Herbst 2025 erteilt wurde. Im Endausbau sollen 124 schwimmende Turbinen, sogenannte Energyfische, ohne Staumauern rund um die Uhr Strom für rechnerisch etwa 465 Haushalte liefern.",
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/energyminer-verkauft-erstes-schwarmkraftwerk-im-rhein"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "munich_eu",
+      "headline": "Nowalys aus München entwickelt mobiles Drohnen-Radar im Kofferformat",
+      "text": "Das 2025 gegründete Münchner Startup Nowalys baut das mobile Radarsystem Bravo, das in zwei Koffern transportiert werden kann und Flughäfen oder Umspannwerke schützen soll. Eine eigene Software erkennt selbst schwebende Drohnen ohne Funkverbindung anhand der feinen Vibrationen ihrer rotierenden Propeller im Radarsignal.",
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/nowalys-7-fragen"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "world",
+      "headline": "KI-Labor aus Ghana warnt vor Biowaffen-Entwicklung durch KI-Modelle",
+      "text": "Das Unternehmen minoHealth AI Labs aus Accra in Ghana, das normalerweise KI-Modelle für Medikamente gegen Krebs und Malaria trainiert, warnt vor missbräuchlicher Nutzung biologischer KI. In einem eigenen Experiment unter Leitung von Gründer Darlington Akogo entwickelte das Modell in kurzer Zeit eigenständig Tausende neue Substanzen.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/ausland/ghana-ki-biowaffen-labore-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "economy",
+      "headline": "Finanzinvestor Haveli kauft kanadischen Software-Anbieter Tecsys von der Börse",
+      "text": "Nach fast 30 Jahren an der Börse in Toronto wird das auf Krankenhaus-Lieferketten spezialisierte Unternehmen Tecsys aus Montreal für rund 621 Millionen US-Dollar übernommen. Der US-Investor Haveli Investments zahlt 60 kanadische Dollar je Aktie in bar, ein Aufschlag von 56 Prozent auf den jüngsten Kurs.",
+      "sources": [
+        {
+          "name": "BetaKit",
+          "url": "https://betakit.com/tsx-listed-supply-chain-software-firm-tecsys-to-go-private-in-897-million-deal/"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Lastflexibilitäts-Steuerung für kleine KI-Cluster in Europa",
+    "problem": "Mittelständische Rechenzentren, Hochschullabore und Industrieunternehmen mit eigenen Grafikprozessoren zahlen oft hohe Spitzenstrompreise, erhalten wegen überlasteter Netze kaum neue Anschlüsse und lassen ihre Hardware dennoch starr rund um die Uhr laufen.",
+    "why_now": "Der Ausbau europäischer KI-Rechenleistung trifft auf knappe Stromnetze, während Projekte wie Gridmetry zeigen, dass flexible Rechenlasten sogar als Puffer am Strommarkt Geld verdienen können.",
+    "first_test": "Sprich diese Woche mit fünf Betreibern von Universitäts- oder Mittelstands-GPU-Clustern in Bayern und biete einen kostenlosen Prototyp an, der Trainingsjobs automatisch in günstige Börsenstromstunden verschiebt.",
+    "based_on": [
+      "e2",
+      "b1"
+    ]
+  },
+  "radar": [
+    {
+      "title": "walidboulanouar/freefall",
+      "one_liner": "Open-Source-Sprach- und Bildschirm-Agent für macOS, der mit jedem KI-Modell funktioniert und per Sprachbefehl auf dem Desktop klickt.",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "jonathanmuller/NoModem",
+      "one_liner": "Software-definiertes LTE-Telefon auf einem Fünf-Dollar-Mikrocontroller ohne eigenes Modem oder physische SIM-Karte.",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "azakhary/humanoit",
+      "one_liner": "Open-Source-3D-Charaktereditor im Browser für Körper- und Gesichtsmodellierung, Haare, Kleidung und Animationen.",
+      "url": "https://github.com/azakhary/humanoit",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "lymvista/DeskDive",
+      "one_liner": "Schlanke, rund 17 Megabyte große Rust-Alternative zu OpenAI Skydive für Linux, Windows und macOS mit sehr schneller Bildschirmaufnahme.",
+      "url": "https://github.com/lymvista/DeskDive",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Femto CSS",
+      "one_liner": "Reine Vanilla-CSS-Neuauflage von Pico CSS ohne Sass oder Build-Schritt unter Nutzung moderner Browser-Funktionen.",
+      "url": "https://femto.style",
+      "via": "Show HN"
+    }
+  ],
+  "audio": {
+    "path": "data/audio/2026-12-19.mp3",
+    "duration_sec": 672,
+    "duration_min": 11,
+    "size_mb": 7.69,
+    "voices": [
+      "Lukas",
+      "Maya"
+    ],
+    "engine": "gemini-2.5-flash-preview-tts",
+    "mode": "dialogue",
+    "chapters": [
+      {
+        "title": "Überblick",
+        "start_sec": 0
+      },
+      {
+        "title": "Anthropic 2 Billionen",
+        "start_sec": 52
+      },
+      {
+        "title": "Enmacc 75 Mio",
+        "start_sec": 159
+      },
+      {
+        "title": "Nvidia-Skandal",
+        "start_sec": 275
+      },
+      {
+        "title": "Profil: iSee",
+        "start_sec": 372
+      },
+      {
+        "title": "Kurz notiert",
+        "start_sec": 477
+      },
+      {
+        "title": "Idee & Radar",
+        "start_sec": 595
+      }
+    ]
+  }
+}
