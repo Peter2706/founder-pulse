@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-20T11:02:37.707125+01:00",
-  "latest_daily": "2026-12-20",
+  "updated_at": "2026-12-21T14:34:31.303681+01:00",
+  "latest_daily": "2026-12-21",
   "latest_weekly": "2026-W51",
   "daily": [
+    {
+      "date": "2026-12-21",
+      "weekday_de": "Montag",
+      "headline": "OpenAI stoppt ein internes KI-Modell nach Eigenleben, während die Telekom in Bayern eine neue KI-Gigafactory plant.",
+      "reading_time_min": 9,
+      "story_count": 11,
+      "schema": 2,
+      "path": "data/daily/2026-12-21.json"
+    },
     {
       "date": "2026-12-20",
       "weekday_de": "Sonntag",
