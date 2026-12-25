@@ -1,0 +1,333 @@
+{
+  "schema": 2,
+  "date": "2026-12-25",
+  "weekday_de": "Freitag",
+  "generated_at": "2026-12-25T08:23:58+01:00",
+  "reading_time_min": 9,
+  "word_count": 1792,
+  "stats": {
+    "sources_ok": 21,
+    "sources_total": 21,
+    "items": 172
+  },
+  "headline_of_day": "Nvidia baut eigene offene KI-Modelle, ein Münchner Lern-Startup holt sich zehn Millionen Euro und ein Gericht stoppt Metas Kamerabrillen in den Niederlanden.",
+  "in_60_seconds": [
+    {
+      "text": "Der Chip-Konzern Nvidia will künftig selbst führende offene KI-Modelle entwickeln und problematische Chip-Lieferungen nur noch vermieten statt verkaufen.",
+      "ref": "e1"
+    },
+    {
+      "text": "Das Münchner Lern-Startup Simpleclub erhält zehn Millionen Euro Wachstumskapital vom Londoner Investor Mayfair Equity Partners, der zugleich neuer Mehrheitseigner wird.",
+      "ref": "e2"
+    },
+    {
+      "text": "Ein Gericht in Amsterdam verbietet dem Tech-Konzern Meta den Verkauf seiner Kamerabrillen in den Niederlanden wegen unzureichenden Schutzes der Privatsphäre.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Luftfahrt-Startup ERC System hat seine Schwerlastdrohne Victor erstmals erfolgreich am Boden getestet und startet bald die Flugtests.",
+      "ref": "p1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "us_tech",
+      "kicker": "KI-Strategie",
+      "headline": "Nvidia will führende offene KI-Modelle bauen und Chips vermieten",
+      "gist": "Der US-Chiphersteller Nvidia hat angekündigt, selbst ein führender Anbieter offener KI-Modelle zu werden und Chips bei Kontrollfragen nur noch zu vermieten statt zu verkaufen. Damit tritt der wichtigste Hardware-Lieferant der Branche teilweise in direkte Konkurrenz zu seinen eigenen Großkunden wie OpenAI.",
+      "what_happened": "In seinem ersten Interview nach der Wiedereinsetzung durch den Verwaltungsrat erklärte Nvidia-Chef Jensen Huang am Dienstag im Podcast No Priors, dass Nvidia künftig ein Unternehmen für führende KI-Modelle sein werde. Konkret nannte Huang fünf offene Modelllinien: Nemotron für Sprache, Cosmos für physische KI, Groot für humanoide Robotik, Alpamayo für autonomes Fahren und BioNeMo für Biologie. Außer bei reinen Sprachmodellen sieht er Nvidia in allen diesen Bereichen bereits an der Spitze. Zudem kündigte Huang an, dass der Konzern einen neuen Chef für Regelkonformität einstellt und erstmals ehemalige Geheimdienstmitarbeiter anwirbt, um Chip-Lieferungen bis zur Entsorgung zu überwachen. Wo Zweifel am Endverbleib bestehen, will Nvidia die Hardware künftig nicht mehr verkaufen, sondern nur noch vermieten.",
+      "backstory": "Bisher lieferte Nvidia vor allem die Rechenchips, während Kunden wie OpenAI, Anthropic oder Google darauf ihre eigenen Sprachmodelle bauten. Parallel verschärfte die US-Politik den Druck wegen geschmuggelter KI-Chips: Erst am Montag verabschiedete der US-Kongress einstimmig strengere Exportkontrollen. Zugleich geriet Firmenchef Jensen Huang nach eigenen Angaben durch persönliche Fehler unter Druck und musste gemeinsam mit dem Verwaltungsrat ein vorläufiges Führungsteam für Notfälle einrichten. Vor diesem Hintergrund rückt Nvidia nun vom reinen Chip-Zulieferer zum Modell-Partner auf, wie etwa bei der Zusammenarbeit mit dem französischen KI-Unternehmen Mistral bei dessen neuem Modell Mistral 5 auf Basis von Nemotron-4.",
+      "why_it_matters": "Wenn Nvidia leistungsfähige Grundmodelle kostenlos oder offen bereitstellt, senkt das die Einstiegshürde für Konzerne außerhalb der Tech-Branche wie Walmart, ExxonMobil oder Ford. Solche Firmen können die offenen Modelle auf ihre eigenen Daten nachtrainieren, statt von teuren allgemeinen Chatbots abhängig zu sein. Gleichzeitig entsteht eine heikle Spannung: Nvidia beliefert weiterhin die großen KI-Labore, macht deren Basismodellen aber mit eigenen offenen Systemen Konkurrenz. Und das geplante Mietmodell für Chips könnte für Nvidia ein riesiges laufendes Umsatzgeschäft schaffen, gibt dem Konzern aber auch beispiellose Kontrolle über die gesamte Lieferkette.",
+      "takeaway": "Für junge Gründer wird Spezialisierung wichtiger als ein eigenes riesiges Basismodell: Wenn offene Grundlagen von Anbietern wie Nvidia frei verfügbar sind, liegt der Wert eines Startups in den eigenen Branchendaten und dem gezielten Nachtraining für konkrete Aufgaben.",
+      "who": {
+        "name": "Nvidia",
+        "description": "Nvidia ist der weltweit wichtigste Hersteller von Grafikprozessoren und spezialisierten Rechenchips, auf denen fast alle großen KI-Systeme trainiert und betrieben werden.",
+        "facts": {
+          "business_model": "Entwicklung sowie Verkauf und künftig auch Vermietung von KI-Chips und offenen KI-Modellen"
+        }
+      },
+      "terms": [
+        {
+          "term": "Open-Weight-Modell",
+          "explanation": "Ein KI-Modell, dessen trainierte Gewichtungen öffentlich zugänglich sind, sodass Firmen es herunterladen und selbst anpassen können."
+        },
+        {
+          "term": "Post-Training",
+          "explanation": "Das nachträgliche Feintuning eines fertigen Basismodells mit Spezialdaten, um es für eine bestimmte Branche stark zu machen."
+        },
+        {
+          "term": "Frontier-Modell",
+          "explanation": "Ein KI-System an der aktuellen Leistungsgrenze, das bei komplexen Aufgaben mit den besten Modellen weltweit mithält."
+        }
+      ],
+      "sources": [
+        {
+          "name": "vectorwire.ai",
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+          "discussion_url": "https://news.ycombinator.com/item?id=51036170"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere die Folgen von Nvidias Strategie, offene Basismodelle wie Nemotron-4 anzubieten und Chips in sensiblen Regionen nur noch zu vermieten statt zu verkaufen."
+    },
+    {
+      "id": "e2",
+      "category": "munich_eu",
+      "kicker": "Münchner Edtech",
+      "headline": "Simpleclub holt zehn Millionen Euro und einen neuen Mehrheitseigner",
+      "gist": "Das Grünwalder Lern-Startup Simpleclub gewinnt den Londoner Investor Mayfair Equity Partners als neuen Mehrheitsgesellschafter und erhält zehn Millionen Euro Wachstumskapital. Der Einstieg zeigt, dass profitable europäische Lernplattformen für Industrieunternehmen inzwischen auch für große Wachstumsinvestoren aus London attraktiv sind.",
+      "what_happened": "Simpleclub, das bereits als profitabel gilt, startet mit einem Eigentümerwechsel in seine nächste Ausbauphase. Der Londoner Kapitalgeber Mayfair Equity Partners, der insgesamt mehr als zwei Milliarden Pfund verwaltet, übernimmt die Mehrheit an dem Unternehmen aus Grünwald bei München und schießt zusätzlich zehn Millionen Euro Wachstumskapital ein. Den genauen Kaufpreis nannte das Unternehmen nicht. Die Gründer sowie der bisherige Investor HV Capital bleiben weiterhin maßgeblich beteiligt. Gleichzeitig ändert sich die Führungsspitze: Nicolai Schork leitet das Unternehmen künftig als alleiniger Geschäftsführer, während Mitgründer Alexander Giesecke seine operativen Chefaufgaben abgibt und künftig die Expansion in die USA sowie das Marketing unterstützt.",
+      "backstory": "Nicolai Schork und Alexander Giesecke begannen ihr Projekt bereits vor 14 Jahren während der Schulzeit. Aus frühen Lerninhalten entwickelte sich im Laufe der Zeit ein Geschäftskunden-Anbieter mit mehr als 100 Mitarbeitenden. Grundlage der eigenen KI ist heute eine Wissensbasis mit über 100.000 geprüften Lerninhalten für mehr als 60 Berufe. Über 1.000 Unternehmen und Bildungsträger setzen die Plattform inzwischen ein, darunter große Namen wie Amazon, Bosch, Deutsche Bahn, Schaeffler und Siemens. In den USA knüpfte Simpleclub zudem bereits eine Partnerschaft mit dem Industrienetzwerk FAME, das ursprünglich von Toyota gegründet wurde.",
+      "why_it_matters": "Der Deal zeigt zweierlei für die Münchner und europäische Startup-Szene. Erstens lässt sich mit beruflicher Weiterbildung im Geschäftskunden-Markt ein profitables Geschäft aufbauen, das weit über Nachhilfe für Schüler hinausgeht. Zweitens bringt Mayfair Equity Partners Erfahrung mit der internationalen Skalierung Münchner Firmen mit, denn der Investor begleitete bereits das Münchner Fitness-Unternehmen Egym beim weltweiten Wachstum. Mit dem frischen Kapital will Simpleclub bis ins zweite Halbjahr 2027 neue Verwaltungsfunktionen wie die Versetzungsplanung von Auszubildenden bauen und den US-Markt weiter erschließen.",
+      "takeaway": "Wer früh ein klares Problem bei Unternehmenskunden löst und profitabel wächst, behält selbst bei einem Mehrheitsverkauf großen Einfluss und kann sich internationale Wachstumspartner gezielt für den US-Eintritt aussuchen.",
+      "who": {
+        "name": "Simpleclub",
+        "description": "Simpleclub ist ein Lern-Technologie-Unternehmen aus Grünwald bei München, das Unternehmen mit einem KI-gestützten Trainer bei der Aus- und Weiterbildung von Fachkräften unterstützt.",
+        "facts": {
+          "hq": "Grünwald",
+          "founders": "Nicolai Schork, Alexander Giesecke, Alexander Powell",
+          "funding": "10 Mio. € Wachstumskapital (Mayfair Equity Partners, HV Capital)",
+          "business_model": "KI-Lernplattform für Fachkräfte-Ausbildung und Weiterbildung in Unternehmen",
+          "employees": "mehr als 100"
+        }
+      },
+      "terms": [
+        {
+          "term": "Mehrheitsgesellschafter",
+          "explanation": "Ein Investor oder Eigentümer, der mehr als die Hälfte der Unternehmensanteile hält und damit grundlegende Entscheidungen mitbestimmt."
+        },
+        {
+          "term": "Wachstumskapital",
+          "explanation": "Geld von Investoren für bereits etablierte Firmen, um etwa neue Märkte im Ausland zu erschließen oder Produkte auszubauen."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/simpleclub-neuer-mehrheitseigner-und-10-millionen-euro-wachstumskapital"
+        }
+      ],
+      "deep_dive_prompt": "Untersuche, wie deutsche Edtech-Startups den Wandel vom Endkunden-Geschäft zur profitablen Fachkräfte-Plattform für Industriekonzerne schaffen."
+    },
+    {
+      "id": "e3",
+      "category": "world",
+      "kicker": "Datenschutz-Urteil",
+      "headline": "Gericht verbietet Meta den Verkauf seiner Kamerabrillen in den Niederlanden",
+      "gist": "Das Bezirksgericht Amsterdam hat Meta mit sofortiger Wirkung den Verkauf seiner KI-Kamerabrillen in den Niederlanden untersagt und auch das KI-Training mit Videos von Einwohnern verboten. Es ist eine der schärfsten staatlichen Einschränkungen für tragbare KI-Hardware in Europa.",
+      "what_happened": "Nach einer Klage des niederländischen Verbraucherschutzverbands Consumentenbond sowie der Bürgerrechtsgruppen Offlimits und The Firewall entschied das Bezirksgericht Amsterdam, dass Meta seine Smart Glasses ohne ausreichend wirksame Schutzmaßnahmen für die Privatsphäre anderer Menschen anbietet. Ab dem 18. Januar drohen dem US-Konzern bei Verstößen Zwangsgelder von 100.000 Euro pro Tag bis zu einer Obergrenze von zehn Millionen Euro. Die Nutzung bereits gekaufter Brillen bleibt nach dem Bericht wohl legal, der weitere Verkauf und die Nutzung von Videos niederländischer Einwohner zum Training von KI-Modellen sind jedoch gestoppt. Meta kündigte Berufung gegen die vorläufige Entscheidung an und betonte, seine Brillen erfüllten die europäische Datenschutz-Grundverordnung.",
+      "backstory": "Kamerabrillen stehen seit Monaten weltweit in der Kritik, weil Nutzer andere Menschen unbemerkt filmen können, etwa Frauen ohne Einwilligung oder Personen in Krankenhäusern und Arztpraxen. Bereits im November warnte die niederländische Datenschutzbehörde vor dem Kauf solcher Brillen, nachdem Tests bei sechs Geräten auf dem Markt unter anderem falsche Hinweise zu Medikamenten ergeben hatten. Zwar betonen sehbehinderte Nutzer den praktischen Wert von Brillen, die mithilfe von Kamera und KI Texte vorlesen oder die Umgebung beschreiben. Meta brachte zuletzt auch ein Modell ohne Kamera auf den Markt, während Wettbewerber wie Snap und Google dieses Jahr eigene Smart Glasses vorstellten.",
+      "why_it_matters": "Das Urteil aus Amsterdam könnte weit über die Niederlande hinauswirken und den Markt für KI-Brillen in der gesamten Europäischen Union bremsen. Wenn Gerichte hohe technische Hürden für unauffällige Kameras im öffentlichen Raum verlangen, stehen nicht nur Meta, sondern auch Google, Snap und ein für 2027 erwartetes Apple-Produkt unter Druck. Für Hardware-Startups zeigt der Fall, dass Datenschutz nicht erst nach dem Verkaufsstart per Software-Update nachgereicht werden kann, sondern über die Zulassung eines Produkts im europäischen Markt entscheidet.",
+      "takeaway": "Wer KI-Hardware mit Kameras oder Mikrofonen für den öffentlichen Raum baut, muss den Schutz unbeteiligter Dritter von Anfang an technisch mitdenken, sonst drohen in Europa sofortige Verkaufsstopps.",
+      "who": {
+        "name": "Meta",
+        "description": "Der US-Technologiekonzern Meta betreibt soziale Netzwerke wie Facebook und Instagram und verkauft zusammen mit den Brillenmarken Ray-Ban und Oakley KI-gestützte Smart Glasses.",
+        "facts": {
+          "business_model": "Soziale Netzwerke, digitale Werbung sowie Smart Glasses mit Ray-Ban und Oakley"
+        }
+      },
+      "terms": [
+        {
+          "term": "Datenschutz-Grundverordnung",
+          "explanation": "Das zentrale Datenschutzgesetz der Europäischen Union, das streng regelt, wie Unternehmen Daten und Aufnahmen von Menschen verarbeiten dürfen."
+        },
+        {
+          "term": "Smart Glasses",
+          "explanation": "Vernetzte Brillen mit eingebauten Sensoren, Mikrofonen oder Kameras, die mithilfe von KI Informationen zur Umgebung liefern."
+        }
+      ],
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "deep_dive_prompt": "Welche rechtlichen und technischen Anforderungen stellt die DSGVO an tragbare KI-Kameras und Smart Glasses im öffentlichen Raum?"
+    }
+  ],
+  "profile": {
+    "name": "ERC System",
+    "one_liner": "Münchner Luftfahrt-Startup, das mit Victor eine unbemannte, hybridelektrische Schwerlastdrohne für zivile und militärische Logistik entwickelt.",
+    "category": "munich_eu",
+    "problem": "Schwere Güter lassen sich in Krisengebieten, bei Waldbränden, auf Inseln oder zu Offshore-Anlagen oft nicht schnell liefern, weil klassische Flugzeuge eine Start- und Landebahn brauchen. Rein batterieelektrische Senkrechtstarter wiederum scheiterten in der Vergangenheit oft an geringer Reichweite, hohen Entwicklungskosten und teurer Ladeinfrastruktur.",
+    "product": "ERC System baut die unbemannte Schwerlastdrohne Victor, die im Juni 2026 auf der Luftfahrtmesse ILA in Berlin vorgestellt wurde und nun erste Bodentests bestanden hat. Victor startet und landet senkrecht, nutzt einen hybridelektrischen Antrieb und soll 250 Kilogramm Nutzlast bei 250 Stundenkilometern über 300 Kilometer weit transportieren.",
+    "customers_and_money": "Das Startup setzt auf Dual-Use für zivile und militärische Kunden. Während zivile Käufer oft nur einzelne Geräte ordern, können Verteidigungsaufträge Hunderte Drohnen umfassen und bereits die Entwicklung mitfinanzieren. Laut Vertriebschef Maximilian Oligschläger dürfte der erste Auftrag aus dem Militärbereich kommen.",
+    "why_now": "Durch den Verzicht auf Piloten und Passagiere fallen die Zulassungsanforderungen laut Oligschläger deutlich niedriger aus, sodass die Entwicklungskosten etwa zehnmal geringer sind als beim gescheiterten Münchner Flugtaxi-Anbieter Lilium. Zudem erleichtert die hohe Nachfrage nach Verteidigungstechnologie derzeit die Finanzierung bei Investoren.",
+    "open_questions": "Die erste Flugtestkampagne steht erst noch bevor und dauert noch einige Wochen. Zudem muss ERC System seine Belegschaft in den kommenden Monaten verdoppeln und eine verlässliche Lieferkette für Elektromotoren und Turbinen aufbauen. Auch beim Lieferstart gibt es eine Spanne: Die Website nennt 2028, Oligschläger spricht von 2029.",
+    "id": "p1",
+    "facts": {
+      "hq": "München",
+      "business_model": "Hybridelektrische Schwerlastdrohnen für zivile und militärische Logistik"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/erc-system-interview-slush-2026"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "us_tech",
+      "headline": "Hacker greifen mit KI-Agenten 51 US-Behörden an",
+      "text": "Laut der Sicherheitsfirma SOCRadar haben Angreifer mit dem offenen Agenten-Werkzeug ARTEX 51 US-Behörden angegriffen oder ausgeforscht und sind bei drei Rüstungszulieferern eingedrungen. Menschen wählten nur die Ziele aus, während KI-Agenten Schwachstellen suchten, ausnutzten und Daten abzogen.",
+      "sources": [
+        {
+          "name": "CyberScoop",
+          "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "economy",
+      "headline": "OpenAI-Chef Altman fordert US-Aufsichtsbehörde für KI",
+      "text": "Sam Altman, Chef des ChatGPT-Entwicklers OpenAI, schlägt auf X eine US-Behörde vor, die die leistungsfähigsten KI-Systeme inspizieren und Obergrenzen für deren Fähigkeiten setzen soll. US-Präsident Donald Trump lehnt strenge Regeln unter Verweis auf den Wettbewerb mit China bislang ab.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/tech/sam-altman-openai-chef-fordert-us-behoerde-zur-ki-regulierung-a-ba2156d1-aaa1-4608-900a-be3786a09025#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "us_tech",
+      "headline": "Trump will Gesetz für schärfere Chip-Exportkontrollen unterzeichnen",
+      "text": "US-Präsident Donald Trump kündigte gegenüber NBC News an, das vom Kongress einstimmig verabschiedete Paket für strengere Chip-Exportregeln bald zu unterschreiben. Zuvor hatte er gewarnt, das Gesetz könne einen Handelskrieg auslösen, will nun aber Spitzenchips schützen und Standardchips weiter exportieren.",
+      "sources": [
+        {
+          "name": "NBC News",
+          "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "us_tech",
+      "headline": "Apple schließt gefährliche Sicherheitslücke im iPhone-Backup",
+      "text": "Apple hat mit iOS 27.3.1 eine Sicherheitslücke in der Funktion MobileBackup geschlossen, die laut Konzernangaben womöglich bereits bei hochkomplexen gezielten Angriffen ausgenutzt wurde. Das Update behebt zudem einen Fehler, über den Websites trotz aktiviertem Private Relay IP-Adressen ermitteln konnten.",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "economy",
+      "headline": "SpaceX lockert Starlink-Tempolimit in Teilen der Ukraine",
+      "text": "Das Raumfahrtunternehmen SpaceX hat die Geschwindigkeitsgrenze von rund 129 Kilometern pro Stunde für sein Satelliten-Internet Starlink in Teilen der Ukraine aufgehoben. In russisch besetzten Gebieten bleibt das Limit jedoch aktiv, um Angriffe mit ferngesteuerten Drohnen zu verhindern.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/tech/elon-musk-spacex-hebt-tempolimit-fuer-starlink-in-ukraine-teilweise-auf-a-ecac406e-3447-4091-ab2d-58a1357a76bc#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "economy",
+      "headline": "Kupfermarkt droht bis 2050 eine Investitionslücke von 332 Milliarden Dollar",
+      "text": "Obwohl der Kupferpreis Mitte Dezember ein Jahrestief erreichte, fehlen der Bergbaubranche laut einer Analyse 332 Milliarden Dollar an neuen Minen-Investitionen bis 2050. Das Industriemetall ist zentral für Stromnetze, Elektromobilität und den Ausbau von Rechenzentren.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "economy",
+      "headline": "Viele Steuerzahler in Deutschland haben 2027 netto weniger Geld",
+      "text": "Weil eine geplante Steuerreform verschoben wird und gleichzeitig die Sozialbeiträge steigen, bleibt vielen Arbeitnehmern in Deutschland zum Jahreswechsel zunächst weniger Nettoeinkommen. Für Gründer und Arbeitgeber verteuern steigende Sozialabgaben damit zugleich die Lohnnebenkosten.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/deutschland/steuern-so-viel-geld-haben-steuerzahler-2027-weniger-in-der-tasche/100279003.html"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Agenten-Wächter für den Mittelstand",
+    "problem": "Mittelständische Zulieferer werden zunehmend von automatisierten KI-Agenten wie ARTEX gescannt und angegriffen, haben aber kein Budget für eigene Sicherheitsteams rund um die Uhr.",
+    "why_now": "Durch offene KI-Modelle wie Nvidias Nemotron und stark sinkende Kosten lassen sich spezialisierte Abwehr-Agenten günstig lokal betreiben, während Angriffe durch freie Agenten-Werkzeuge rasant zunehmen.",
+    "first_test": "Sprich diese Woche fünf IT-Leiter von Münchner Maschinenbauern oder Rüstungszulieferern an und biete einen kostenlosen 48-Stunden-Testlauf gegen automatisierte Agenten-Scans auf ihrer öffentlichen Testumgebung an.",
+    "based_on": [
+      "b1",
+      "e1"
+    ]
+  },
+  "radar": [
+    {
+      "title": "Skyfall",
+      "one_liner": "Ein lokaler macOS-Agent auf Basis von Gemma und Apple Core AI, der Bildschirminhalte versteht und Aktionen ohne Cloud-Übertragung vorschlägt.",
+      "url": "https://github.com/PycKamil/skyfall",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "OpenTick",
+      "one_liner": "Eine offene TradingView-Alternative in einer einzigen ausführbaren Datei mit nur 130 KB Oberfläche, rund acht MB Arbeitsspeicher und ohne Registrierung.",
+      "url": "https://github.com/RitOnchain/opentick",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Pretrain-Index",
+      "one_liner": "Eine Markdown-Wissensdatenbank für das Vortraining von KI-Modellen mit 354 Spezifikationen, 24 Lab-Flotten sowie einer eigenen API- und MCP-Schnittstelle.",
+      "url": "https://github.com/Sudhendra/pretrain-index",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Wikimile",
+      "one_liner": "Ein Show-HN-Projekt, das Wikipedia-Artikel mit Ortskoordinaten in versteckte Sammelkarten auf einer Weltkarte verwandelt.",
+      "url": "https://wikimile.com/",
+      "via": "Show HN"
+    }
+  ],
+  "audio": {
+    "path": "data/audio/2026-12-25.mp3",
+    "duration_sec": 616,
+    "duration_min": 10,
+    "size_mb": 7.05,
+    "voices": [
+      "Lukas",
+      "Maya"
+    ],
+    "engine": "gemini-2.5-flash-preview-tts",
+    "mode": "dialogue",
+    "chapters": [
+      {
+        "title": "Überblick",
+        "start_sec": 0
+      },
+      {
+        "title": "Nvidia",
+        "start_sec": 52
+      },
+      {
+        "title": "Simpleclub",
+        "start_sec": 174
+      },
+      {
+        "title": "Meta-Brillen",
+        "start_sec": 286
+      },
+      {
+        "title": "Profil: ERC System",
+        "start_sec": 372
+      },
+      {
+        "title": "Kurz notiert",
+        "start_sec": 467
+      },
+      {
+        "title": "Idee & Radar",
+        "start_sec": 550
+      }
+    ]
+  }
+}
