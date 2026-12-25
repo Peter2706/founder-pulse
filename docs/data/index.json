@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25T08:30:32.642612+01:00",
+  "updated_at": "2026-12-25T08:36:35.203114+01:00",
   "latest_daily": "2026-12-25",
-  "latest_weekly": "2026-W51",
+  "latest_weekly": "2026-W52",
   "daily": [
     {
       "date": "2026-12-25",
@@ -158,6 +158,13 @@
     }
   ],
   "weekly": [
+    {
+      "week_id": "2026-W52",
+      "date_range": "19. Dez – 25. Dez 2026",
+      "title": "Zwei Billionen, offene Revolte und Münchens drittes Decacorn: Die KI-Machtfrage verlagert sich auf Kontrolle, Chips und reale Infrastruktur",
+      "reading_time_min": 48,
+      "path": "data/weekly/2026-W52.json"
+    },
     {
       "week_id": "2026-W51",
       "date_range": "10. Dez – 14. Dez 2026",
