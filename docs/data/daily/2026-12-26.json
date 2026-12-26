@@ -1,0 +1,333 @@
+{
+  "schema": 2,
+  "date": "2026-12-26",
+  "weekday_de": "Samstag",
+  "generated_at": "2026-12-26T12:44:30+01:00",
+  "reading_time_min": 10,
+  "word_count": 1929,
+  "stats": {
+    "sources_ok": 20,
+    "sources_total": 21,
+    "items": 135
+  },
+  "headline_of_day": "München sucht Europas Tech-Tempo, Meta zahlt Millionen für KI-Nachrichten und Deutschlands Industrie schrumpft weiter.",
+  "in_60_seconds": [
+    {
+      "text": "Auf dem Munich Startup Festival fordert Celonis-Mitgründer Bastian Nominacher den Staat als ersten Großkunden für junge Tech-Firmen, während Investorinnen vor langsamer Bürokratie warnen.",
+      "ref": "e1"
+    },
+    {
+      "text": "Ein US-Gerichtsdokument zeigt, dass Meta über 100 Millionen Dollar pro Jahr für Nachrichten-Lizenzen ausgibt, obwohl die eigene KI kaum Quellen verlinkt.",
+      "ref": "e2"
+    },
+    {
+      "text": "Laut Bundesverband der Deutschen Industrie sinkt die deutsche Industrieproduktion 2026 zum fünften Mal in Folge und monatlich fallen 15.000 Stellen weg.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Startup Hey Circle ersetzt Einwegkartons durch Mehrwegboxen und bereitet den Handel auf die EU-Verpackungspflicht ab 2030 vor.",
+      "ref": "p1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "munich_eu",
+      "kicker": "Standort Europa",
+      "headline": "Celonis-Gründer Nominacher fordert mehr Umsetzung und Staatsaufträge für Europas Startups",
+      "gist": "Auf dem Munich Startup Festival diskutierten führende Köpfe der Münchner Szene, warum Europa trotz starker Forschung wenige globale Tech-Konzerne hervorbringt. Ihre Antwort zielt auf schnellere Gründungsprozesse und öffentliche Aufträge als Wachstumsmotor.",
+      "what_happened": "Beim Panel „Zukunft made in Europe – Innovationsstärke aus München“ auf dem Munich Startup Festival 2026 zogen Celonis-Mitgründer Bastian Nominacher, Investorin Katja Ruhnke von CK Ventures, Edurino-Mitgründerin Irene Klemm und Talent-Rocket-Gründerin Magdalena Oehl eine Bilanz des Standorts. Nominacher betonte, dass die TU München jährlich rund 7.000 Informatikabsolventen ausbilde, verglichen mit etwa 1.500 in Stanford. Aus Celonis seien inzwischen über 20 neue Startups hervorgegangen. Dennoch fehlten in Europa globale Technologieführer. Nominacher forderte deshalb, den Staat gezielt als ersten Ankerkunden für junge Firmen einzusetzen, etwa in der Raumfahrt. Ruhnke hielt dagegen die lange Bürokratie für das größte Hindernis und berichtete von einer eigenen Firmengründung im April, bei der Handelsregistereintrag und Kontoeröffnung zwölf Wochen dauerten und die Steuernummer noch immer fehlte.",
+      "backstory": "Über viele Jahre galt Europa in der Tech-Welt vor allem als starker Forschungsstandort, dem jedoch die Brücke in den Weltmarkt fehlte. Während in den USA staatliche Stellen wie das Verteidigungsministerium oder die Raumfahrtbehörde früh Verträge an junge Technologiefirmen vergaben, blieben europäische Ausschreibungen oft auf etablierte Konzerne zugeschnitten. In München hat sich in den vergangenen 15 Jahren rund um die TU München, UnternehmerTUM, den Landesfinanzierer Bayern Kapital und das Gründerzentrum Werk1 dennoch ein dichtes B2B-Netzwerk gebildet. Gleichzeitig wächst in der Szene der Druck, Unternehmensgründungen europaweit mit einem einheitlichen Standard namens Eu Inc. zu beschleunigen, um im Tempo nicht hinter die USA und Asien zurückzufallen.",
+      "why_it_matters": "Für die deutsche und europäische Wirtschaft entscheidet sich in den nächsten Jahren, ob aus guter Universitätsforschung eigene Weltmarktführer entstehen oder ob Talente und Patente abwandern. Wenn Großkonzerne und staatliche Stellen als erste Kunden ausfallen, fehlen jungen Firmen frühe Umsätze und Referenzen. Gleichzeitig zeigt das Beispiel der zwölfwöchigen Kontoeröffnung, dass selbst ausreichendes Risikokapital verpufft, wenn Gründungen administrativ ausgebremst werden. Gelingt der geplante europäische Rechtsrahmen und öffnen Behörden ihre Beschaffung, könnten gerade technologieorientierte Ausgründungen aus Universitäten deutlich schneller wachsen.",
+      "takeaway": "Als Student in München sitzt du direkt an der Quelle von Talenten, Industriekunden und Netzwerken wie UnternehmerTUM. Plane bei einer Gründung aber genügend Zeitpuffer für Behördengänge ein und suche früh nach zahlenden Unternehmenskunden statt nur nach Fördermitteln.",
+      "who": {
+        "name": "Celonis / Bastian Nominacher",
+        "description": "Celonis ist ein Münchner Softwareunternehmen, das Programme zur Analyse und Optimierung von Geschäftsabläufen in Konzernen verkauft und zu den wertvollsten privaten Softwarefirmen Europas zählt. Bastian Nominacher ist Mitgründer und Co-CEO des Unternehmens.",
+        "facts": {
+          "hq": "München",
+          "founders": "Bastian Nominacher (Mitgründer)",
+          "business_model": "B2B-Software zur Analyse und Optimierung von Geschäftsprozessen"
+        }
+      },
+      "terms": [
+        {
+          "term": "Ankerkunde",
+          "explanation": "Ein großer, verlässlicher erster Kunde, dessen Auftrag einem jungen Unternehmen frühe Umsätze, Glaubwürdigkeit und Praxisfeedback sichert."
+        },
+        {
+          "term": "Scaleup",
+          "explanation": "Ein junges Unternehmen, das sein Geschäftsmodell bereits bewiesen hat und nun stark bei Umsatz und Teamgröße wächst."
+        },
+        {
+          "term": "Eu Inc.",
+          "explanation": "Eine geplante einheitliche europäische Rechtsform, die grenzüberschreitende Startup-Gründungen und Beteiligungen in der EU stark vereinfachen soll."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/europa-hat-alles-nur-die-umsetzung-fehlt-das-fordert-celonis-gruender-bastian-nominacher"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere die Debatte um den Staat als Ankerkunden in Europa vs. USA und den aktuellen Stand der geplanten europäischen Rechtsform Eu Inc."
+    },
+    {
+      "id": "e2",
+      "category": "us_tech",
+      "kicker": "KI und Medien",
+      "headline": "Gerichtsdokument enthüllt Metas Millionenbudgets für Nachrichten-Lizenzen und sinkenden Verlagstraffic",
+      "gist": "Ein neues Gerichtsdokument zeigt, dass der Tech-Konzern Meta jährlich über 100 Millionen Dollar für Nachrichten-Lizenzen seiner KI-Systeme ausgibt. Gleichzeitig belegen interne Tests des Konzerns, dass die KI-Antworten kaum Besucher zu den Verlagen zurückleiten.",
+      "what_happened": "Im laufenden Urheberrechtsstreit zwischen dem US-Magazinverlag Entrepreneur Media und Meta wurde am 23. Dezember ein neues Dokument beim Bundesgericht in Kalifornien eingereicht. Darin sagte Metas Lizenzchef aus, der Konzern gebe auf das Jahr hochgerechnet deutlich über 100 Millionen Dollar für Nachrichtendeals aus. Ein im Oktober 2024 geschlossener Vertrag mit einem ungenannten Verlag bringt demnach 11,2 Millionen Dollar jährlich für die Echtzeit-Nutzung in KI-Produkten sowie weitere 4,39 Millionen Dollar pro Jahr für den Zugriff auf das Artikelarchiv zum Trainieren von Modellen. Zudem verhandele Meta mit zwei Magazinverlagen über je rund zehn Millionen Dollar im Jahr. Gleichzeitig enthüllte die Akte interne Meta-Chats: Mitarbeiter warnten, man profitiere von Verlagsinhalten ohne die Einnahmen zu teilen. Ein interner Test ergab, dass nur 0,24 Prozent der Antworten von Meta AI auf externe Quellen verwiesen.",
+      "backstory": "Seit dem Durchbruch von Chatbots und KI-Suchfunktionen streiten Verlage und KI-Anbieter über das Geld im Netz. Bisher schickten Suchmaschinen Nutzer über Links auf Webseiten, wo Verlage Werbung oder Abos verkauften. Wenn KI-Assistenten Fragen direkt beantworten, bleiben die Klicks oft aus. Große Medienhäuser wie die New York Times, News Corp oder Entrepreneur Media klagten wegen unerlaubter Nutzung ihrer Texte zum KI-Training, während andere wie Axel Springer, Reuters oder People Inc. Lizenzverträge mit OpenAI oder Meta schlossen. Finanzielle Details blieben bisher meist geheim. Erst der kalifornische Prozess brachte nun konkrete Summen ans Licht, die im Vergleich zu Metas geplanten Investitionen von 135 bis 145 Milliarden Dollar für KI-Infrastruktur im Jahr 2026 allerdings klein ausfallen.",
+      "why_it_matters": "Die Zahlen legen das neue Machtverhältnis zwischen KI-Plattformen und klassischen Medien offen. Einerseits entstehen für Verlage und Datenanbieter neue Einnahmequellen im Millionenbereich, wenn sie aktuelle Informationen für KI-Antworten lizenziert bereitstellen. Andererseits zeigt die Quote von 0,24 Prozent Quellenlinks bei Meta AI, dass das klassische Geschäftsmodell über Webseiten-Besucher unter Druck gerät. Selbst Konkurrent Google räumte in einem kurzzeitig veröffentlichten Blogbeitrag ein, dass der alte Pakt zwischen Suchmaschinen und Verlagen brüchig werde. Für digitale Geschäftsmodelle bedeutet das: Wer Inhalte oder Nischenwissen produziert, kann sich nicht mehr allein auf Klicks aus der Suche verlassen.",
+      "takeaway": "Verlasse dich bei einem neuen digitalen Produkt nicht auf kostenlosen Traffic über Suchmaschinen. Baue direkte Nutzerbeziehungen auf oder prüfe früh, ob eigene Fachdaten als lizenzierbares Produkt für KI-Anbieter Wert haben.",
+      "who": {
+        "name": "Meta",
+        "description": "Der US-Technologiekonzern hinter Facebook, Instagram und WhatsApp entwickelt eigene Sprachmodelle sowie den Assistenten Meta AI und investiert dafür massiv in Rechenzentren und Trainingsdaten.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Fair Use",
+          "explanation": "Eine Regelung im US-Urheberrecht, die unter bestimmten Bedingungen die Nutzung geschützter Werke ohne Erlaubnis des Rechteinhabers erlaubt."
+        },
+        {
+          "term": "Run Rate",
+          "explanation": "Eine Hochrechnung aktueller Einnahmen oder Ausgaben auf ein volles Jahr, um die laufende Größenordnung zu zeigen."
+        },
+        {
+          "term": "Disintermediation",
+          "explanation": "Das Ausschalten eines bisherigen Vermittlers, hier etwa wenn ein KI-Chat die Webseite des Verlags als Informationsquelle ersetzt."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Business Insider",
+          "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12"
+        }
+      ],
+      "deep_dive_prompt": "Vergleiche die bekannten KI-Lizenzdeals von OpenAI, Meta und Google mit Medienhäusern und untersuche Strategien für Verlage gegen sinkenden Such-Traffic."
+    },
+    {
+      "id": "e3",
+      "category": "economy",
+      "kicker": "Industrie in Deutschland",
+      "headline": "BDI warnt vor Verlust industrieller Substanz bei fünftem Produktionsrückgang in Folge",
+      "gist": "Die deutsche Industrie steckt laut ihrem Spitzenverband BDI in einer sich zuspitzenden Krise und schrumpft 2026 zum fünften Mal hintereinander. Für Politik und Wirtschaft wächst der Druck, Abwanderung von Fabriken und Zulieferern zu stoppen.",
+      "what_happened": "Tanja Gönner, Hauptgeschäftsführerin des Bundesverbands der Deutschen Industrie (BDI), zeichnete gegenüber der Deutschen Presse-Agentur ein ernstes Bild der Lage. Für das Jahr 2026 rechnet der Verband mit einem Rückgang der Industrieproduktion um 1,5 Prozent, was das fünfte Minus in Folge bedeutet. In vielen Betrieben laufe die Fertigung nur auf Sparflamme. Nach früheren Angaben des Verbands gehen in der deutschen Industrie jeden Monat 15.000 Arbeitsplätze verloren. Gönner betonte, dass besonders kleine und mittlere Betriebe zunehmend ganz schließen. Zugleich würden Investitionen und neue Produktionslinien ins Ausland verlagert. Einmal verlorene Fertigung kehre nach Einschätzung des Verbands nicht mehr zurück.",
+      "backstory": "Deutschlands Wohlstand basierte über Jahrzehnte auf eng verzahnten Wertschöpfungsnetzwerken, in denen große Konzerne mit tausenden spezialisierten Mittelständlern zusammenarbeiteten. Seit mehreren Jahren belasten jedoch hohe Kosten, schwächere globale Nachfrage und Unsicherheit bei Rahmenbedingungen die Fertigung im Inland. Während Großkonzerne Produktionen in günstigere oder wachstumsstärkere Regionen verlagern können, fehlt kleineren Zulieferern oft der Spielraum zum Ausweichen. Wenn solche Betriebe schließen, entstehen Lücken in den Lieferketten, die auch verbleibende Unternehmen treffen.",
+      "why_it_matters": "Die Warnung des BDI geht über einzelne Konjunkturschwankungen hinaus und beschreibt einen strukturellen Umbau der deutschen Wirtschaft. Wenn jeden Monat 15.000 Industriestellen wegfallen und mittelständische Zulieferer aufgeben, verliert der Standort nicht nur Arbeitsplätze, sondern auch technisches Erfahrungswissen. Für junge B2B-Startups hat das zwei Seiten: Klassische Industriekunden sparen bei neuen Ausgaben, suchen aber zugleich dringend nach Software und Automatisierung, um im Inland überhaupt noch wirtschaftlich produzieren zu können.",
+      "takeaway": "Wer B2B-Software oder Hardware für den Mittelstand baut, muss heute harte Kosteneinsparung oder Effizienzgewinne nachweisen. Gleichzeitig werden qualifizierte Fachkräfte aus schrumpfenden Industriebetrieben auf dem Arbeitsmarkt verfügbar.",
+      "who": {
+        "name": "Bundesverband der Deutschen Industrie (BDI)",
+        "description": "Der BDI ist der Spitzenverband der deutschen Industrie und vertritt die wirtschaftspolitischen Interessen von rund 40 Branchenverbänden und ihren Unternehmen gegenüber Politik und Öffentlichkeit.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Wertschöpfungskette",
+          "explanation": "Alle Arbeitsschritte von der Beschaffung der Rohstoffe über die Fertigung einzelner Bauteile bis zum fertigen Produkt beim Kunden."
+        },
+        {
+          "term": "Industrielle Substanz",
+          "explanation": "Die dauerhaft vorhandene Basis aus Fabriken, Maschinen, Fachkräften und Lieferantennetzwerken eines Landes."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/deutschland/industrie-lage-spitzt-sich-zu-produktion-geht-zurueck/100280305.html"
+        }
+      ],
+      "deep_dive_prompt": "Untersuche die Ursachen des fünfjährigen Rückgangs der deutschen Industrieproduktion und welche Branchen besonders betroffen sind."
+    }
+  ],
+  "profile": {
+    "name": "Hey Circle",
+    "one_liner": "Das Münchner Startup entwickelt wiederverwendbare Versandboxen und -taschen für den Onlinehandel und den B2B-Versand.",
+    "category": "munich_eu",
+    "problem": "Im Onlinehandel und im gewerblichen Versand landen stabile Pappkartons meist nach einem einzigen Transportweg im Müll. Für Unternehmen ist es bislang schwierig, Mehrweglösungen in gewachsene Logistikprozesse einzubauen, ohne dass die Kosten aus dem Ruder laufen oder die Rückführung der Verpackungen zu kompliziert für Empfänger wird.",
+    "product": "Hey Circle baut wiederverwendbare Versandboxen und -taschen, die nach der Auslieferung an den Absender zurückgeführt und erneut eingesetzt werden. Nach Unternehmensangaben ersetzt eine Mehrwegverpackung im Schnitt rund 50 Einwegkartons und spart bis zu 94 Prozent Abfall sowie 76 Prozent CO2 ein.",
+    "customers_and_money": "Das Startup richtet sich an Onlinehändler sowie Geschäftskunden im B2B-Versand, die regelmäßig Waren verschicken und Rücklaufprozesse steuern können. Finanziert hat sich Hey Circle anfangs aus eigener Kraft und ersten Umsätzen, bevor Ende 2023 eine Seed-Runde über 1,5 Millionen Euro folgte, die 2024 mit Business Angels und Impact-Investoren auf 2,2 Millionen Euro aufgestockt wurde.",
+    "why_now": "Die neue EU-Verpackungsverordnung (PPWR) schreibt ab 2030 verbindliche Mehrwegquoten vor und erhöht damit den Druck auf Einwegkartons. Für Handels- und Logistikunternehmen wird nachhaltiger Versand dadurch von einer freiwilligen Imagefrage zu einer gesetzlichen Vorgabe, auf die sie ihre Abläufe rechtzeitig umstellen müssen.",
+    "open_questions": "Gründerin Doris Diebold betont selbst, wie träge sich etablierte Handels- und Logistikprozesse umstellen lassen. Zudem bleibt die Wirtschaftlichkeit im Vergleich zu extrem billigen Einwegkartons eine Daueraufgabe, weil jede Box zuverlässig zurückkommen muss.",
+    "id": "p1",
+    "facts": {
+      "founded": "2021",
+      "hq": "München",
+      "founders": "Doris Diebold",
+      "funding": "2,2 Millionen Euro Seed-Finanzierung (2023/2024)",
+      "business_model": "Kreislaufsystem für wiederverwendbare Versandverpackungen im E-Commerce und B2B-Versand"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/women-in-tech-doris-diebold"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "munich_eu",
+      "headline": "TUM-Team entwickelt Glaskapillare als Mini-Labor für schnelle Biomarker-Tests",
+      "text": "Forschende der Technischen Universität München um Professor Ghulam Destgeer und Erstautorin Yimin Yang haben das Testsystem LabCap vorgestellt. Ein dünnes Glasröhrchen enthält winzige Hydrogelringe mit Antikörpern, saugt Proben ohne Pipette an und bildet über 20 Reaktionskammern. So ließen sich Biomarker für Entzündungen und Herzinsuffizienz ohne teure Spezialgeräte nachweisen.",
+      "sources": [
+        {
+          "name": "TUM News",
+          "url": "https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/glaskapillare-als-mini-labor"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "munich_eu",
+      "headline": "Europa bringt 2026 insgesamt 57 neue Tech-Unicorns hervor",
+      "text": "Laut einer Auswertung von TechCrunch entstanden 2026 in Europa 57 neue Startups mit mindestens einer Milliarde Dollar Bewertung, also mehr als eines pro Woche. Zu der Kohorte zählen unter anderem Firmen für Software-Sicherheit, Krypto-Infrastruktur, KI-Agenten und Energiespeicher. Einige der gezählten Unternehmen wurden von Europäern gegründet, haben ihren Hauptsitz aber in den USA.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/25/meet-the-new-european-unicorns-of-2026/"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "economy",
+      "headline": "Munich Re erwartet steigende Preise für Cyberversicherungen durch KI-Angriffe",
+      "text": "Der Münchner Rückversicherer Munich Re warnt, dass viele Anbieter von Cyberversicherungen ihre Risiken in den vergangenen Jahren zu günstig kalkuliert haben. Wegen steigender Schäden durch KI-gestützte Hackerangriffe rechnet Cyberchef Jürgen Reinhart damit, dass Wettbewerber Prämien erhöhen oder Tarife streichen müssen. Den weltweiten Markt schätzt Munich Re auf 15 bis 16 Milliarden Dollar.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/versicherer/versicherung-zu-knapp-kalkuliert-cyberversicherer-muessen-preise-erhoehen/100278511.html"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "economy",
+      "headline": "Deutschlands Top-Konzerne steigern Umsatz leicht bei sinkenden Gewinnen",
+      "text": "Die 100 umsatzstärksten börsennotierten Unternehmen Deutschlands ohne Banken und Versicherer steigerten ihren Umsatz in den ersten neun Monaten um drei Prozent auf 1,57 Billionen Euro, während der operative Gewinn laut EY leicht um 0,4 Prozent auf 109 Milliarden Euro sank. Während die Autobauer Volkswagen, Mercedes-Benz und BMW Umsatz einbüßten, profitierten Konzerne aus Verteidigung, Netzausbau und KI-Rechenzentren.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/industrie/dax-top-konzerne-mit-umsatzplus-telekom-siemens-und-sap-bei-gewinnen-vorn-a-a7848290-f80a-433c-9d24-1fb7cafb55af#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "economy",
+      "headline": "Italien weitet schnelles Genehmigungsmodell auf das ganze Land aus",
+      "text": "Italiens Regierung überträgt ihre süditalienische Sonderwirtschaftszone ZES Unica per Haushaltsgesetz auf das gesamte Staatsgebiet. Statt vieler Einzelanträge gibt es dort eine zentrale Genehmigungsstelle, wodurch im Süden laut Ministerpräsidentin Giorgia Meloni bereits Projekte über neun Milliarden Euro bewilligt wurden. Für Investoren seien lange Wartezeiten oft teurer als Steuern.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/international/italien-wie-rom-genehmigungszeiten-von-jahren-auf-monate-verkuerzt/100272093.html"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "world",
+      "headline": "Digitalminister Wildberger warnt vor Überregulierung bei Künstlicher Intelligenz",
+      "text": "Bundesdigitalminister Karsten Wildberger warnte vor einer europäischen Abhängigkeit von den USA und China, falls zu strenge Regeln die KI-Entwicklung in Europa ausbremsen. Gleichzeitig forderte er international verbindliche Sicherheitsregeln und mehr KI-Einsatz in Schulen durch persönliche Lernassistenten. Jungen Menschen riet er mit Blick auf den Arbeitsmarkt zu handwerklichen, pflegerischen oder kreativen Berufen.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "economy",
+      "headline": "EZB-Aufseherin rät wegen Cyberangriffen zu Bargeldreserve für den Notfall",
+      "text": "Wegen zunehmender Cyberangriffe auf Banken empfiehlt EZB-Bankenaufseherin Anneli Tuominen Bürgerinnen und Bürgern, ausreichend Bargeld für Notfälle zu Hause aufzubewahren. Konkrete Beträge liegen in Österreich bei etwa 100 Euro pro Familienmitglied und in Schweden bei umgerechnet 90 Euro pro Erwachsenem. Zu beachten ist jedoch, dass Hausratversicherungen Bargeld oft nur bis 1.000 oder 3.500 Euro ersetzen.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/finanzen/geldanlage/wie-viel-bargeld-sollte-man-zu-hause-haben-a-51d3a129-f41d-426c-a729-5caf6668bed6#ref=rss"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "PPWR-Umstiegsrechner für mittelständische Onlinehändler",
+    "problem": "Mittelständische Onlinehändler wissen ab 2030 durch die EU-Verpackungsverordnung PPWR, dass sie Mehrwegquoten erfüllen müssen, können aber kaum berechnen, ab welcher Retourenquote und Paketgröße sich Mehrwegboxen gegenüber Einwegpappe wirklich lohnen.",
+    "why_now": "Durch die kommenden EU-Mehrwegvorgaben wird nachhaltiger Versand zur Pflicht, während Startups wie Hey Circle zeigen, dass der Markt noch stark von zögerlichen Logistikprozessen gebremst wird.",
+    "first_test": "Sprich diese Woche mit fünf Münchner E-Commerce-Gründern oder Logistikleitern, baue für ihre realen Paketmaße ein einfaches Tabellenmodell aus Einwegkosten versus Mehrwegrücklauf und prüfe, ob sie für eine automatische Routen- und Quotenauswertung zahlen würden.",
+    "based_on": [
+      "p1",
+      "e1"
+    ]
+  },
+  "radar": [
+    {
+      "title": "yetone/alma",
+      "one_liner": "Ein in Go geschriebener KI-Agenten-Harness samt grafischer Oberfläche für Desktop und Smartphone.",
+      "url": "https://github.com/yetone/alma",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "21ar/open-ui",
+      "one_liner": "Kuratierte Sammlung realer UI-Interaktionen, Bewegungsmuster und Design-Leitfäden für Entwickler und Designer.",
+      "url": "https://github.com/21ar/open-ui",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "adaptyteam/paywall-expert",
+      "one_liner": "Ein Skill für Claude Code, der Paywall- und Preisentscheidungen anhand von Umsatzdaten bewertet.",
+      "url": "https://github.com/adaptyteam/paywall-expert",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Kiri",
+      "one_liner": "Leichtgewichtiger macOS-Texteditor mit SSH-Anbindung, Unterstützung für riesige Dateien und Live-Markdown-Vorschau.",
+      "url": "https://github.com/ErikHellman/kiri/",
+      "via": "Show HN"
+    }
+  ],
+  "audio": {
+    "path": "data/audio/2026-12-26.mp3",
+    "duration_sec": 704,
+    "duration_min": 12,
+    "size_mb": 8.06,
+    "voices": [
+      "Lukas",
+      "Maya"
+    ],
+    "engine": "gemini-2.5-flash-preview-tts",
+    "mode": "dialogue",
+    "chapters": [
+      {
+        "title": "Überblick",
+        "start_sec": 0
+      },
+      {
+        "title": "Standort Europa",
+        "start_sec": 44
+      },
+      {
+        "title": "Meta & Medien",
+        "start_sec": 177
+      },
+      {
+        "title": "Deutsche Industrie",
+        "start_sec": 304
+      },
+      {
+        "title": "Profil: Hey Circle",
+        "start_sec": 381
+      },
+      {
+        "title": "Kurz notiert",
+        "start_sec": 479
+      },
+      {
+        "title": "Idee & Radar",
+        "start_sec": 625
+      }
+    ]
+  }
+}
