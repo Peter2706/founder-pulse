@@ -292,39 +292,5 @@
       "url": "https://seg6.space/underlay/",
       "via": "Show HN"
     }
-  ],
-  "audio": {
-    "path": "data/audio/2026-12-12.mp3",
-    "duration_sec": 628,
-    "duration_min": 10,
-    "size_mb": 7.19,
-    "voices": [
-      "Lukas",
-      "Maya"
-    ],
-    "engine": "gemini-2.5-flash-preview-tts",
-    "mode": "dialogue",
-    "chapters": [
-      {
-        "title": "Überblick",
-        "start_sec": 0
-      },
-      {
-        "title": "OpenAI Hardware",
-        "start_sec": 70
-      },
-      {
-        "title": "VW baut Chips",
-        "start_sec": 261
-      },
-      {
-        "title": "Airline-Cyberangriff",
-        "start_sec": 409
-      },
-      {
-        "title": "Profil: Air2Growth",
-        "start_sec": 545
-      }
-    ]
-  }
+  ]
 }

@@ -1,0 +1,332 @@
+{
+  "schema": 2,
+  "date": "2026-12-28",
+  "weekday_de": "Montag",
+  "generated_at": "2026-12-28T10:12:51+01:00",
+  "reading_time_min": 9,
+  "word_count": 1791,
+  "stats": {
+    "sources_ok": 20,
+    "sources_total": 21,
+    "items": 136
+  },
+  "headline_of_day": "Singapur klagt Nvidia-Kunden Megaspeed wegen Chip-Schmuggel-Verdachts an, während Trump neues US-Exportgesetz passieren lässt.",
+  "in_60_seconds": [
+    {
+      "text": "Singapur klagt den Cloud-Anbieter Megaspeed wegen mutmaßlicher Geldwäsche mit 576 Nvidia-Servern im Wert von rund 162 Millionen Dollar an.",
+      "ref": "e1"
+    },
+    {
+      "text": "US-Präsident Donald Trump unterschreibt das neue Gesetz für schärfere KI-Chip-Exportkontrollen nicht, lässt es aber ohne Veto in Kraft treten.",
+      "ref": "e2"
+    },
+    {
+      "text": "Flix-Mitgründer Daniel Krauss erklärt in München, warum internationale Expansion neben einem starken Heimatmarkt vor allem lokale Führungsteams braucht.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das europäische Social-Media-Startup 8pm Social will mit nur einem täglichen Feed-Update um 20 Uhr gegen endloses Scrollen antreten.",
+      "ref": "p1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "us_tech",
+      "kicker": "KI-Chip-Schmuggel",
+      "headline": "Singapur klagt früheren Nvidia-Kunden Megaspeed wegen mutmaßlichen Server-Betrugs an",
+      "gist": "Singapurs Staatsanwaltschaft hat den Cloud-Anbieter Megaspeed wegen der Weitergabe von 576 Servern im Wert von knapp 162 Millionen US-Dollar angeklagt. Der Fall zeigt, wie streng Behörden inzwischen den globalen Weiterverkauf westlicher KI-Hardware verfolgen.",
+      "what_happened": "Die Behörden in Singapur haben am Montag zwei Anklagen gegen das Technologieunternehmen Megaspeed erhoben. Konkret wirft die Staatsanwaltschaft der Firma vor, im Jahr 2024 gemeinsam mit dem Unternehmen Aperia International insgesamt 576 Server weitergeleitet zu haben, die mutmaßlich aus Betrug stammten. Die erste Anklage betrifft 512 Dell-H800-Server im Wert von 142,8 Millionen US-Dollar, die zweite 64 Asus-H800-Server im Wert von 19,04 Millionen US-Dollar. Beide Anklagen stützen sich auf Singapurs Gesetz gegen Korruption, Drogenhandel und schwere Straftaten, das typischerweise bei Geldwäsche-Verfahren eingesetzt wird. Bei einer Verurteilung droht Megaspeed pro Anklage eine Geldstrafe von bis zu einer Million Singapur-Dollar oder dem Doppelten des mutmaßlichen Ertrags aus der Straftat.",
+      "backstory": "Singapurs Behörden ermitteln bereits seit Februar 2025 gegen Megaspeed wegen des Verdachts auf falsche Angaben bei Server-Käufen. Zudem setzte das Finanzministerium am 21. Dezember einen Prüfer ein, um Megaspeed und drei verbundene Firmen zu durchleuchten. Parallel dazu klagten US-Bundesanwälte am 8. Dezember einen chinesischen Manager an, der im Auftrag von Megaspeed Server mit modernen Nvidia-Chips nach China umgeleitet haben soll. Megaspeed bestreitet diese Vorwürfe und erklärt, den Manager nie autorisiert zu haben. Breite öffentliche Aufmerksamkeit erhielt das Unternehmen bereits im November, als Nvidia-Chef Jensen Huang eine frühere Affäre mit einer ehemaligen Managerin einräumte, die laut US-Geheimdienstberichten für China gearbeitet haben soll, was Peking dementierte.",
+      "why_it_matters": "Für die Halbleiter- und Cloud-Branche markiert die Anklage eine deutliche Verschärfung der Rechtsdurchsetzung. Singapur gilt als wichtiger Handelsplatz für Rechenzentrums-Hardware in Asien und setzt nun erstmals strafrechtliche Geldwäsche-Gesetze ein, um undurchsichtige Lieferketten bei KI-Servern aufzuklären. Für Cloud-Anbieter, Server-Händler und Chiphersteller bedeutet das deutlich höhere Compliance-Anforderungen: Sie müssen lückenlos nachweisen können, wer ihre Rechenleistung am Ende tatsächlich nutzt. Gleichzeitig erhöht der Skandal den politischen Druck in den USA, den Export leistungsfähiger KI-Chips künftig technisch zu überwachen.",
+      "takeaway": "Wer im B2B-Bereich mit regulierter Hardware, Cloud-Kapazitäten oder internationalen Lieferketten arbeitet, braucht von Beginn an saubere Kundenprüfungen. Rechtliche Risiken bei Exportkontrollen treffen heute nicht mehr nur Großkonzerne, sondern auch spezialisierte Zwischenhändler.",
+      "who": {
+        "name": "Megaspeed",
+        "description": "Megaspeed ist ein früherer Großkunde des US-Chipherstellers Nvidia, der in Singapur KI-Server bezog. Das Unternehmen gehört zur Muttergesellschaft Swiftdata, die von Megaspeed-Chef James Tan kontrolliert wird.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "H800-Server",
+          "explanation": "Rechnersysteme mit abgespeckten Nvidia-KI-Chips, die ursprünglich speziell für den Export nach China entwickelt wurden, bevor die USA die Regeln weiter verschärften."
+        },
+        {
+          "term": "Compliance",
+          "explanation": "Die Einhaltung von Gesetzen, Exportvorschriften und internen Richtlinien durch ein Unternehmen."
+        }
+      ],
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere den Fall Megaspeed in Singapur und erkläre, wie US-Exportkontrollen für Nvidia-Chips über Drittländer umgangen werden und welche rechtlichen Instrumente Singapur und die USA dagegen einsetzen."
+    },
+    {
+      "id": "e2",
+      "category": "economy",
+      "kicker": "US-Chippolitik",
+      "headline": "Trump verweigert Unterschrift unter Chip-Exportgesetz, lässt es aber in Kraft treten",
+      "gist": "US-Präsident Donald Trump unterschreibt das neue Gesetz für strengere KI-Chip-Exportkontrollen nicht, legt aber auch kein Veto ein. Damit treten schärfere Regeln für den Halbleiterhandel gegen den Willen des Präsidenten automatisch in Kraft und belasten die Beziehungen zu China.",
+      "what_happened": "Donald Trump erklärte am Sonntag auf seiner Plattform Truth Social, er werde den sogenannten Export Controls Modernization Act of 2026 nicht unterzeichnen. Das Gesetz sei unnötig, gefährlich für die nationale Sicherheit und füge den Beziehungen zu China schweren Schaden zu. Dennoch will der Präsident kein Veto einlegen. Nach US-Recht tritt ein vom Kongress verabschiedetes Gesetz automatisch in Kraft, wenn der Präsident es innerhalb von zehn Tagen weder unterschreibt noch zurückweist. Zuvor hatten beide Kammern des US-Kongresses die Vorlage mit breiter Mehrheit beider Parteien beschlossen. Das Gesetz verpflichtet Exporteure dazu, Chips mit einer Technik zur Standortbestimmung auszustatten, erhöht die Strafen bei Verstößen und verbietet den Verkauf von Nvidias moderner Blackwell-Chipgeneration nach China.",
+      "backstory": "Auslöser für das schnelle Gesetzgebungsverfahren im Kongress war Empörung in beiden US-Parteien über den Skandal rund um Nvidia-Chips, die trotz bestehender Beschränkungen nach China gelangt waren, sowie über den Umgang von Handelsminister Howard Lutnick mit diesen Vorfällen. Das neue Gesetz schränkt nun ausdrücklich den Spielraum der Trump-Regierung ein, Ausnahmegenehmigungen für KI-Chip-Exporte nach China zu erteilen, und verpflichtet US-Behörden, Verbündete enger bei Beschränkungen für Chip-Fertigungsmaschinen einzubinden. Trump selbst hatte noch in der Vorwoche vor einem möglichen großangelegten Handelskrieg gewarnt. Chinas Handelsministerium drohte bereits mit Vergeltungsmaßnahmen und erwägt nach Medienberichten strengere Ausfuhrbeschränkungen für Seltene Erden.",
+      "why_it_matters": "Für die globale Tech-Industrie entsteht durch den politischen Zwist in Washington eine neue Realität. Zum einen müssen Chip-Entwickler künftig technische Prüfmechanismen wie Standortverifizierung in ihre Hardware einbauen, was Lieferketten und Produktdesign verteuert. Zum anderen wächst die Gefahr eines erneuten Handelskonflikts um kritische Rohstoffe wie Seltene Erden, auf die auch europäische Industrie- und Elektronikunternehmen angewiesen sind. Wenn Washington und Peking gegenseitig Lieferketten blockieren, steigen für Startups und Konzerne die Preise für Rechenleistung und Bauteile.",
+      "takeaway": "Hardware- und KI-Startups sollten bei ihrer Infrastrukturplanung nicht nur auf Preise und Leistung achten, sondern auch geopolitische Abhängigkeiten einpreisen. Wer auf US-Chips oder chinesische Rohstoffe setzt, braucht Alternativen für den Ernstfall.",
+      "who": {
+        "name": "US-Kongress und Präsident Donald Trump",
+        "description": "Der US-Kongress bildet die gesetzgebende Gewalt der Vereinigten Staaten aus Senat und Repräsentantenhaus, während Präsident Donald Trump die Regierung führt und Gesetze normalerweise unterzeichnet.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Blackwell-Chips",
+          "explanation": "Nvidias aktuelle Generation besonders leistungsstarker KI-Prozessoren für Rechenzentren."
+        },
+        {
+          "term": "Seltene Erden",
+          "explanation": "Eine Gruppe von Metallen, die für Elektromotoren, Elektronik und Chipfertigung unverzichtbar sind und größtenteils in China verarbeitet werden."
+        }
+      ],
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+        }
+      ],
+      "deep_dive_prompt": "Erkläre den Inhalt des Export Controls Modernization Act of 2026, warum der US-Kongress ihn gegen Trumps Bedenken durchgesetzt hat und welche Folgen für Nvidia, China und europäische Tech-Firmen drohen.",
+      "follow_up": {
+        "date": "2026-12-25",
+        "id": "b3",
+        "headline": "Trump will Gesetz für schärfere Chip-Exportkontrollen unterzeichnen"
+      }
+    },
+    {
+      "id": "e3",
+      "category": "munich_eu",
+      "kicker": "Startup-Skalierung",
+      "headline": "Flix-Mitgründer Daniel Krauss erklärt die Voraussetzungen für internationale Expansion",
+      "gist": "Beim Munich Startup Festival diskutierte Flix-Mitgründer Daniel Krauss mit weiteren Unternehmern darüber, wann Startups global wachsen sollten. Die Debatte zeigt Gründern in Europa, dass schnelle Expansion ohne stabile Heimatbasis und lokale Führung oft scheitert.",
+      "what_happened": "Auf einem Panel des Munich Startup Festival im Backstage München sprach Daniel Krauss, Mitgründer des Fernbus- und Mobilitätsanbieters Flix, über die Strategie hinter dem internationalen Wachstum seines Unternehmens. Gemeinsam mit Matthias Notz von der Beratungs- und Netzwerkorganisation Start2 Group, Klaus Sailer und Benjamin Domnik vom Startup Wow Urbane Utopien analysierte er die Grenzen schneller Skalierung. Krauss beschrieb am Beispiel Italiens, wie Flix neue Märkte erschloss, sobald die rechtliche Lage passte und eine geeignete Führungsperson vor Ort verfügbar war. Der spätere Italienchef des Unternehmens hatte zunächst in München gearbeitet und baute das Geschäft dann von Mailand aus auf. Den Schritt in die USA unternahm Flix laut Krauss auch aus strategischer Abwehr, um keinen übermächtigen US-Konkurrenten groß werden zu lassen.",
+      "backstory": "Während kleine europäische Märkte Startups oft früh zur Internationalisierung zwingen, konnte Flix zunächst in Deutschland eine stabile Basis aufbauen und dann auf vergleichbare europäische Länder wie Frankreich und Italien ausweiten, als sich dort die Fernbusmärkte öffneten. Gleichzeitig nannte Krauss klare Grenzen der Skalierbarkeit: Im öffentlichen Nahverkehr scheitere eine einheitliche letzte Meile oft an unterschiedlichen Tarif- und Techniksystemen der lokalen Verkehrsverbünde. Benjamin Domnik von Wow Urbane Utopien ergänzte aus Sicht eines jungen Startups für den öffentlichen Raum, dass kulturelle Gewohnheiten, Genehmigungen und kommunale Budgets in jedem Land stark variieren. Matthias Notz betonte, ein Unternehmen sei erst dann wirklich global, wenn lokale Manager eigenständig handeln können.",
+      "why_it_matters": "In der Startup-Szene gilt schnelles internationales Wachstum oft als Pflichtprogramm für hohe Bewertungen. Die Diskussion in München rückt diesen Reflex zurecht: Nicht jedes Geschäftsmodell lässt sich wie reine Software beliebig über Grenzen kopieren. Gerade in regulierten Märkten, bei physischen Produkten oder kommunalen Kunden kosten unterschiedliche Vorschriften und lokale Gewohnheiten viel Kapital. Wer zu früh expandiert, bevor Produkt und Heimatmarkt tragen, verbrennt Geld in endlosen Anpassungen.",
+      "takeaway": "Prüfe vor jedem Schritt ins Ausland drei Dinge: Steht dein Geschäft im Heimatmarkt stabil, lässt die Regulierung im Zielland dein Modell zu und hast du vor Ort eine Führungsperson, die Land und Produkt versteht.",
+      "who": {
+        "name": "Flix",
+        "description": "Flix ist ein in Deutschland gestartetes Mobilitätsunternehmen, das unter anderem mit Fernbussen international expandiert hat und dabei mit lokalen Busunternehmen zusammenarbeitet.",
+        "facts": {
+          "founders": "unter anderem Daniel Krauss",
+          "business_model": "Fernbus- und Mobilitätsplattform mit lokalen Buspartnern"
+        }
+      },
+      "terms": [
+        {
+          "term": "Product-Market-Fit",
+          "explanation": "Der Zustand, in dem ein Produkt die Bedürfnisse eines konkreten Marktes so gut trifft, dass Kunden es aktiv nachfragen und bezahlen."
+        },
+        {
+          "term": "Letzte Meile",
+          "explanation": "Der letzte Abschnitt eines Weges oder einer Lieferkette, etwa die Anbindung vom Fernbusbahnhof bis zur Haustür."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/daniel-krauss-entweder-gibst-du-gas-oder-du-gibst-nicht-gas"
+        }
+      ],
+      "deep_dive_prompt": "Vergleiche typische Expansionsstrategien europäischer Plattform-Startups wie Flix mit lokalen B2G- oder Hardware-Startups und arbeite Kriterien heraus, wann Internationalisierung sinnvoll ist."
+    }
+  ],
+  "profile": {
+    "name": "8pm Social",
+    "one_liner": "Europäisches Social-Media-Startup, das mit einem einzigen täglichen Feed-Update um 20 Uhr gegen Suchtmechaniken antritt.",
+    "category": "munich_eu",
+    "problem": "Klassische soziale Netzwerke wie Instagram oder YouTube optimieren ihre Algorithmen darauf, Nutzer möglichst lange am Bildschirm zu halten. Dadurch verbringen viele Menschen ungewollt Stunden mit endlosem Scrollen, während echte Kontakte zu Freunden in den Hintergrund rücken und das Gefühl von Einsamkeit oder Zeitverlust wächst.",
+    "product": "8pm Social entwickelt eine App ohne Sucht-Algorithmus und ohne endloses Scrollen. Nutzer können über den Tag hinweg Beiträge sammeln und hochladen, doch der gesamte Feed aktualisiert sich nur einmal täglich um 20 Uhr. Nach dem Ansehen soll das Handy bewusst weggelegt werden. Eine Verifizierung soll echte Menschen sicherstellen und KI-Inhalte heraushalten.",
+    "customers_and_money": "Wie 8pm Social künftig konkret Geld verdienen will, geht aus dem Interview nicht hervor. Die Plattform zielt zunächst auf Nutzerinnen und Nutzer im DACH-Raum und später international als Massenprodukt. Neben der App plant das Team von Anfang an physische Events und Community-Treffen zur langfristigen Bindung.",
+    "why_now": "Die gesellschaftliche und rechtliche Kritik an großen Plattformen nimmt stark zu. In den USA kamen Geschworene in einem viel beachteten Verfahren erstmals zu dem Schluss, dass Konzerne wie Meta und Google ihre Dienste bewusst suchtfördernd gestalten. Immer mehr junge Nutzer suchen deshalb gezielt nach gesünderen Alternativen.",
+    "open_questions": "Das größte Risiko ist die Nutzerbindung rund um den geplanten Start am 10. Juni. Ob Menschen nach dem ersten Ausprobieren dauerhaft zu einer App zurückkehren, die bewusst auf permanente Reize verzichtet, bleibt offen.",
+    "id": "p1",
+    "facts": {
+      "founders": "Saskia Teufel"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/pitch-and-people-8pm-social"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "economy",
+      "headline": "Sicherheitsvorfälle bei GLS Bank und Bankangestellten-Gewerkschaft über Dienstleister",
+      "text": "Bei der nachhaltigen Bochumer GLS Bank und der Gewerkschaft Deutscher Bankangestellten-Verband (DBV) kam es über Weihnachten zu Datenschutzvorfällen. In beiden Fällen griffen Unbekannte über externe Versanddienstleister auf Systeme zu und erbeuteten offenbar ausschließlich E-Mail-Adressen, sodass nun vor Phishing-Betrug gewarnt wird.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/cybersicherheit-sicherheitsvorfaelle-bei-gls-bank-und-banker-gewerkschaft/100280564.html"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "economy",
+      "headline": "IW-Umfrage zeigt positivere Produktionserwartung bei sinkenden Jobzahlen",
+      "text": "Laut einer Befragung von 50 Branchenverbänden durch das Institut der deutschen Wirtschaft (IW) blicken viele Unternehmen so optimistisch auf ihre Produktion wie seit fünf Jahren nicht mehr. Gleichzeitig rechnen die Verbände für das kommende Jahr aber mit weniger Investitionen und Arbeitsplätzen.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/konjunktur/iw-verbandsumfrage-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "world",
+      "headline": "US-Militär greift laut Präsident Trump Ziele in Kuba an",
+      "text": "Die USA haben nach Angaben von Präsident Donald Trump einen Präzisionsschlag mit F-35-Kampfjets gegen eine Militärbasis und eine Werft im Hafen von Havanna durchgeführt. Ziel seien laut US-Regierung Angriffe auf kubanische Drohnen- und Raketenprogramme gewesen, was die Spannungen in der Karibik weiter verschärft.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "munich_eu",
+      "headline": "Steuerbescheide kommen ab 2027 standardmäßig digital über Elster",
+      "text": "Der Bundesrat hat kurz vor Jahresende mehreren Steueränderungen zugestimmt, die ab Januar gelten. Wer ein aktives Elster-Konto beim Online-Finanzportal besitzt, erhält seinen Steuerbescheid künftig in der Regel nur noch elektronisch per Benachrichtigung statt als Papierbrief.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/finanzen/steuern-recht/steuern/finanzamt-diese-steueraenderungen-sollten-sie-fuer-2027-kennen/100267240.html"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "us_tech",
+      "headline": "NDR-Recherche zeigt Verbreitung erfundener Studien durch KI-Chatbots",
+      "text": "Journalisten des NDR reichten eine frei erfundene Studie bei 110 sogenannten Raubverlagen ein und erhielten 32 Zusagen gegen Gebühr. Kurz nach der Veröffentlichung griffen KI-Systeme wie Googles Suche den erfundenen Fachbegriff bereits als echte Quelle auf.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/investigativ/ndr/fake-science-ki-chatbots-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "us_tech",
+      "headline": "Nvidias KI-Chips beanspruchen bis zu neun Prozent der EUV-Kapazität",
+      "text": "Laut einer Analyse des Forschungsinstituts Epoch AI verbrauchen Nvidias KI-Chips 2026 schätzungsweise sechs bis neun Prozent der weltweiten EUV-Lithografie-Kapazität von ASML. Ein Großteil des Anstiegs seit 2023 entfällt auf modernen Speicher, der direkt neben den Rechenkernen sitzt.",
+      "sources": [
+        {
+          "name": "epoch.ai",
+          "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+          "discussion_url": "https://news.ycombinator.com/item?id=51073598"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "world",
+      "headline": "Umfrage zeigt breite KI-Skepsis in Europa und den USA",
+      "text": "Eine YouGov-Umfrage in sechs Ländern wie Deutschland, Frankreich, Großbritannien und den USA zeigt deutlich mehr Pessimismus als Optimismus gegenüber Künstlicher Intelligenz. Zwischen 49 und 71 Prozent der Befragten halten die staatliche Regulierung von KI-Firmen für zu schwach.",
+      "sources": [
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Quellen-Prüfer für KI-Recherchen und Redaktionen",
+    "problem": "Unternehmen, Beratungsteams und Redaktionen übernehmen zunehmend Fakten aus KI-Chatbots, die ihrerseits auf ungeprüfte Studien aus Raubverlagen oder KI-generierte Fake-Archive hereinfallen.",
+    "why_now": "Wie die aktuelle NDR-Recherche zeigt, landen erfundene Studien binnen Wochen in KI-Antworten, während deutsche Gerichte Plattformen bereits für falsche KI-Behauptungen in die Pflicht nehmen.",
+    "first_test": "Sprich diese Woche fünf Fachredaktionen, Unternehmensberatungen oder Universitäts-Lehrstühle in München an und prüfe testweise deren letzte 20 KI-gestützten Quellenangaben auf unseriöse Journale.",
+    "based_on": [
+      "b5",
+      "b7"
+    ]
+  },
+  "radar": [
+    {
+      "title": "fursonek/smooth",
+      "one_liner": "Schlanke Statusleiste, Startmenü und Fenster-Umschalter für Windows 11, programmiert in Rust.",
+      "url": "https://github.com/fursonek/smooth",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "yetone/alma",
+      "one_liner": "Steuerungsumgebung für KI-Agenten mit grafischer Oberfläche für Desktop-Systeme und Smartphones.",
+      "url": "https://github.com/yetone/alma",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "context-dot-dev/blood-browser",
+      "one_liner": "Kompakter, fernsteuerbarer Browser ohne Oberfläche für Screenshots, Markdown-Extraktion und Agenten-Schnittstellen.",
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "ESP32 Car Gauge",
+      "one_liner": "Offenes Bastelprojekt für eine digitale Fahrzeuganzeige auf Basis eines günstigen ESP32-Mikrocontrollers.",
+      "url": "https://github.com/zhengnanli/round-gauge",
+      "via": "Show HN"
+    },
+    {
+      "title": "Willow Notetaker",
+      "one_liner": "Mobile iOS-App zum Festhalten und Mitnehmen von Besprechungsnotizen unterwegs.",
+      "url": "https://www.producthunt.com/products/willow-voice",
+      "via": "Product Hunt"
+    }
+  ],
+  "audio": {
+    "path": "data/audio/2026-12-28.mp3",
+    "duration_sec": 607,
+    "duration_min": 10,
+    "size_mb": 6.95,
+    "voices": [
+      "Lukas",
+      "Maya"
+    ],
+    "engine": "gemini-2.5-flash-preview-tts",
+    "mode": "dialogue",
+    "chapters": [
+      {
+        "title": "Überblick",
+        "start_sec": 0
+      },
+      {
+        "title": "Megaspeed-Anklage",
+        "start_sec": 39
+      },
+      {
+        "title": "Chip-Exportgesetz",
+        "start_sec": 130
+      },
+      {
+        "title": "Flix-Expansion",
+        "start_sec": 225
+      },
+      {
+        "title": "Profil: 8pm Social",
+        "start_sec": 317
+      },
+      {
+        "title": "Kurz notiert",
+        "start_sec": 408
+      },
+      {
+        "title": "Idee & Radar",
+        "start_sec": 524
+      }
+    ]
+  }
+}
