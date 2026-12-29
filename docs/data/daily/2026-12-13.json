@@ -304,47 +304,5 @@
       "url": "https://safe-c-project.github.io/",
       "via": "Show HN"
     }
-  ],
-  "audio": {
-    "path": "data/audio/2026-12-13.mp3",
-    "duration_sec": 597,
-    "duration_min": 10,
-    "size_mb": 6.83,
-    "voices": [
-      "Lukas",
-      "Maya"
-    ],
-    "engine": "gemini-2.5-flash-preview-tts",
-    "mode": "dialogue",
-    "chapters": [
-      {
-        "title": "Überblick",
-        "start_sec": 0
-      },
-      {
-        "title": "Satelliten-Alternative",
-        "start_sec": 55
-      },
-      {
-        "title": "Nvidia-Krise",
-        "start_sec": 186
-      },
-      {
-        "title": "Setpoint 330 Mio. $",
-        "start_sec": 291
-      },
-      {
-        "title": "Profil: Nord Quantique",
-        "start_sec": 373
-      },
-      {
-        "title": "Kurz notiert",
-        "start_sec": 451
-      },
-      {
-        "title": "Idee & Radar",
-        "start_sec": 532
-      }
-    ]
-  }
+  ]
 }

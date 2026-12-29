@@ -1,0 +1,329 @@
+{
+  "schema": 2,
+  "date": "2026-12-29",
+  "weekday_de": "Dienstag",
+  "generated_at": "2026-12-29T10:24:03+01:00",
+  "reading_time_min": 9,
+  "word_count": 1786,
+  "stats": {
+    "sources_ok": 21,
+    "sources_total": 21,
+    "items": 163
+  },
+  "headline_of_day": "Kein EU-Land schafft die Frist für die digitale Brieftasche, Anthropic stoppt Geräte-Checks und Porsche steht vor seinem härtesten Sparjahr.",
+  "in_60_seconds": [
+    {
+      "text": "Bis zum 24. Dezember 2026 sollte jeder EU-Staat eine zertifizierte digitale Identitäts-Wallet anbieten, doch kein einziges Land hat rechtzeitig geliefert.",
+      "ref": "e1"
+    },
+    {
+      "text": "Anthropic hat nach Kritik einen Betrugsschutz-Test in Claude Desktop beendet, bei dem Hardware-Kennungen und Systemdaten auf unter zehn Prozent der Privatkonten erfasst wurden.",
+      "ref": "e2"
+    },
+    {
+      "text": "Porsche erwartet 2027 das härteste Sparjahr seiner Sanierung, weil die Korrektur der Elektrostrategie und sinkende Margen den Konzern belasten.",
+      "ref": "e3"
+    },
+    {
+      "text": "Der Münchner Schüler Achim Müller entwickelt mit Aortometric eine KI-Software, die medizinische Bilddaten auswertet und Radiologen bei seltenen Gefäßerkrankungen entlastet.",
+      "ref": "p1"
+    },
+    {
+      "text": "Angreifer haben die Automatisierungs-Plattform Ansible Galaxy über eine Sicherheitslücke kompromittiert, weshalb Red Hat den Dienst seit dem 26. Dezember offline hält.",
+      "ref": "b1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "munich_eu",
+      "kicker": "Digitale Identität",
+      "headline": "Kein EU-Staat schafft den Start der digitalen Brieftasche rechtzeitig",
+      "gist": "Kein einziger EU-Mitgliedstaat hat bis zum Stichtag am 24. Dezember 2026 eine zertifizierte digitale Identitäts-Wallet vorgelegt. Die Verzögerung zeigt, wie stark europäische Digitalprojekte an fehlender Hardware-Öffnung und offenen Technikdetails hängen.",
+      "what_happened": "Zum gesetzlichen Stichtag am 24. Dezember 2026 konnte kein EU-Mitgliedstaat eine offiziell zertifizierte und bei der EU gelistete EUDI-Wallet vorweisen. Das berichtete Bianca Kastl, Vorsitzende des Innovationsverbunds Öffentliche Gesundheit, auf dem Chaos Communication Congress in Hamburg. Zwar betreiben Italien, Frankreich und Dänemark bereits eigene nationale Apps, doch diesen fehlt die europäische Zertifizierung. Deutschland, Rumänien und Bulgarien planen ihren Start nach Angaben aus dem Vortrag für Januar 2027. Wann erste Anwendungen tatsächlich eine EU-Zulassung erhalten, ist laut Bericht derzeit offen.",
+      "backstory": "Als schnelles Vorbild galt lange das digitale EU-Impfzertifikat, das während der Pandemie in wenigen Monaten europaweit eingeführt wurde. Die neue EUDI-Wallet ist jedoch deutlich komplexer, weil sie amtliche Ausweise ersetzen, weitere Nachweise speichern und qualifizierte elektronische Signaturen erzeugen soll. Schon in ihrer Folgenabschätzung von 2021 wies die EU-Kommission darauf hin, dass besonders geschützte Sicherheitschips in Smartphones damals nur bei Samsung für Drittanbieter offen waren. Bei Apple fehlte dieser Zugang zum sogenannten Secure Element lange komplett, worüber auch die Europäische Zentralbank beim digitalen Euro klagte. Die Hoffnung der Kommission, dass der Digital Markets Act Apple rechtzeitig zur Öffnung zwingt, hat sich bis zum Fristablauf nicht erfüllt.",
+      "why_it_matters": "Für Bürgerinnen und Bürger verschiebt sich die einheitliche digitale Ausweis-App in der gesamten EU weiter nach hinten. Für Banken, Fintechs und Software-Anbieter bleibt unklar, ab wann sie den digitalen Identitätsnachweis verlässlich in ihre eigenen Registrierungs- und Vertragsprozesse einbauen können. Gleichzeitig warnen Datenschützer wie Bianca Kastl vor Lücken bei der Umsetzung: Wichtige Schutzmechanismen wie Zero-Knowledge-Proofs stehen im Gesetz nur als Sollvorgabe. Zudem fehlen laut Kastl noch Funktionen, um sich mit Pseudonymen wiedererkennbar anzumelden, ohne den Klarnamen preiszugeben.",
+      "takeaway": "Wer in Europa ein Produkt rund um digitale Identitäten, Verifizierung oder Behörden-Schnittstellen baut, sollte sich nicht auf gesetzliche EU-Stichtage verlassen. Plane lange Übergangsfristen ein und unterstütze weiterhin klassische Verfahren, bis zertifizierte Apps im Alltag wirklich verfügbar sind.",
+      "who": {
+        "name": "Europäische Union (EUDI-Wallet)",
+        "description": "Die Europäische Union verpflichtet ihre Mitgliedstaaten über die eIDAS-Verordnung, Bürgerinnen und Bürgern eine kostenlose Smartphone-App bereitzustellen, mit der sie sich gegenüber Behörden, Banken und Unternehmen digital ausweisen sowie Verträge rechtssicher unterschreiben können.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "EUDI-Wallet",
+          "explanation": "Eine staatlich geprüfte Smartphone-App der EU, die digitale Ausweise, Nachweise und rechtsgültige elektronische Unterschriften bündelt."
+        },
+        {
+          "term": "Secure Element",
+          "explanation": "Ein besonders abgeschirmter Sicherheitschip im Smartphone, auf dem sensible Schlüssel geschützt vor dem restlichen Betriebssystem liegen."
+        },
+        {
+          "term": "Zero-Knowledge-Proof",
+          "explanation": "Ein kryptografisches Verfahren, mit dem jemand eine Eigenschaft wie Volljährigkeit beweist, ohne weitere persönliche Daten preiszugeben."
+        }
+      ],
+      "sources": [
+        {
+          "name": "t3n Tech & Startups",
+          "url": "https://t3n.de/news/digitale-eu-brieftasche-warum-zum-stichtag-kein-einziger-mitgliedstaat-liefern-konnte-1780103/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere den aktuellen Stand der EUDI-Wallet in Deutschland und der EU, insbesondere die Rolle des Digital Markets Act beim Zugang zu Apples Secure Element und den Zeitplan für 2027."
+    },
+    {
+      "id": "e2",
+      "category": "us_tech",
+      "kicker": "KI & Datenschutz",
+      "headline": "Anthropic beendet umstrittenen Geräte-Check in Claude Desktop nach Nutzerkritik",
+      "gist": "Das KI-Unternehmen Anthropic hat einen Betrugsschutz-Test in seiner Desktop-App gestoppt und löscht die dabei gesammelten Gerätedaten. Der Vorfall zeigt, wie schnell verdeckte Anti-Missbrauchs-Checks das Vertrauen von Entwicklern und Privatnutzern beschädigen können.",
+      "what_happened": "Vom 15. bis 27. Dezember 2026 führte Anthropic in der App Claude Desktop einen Test zur Betrugsprävention durch, der weniger als zehn Prozent der persönlichen Konten in den Tarifen Free, Pro, Max und Ultra betraf. Team-, Enterprise-, API- und Regierungs-Konten sowie das Terminal-Werkzeug Claude Code waren laut Anthropic nicht einbezogen. Das Unternehmen räumte ein, dass der eingebaute Code breiter angelegt war als nötig und Verwirrung über die Datensammlung ausgelöst habe. Inzwischen hat Anthropic den Test auf dem Desktop sowie ähnliche Tests in den iOS- und Android-Apps abgeschaltet, entfernt den Code per App-Update und löscht die erhobenen Daten.",
+      "backstory": "Nach eigenen Angaben beobachtete Anthropic in den vergangenen Monaten einen deutlichen Anstieg bei Kontomissbrauch. Dazu gehörten koordinierte Versuche, massenhaft gefälschte Konten anzulegen und an gesperrte Nutzer oder an Personen in nicht unterstützten Regionen weiterzuverkaufen. Um solche Muster besser zu erkennen, integrierte das Team einen Geräte-Check in die Client-Apps. Dieser erfasste unter anderem gehashte Maschinen-IDs, Hardware-Seriennummern, öffentliche Schlüssel des Sicherheitschips TPM, Angaben zu Betriebssystem, Festplattenverschlüsselung, Antivirus-Software, VPN-Nutzung sowie Fernzugriff. Chatinhalte, Dokumente und Eingaben wurden nach Angaben des Unternehmens nicht ausgelesen.",
+      "why_it_matters": "Selbst wenn ein KI-Anbieter keine Chat-Texte liest, reagieren technisch versierte Nutzer äußerst sensibel auf das unangekündigte Auslesen von Hardware- und Systemdaten. Gerade weil viele Entwickler KI-Desktop-Apps auf Arbeitsgeräten mit persönlichen Accounts nutzen, geraten Sicherheitsteams in Firmen und einzelne Anwender in Erklärungsnot. Anthropic musste öffentlich zusagen, bei künftigen Tests transparenter vorzugehen. Für den gesamten KI-Markt wird der Balanceakt zwischen wirksamem Missbrauchsschutz und nachvollziehbarer Telemetrie zu einem wichtigen Wettbewerbsfaktor.",
+      "takeaway": "Wenn dein Startup Anti-Fraud- oder Telemetrie-Funktionen in Client-Software einbaut, sammle nur das technisch absolut Nötige und dokumentiere es offen vorab. Verdeckte Prüfroutinen kosten im Zweifel mehr Vertrauen, als gefälschte Konten Schaden anrichten.",
+      "who": {
+        "name": "Anthropic",
+        "description": "Ein US-amerikanisches KI-Unternehmen, das den Chatbot Claude sowie Programmierschnittstellen und Desktop-Anwendungen für Privatpersonen und Firmen entwickelt.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "TPM (Trusted Platform Module)",
+          "explanation": "Ein Sicherheitschip auf der Hauptplatine eines Computers, der kryptografische Schlüssel speichert und die Hardware eindeutig identifizieren kann."
+        },
+        {
+          "term": "Hashing",
+          "explanation": "Ein mathematisches Verfahren, das Daten in eine kurze, nicht direkt umkehrbare Zeichenfolge umwandelt."
+        }
+      ],
+      "sources": [
+        {
+          "name": "support.claude.com",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        }
+      ],
+      "deep_dive_prompt": "Untersuche, wie KI-Anbieter wie Anthropic und OpenAI massenhaften Account-Missbrauch und Weiterverkauf bekämpfen, ohne gegen Datenschutz-Erwartungen von Entwicklern zu verstoßen."
+    },
+    {
+      "id": "e3",
+      "category": "economy",
+      "kicker": "Automobilindustrie",
+      "headline": "Porsche-Chef Leiters steht 2027 vor dem härtesten Jahr seiner Sanierung",
+      "gist": "Der Sportwagenhersteller Porsche rechnet 2027 mit einer noch niedrigeren operativen Rendite als im Vorjahr, während das Management massiv Kosten streicht. Der Fall zeigt, wie teuer eine späte Kehrtwende bei der Antriebsstrategie selbst für hochprofitable Premiummarken wird.",
+      "what_happened": "Nach Informationen aus Konzernkreisen dürfte die operative Umsatzrendite von Porsche im Jahr 2027 unter das Niveau von 2026 fallen, obwohl die Konzernführung unter Vorstandschef Michael Leiters so stark sparen will wie in keinem anderen Jahr der Sanierung. Für 2026 stellte Porsche eine Marge zwischen 5,5 und 7,5 Prozent in Aussicht, nach 6,9 Prozent in den ersten neun Monaten. Allein für Personalabbau und Restrukturierung veranschlagt das Unternehmen 2027 Belastungen von 300 bis 400 Millionen Euro. Zudem sind drei Produktionsumstellungen geplant, während insgesamt rund 9000 Stellen wegfallen sollen.",
+      "backstory": "Unter dem früheren Vorstandschef Oliver Blume wuchs Porsche auf über 320.000 ausgelieferte Fahrzeuge pro Jahr, baute Werke aus und stellte Tausende neue Beschäftigte ein. Gleichzeitig belastete die spätere Korrektur der Elektrostrategie zugunsten von Verbrennern und Hybriden die Bilanz in den ersten neun Monaten 2025 mit 2,7 Milliarden Euro und im selben Zeitraum 2026 mit rund 500 Millionen Euro. Seit einem Jahr steht Michael Leiters an der Spitze, der einst bei Ferrari Entwicklungschef und später Chef bei McLaren war. Er löste das Softwareressort auf, tauschte Teile des Vorstands aus und vereinbarte mit den Arbeitnehmervertretern Einschnitte bei einer Jobgarantie bis 2035.",
+      "why_it_matters": "Die Krise bei Porsche strahlt auf den gesamten deutschen Mittelstand aus, weil tausende Zulieferer, Entwicklungsdienstleister und Maschinenbauer an den Investitionen der Stuttgarter hängen. Die Entwicklungskosten je Modellreihe sowie Ausgaben für Vertrieb und Marketing sollen mittelfristig um rund 20 Prozent sinken, die Personalkosten in der Fertigung um 30 Prozent. Gleichzeitig fordert der Mutterkonzern Volkswagen laut internen Unterlagen bis 2030 noch härtere Einsparungen bei Sachinvestitionen und Entwicklung. Für Gründer im Industriebereich bedeutet das längere Entscheidungswege und weniger Budgets bei klassischen Auto-Kunden.",
+      "takeaway": "Wachstum in guten Jahren bläht Overhead und Führungsstrukturen oft unbemerkt auf, bis eine Marktänderung zur teuren Vollbremsung zwingt. Halte Fixkosten und Hierarchien früh schlank, damit ein Strategiewechsel dein Unternehmen nicht jahrelang lähmt.",
+      "who": {
+        "name": "Porsche",
+        "description": "Der Stuttgarter Sportwagenhersteller gehört zum Volkswagen-Konzern und war über Jahre für zweistellige Gewinnmargen bekannt, bevor eine teure Umsteuerung der Modell- und Antriebsstrategie das Ergebnis drückte.",
+        "facts": {
+          "hq": "Stuttgart-Zuffenhausen",
+          "business_model": "Sportwagenhersteller mit Finanzdienstleistungsgeschäft"
+        }
+      },
+      "terms": [
+        {
+          "term": "Operative Umsatzrendite",
+          "explanation": "Der prozentuale Anteil am Umsatz, der nach Abzug der laufenden Betriebskosten als Gewinn aus dem Kerngeschäft übrig bleibt."
+        },
+        {
+          "term": "Restrukturierung",
+          "explanation": "Ein tiefgreifender Umbau von Abläufen, Standorten und Personalstrukturen, um ein Unternehmen wieder profitabel zu machen."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/unternehmen/industrie/porsche-warum-2027-fuer-michael-leiters-zum-entscheidenden-jahr-wird/100272969.html"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere die Restrukturierung von Porsche unter Michael Leiters im Vergleich zur historischen Sanierung unter Wendelin Wiedeking in den 1990er-Jahren."
+    }
+  ],
+  "profile": {
+    "name": "Aortometric",
+    "one_liner": "Ein Münchner Schüler entwickelt eine KI-Software, die medizinische Bilddaten auswertet und Ärzten bei der Diagnose seltener Gefäßerkrankungen hilft.",
+    "category": "munich_eu",
+    "problem": "Bei seltenen Gefäßkompressionssyndromen wie dem SMA-Syndrom müssen Radiologen anatomische Strukturen in CT-Aufnahmen vermessen und diese Werte mit Laborbefunden, Symptomen und weiteren Untersuchungen abgleichen. Weil Befunde häufig über verschiedene Fachabteilungen verteilt sind, kostet diese Auswertung viel Zeit und erschwert eine schnelle, abgestimmte Diagnose für Patientinnen und Patienten.",
+    "product": "Aortometric bündelt CT- und Röntgenaufnahmen sowie Laborbefunde und medizinische Dokumente in einer gemeinsamen Plattform. Ein eigenes KI-Modell vermisst anatomische Parameter automatisch und setzt die verschiedenen Daten miteinander in Beziehung. Besonders wichtig ist laut Entwickler die visuelle Darstellung der einzelnen Rechenschritte, damit Ärztinnen und Ärzte jede Messung nachprüfen und bei Bedarf korrigieren können.",
+    "customers_and_money": "Das Projekt richtet sich an Radiologen und behandelnde Fachärzte in Kliniken, befindet sich aber nach rund zweimonatiger Entwicklungszeit noch im Prototypenstadium. Angaben zu Preisen, Lizenzen oder einer möglichen Finanzierung liegen noch nicht vor. Erste technische Tests liefen mit öffentlich verfügbaren Datensätzen abdominaler CT-Aufnahmen.",
+    "why_now": "Moderne KI-Werkzeuge erlauben es selbst einzelnen Entwicklern ohne großes Budget, komplexe medizinische Bildverarbeitung und Produktdesign schnell als Prototyp umzusetzen. Gleichzeitig wächst in Kliniken der Bedarf nach nachvollziehbaren Assistenzsystemen, die keine undurchsichtigen Ergebnisse liefern, sondern Entscheidungen transparent vorbereiten.",
+    "open_questions": "Bislang fehlt eine systematische klinische Validierung anhand realer Patientenfälle, die Achim Müller gerne gemeinsam mit Medizinern in einer ersten Studie durchführen möchte. Außerdem steht eine spätere Ausweitung auf weitere Gefäßkompressionssyndrome sowie der Übergang von einem Schülerprojekt in ein reguliertes Medizinprodukt noch aus.",
+    "id": "p1",
+    "facts": {
+      "hq": "München",
+      "founders": "Achim Müller"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/aortometric-muenchner-schueler-entwickelt-medizinische-ki-software"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "us_tech",
+      "headline": "Angreifer knacken Red Hats Automatisierungs-Plattform Ansible Galaxy",
+      "text": "Unbekannte haben über eine bisher unbekannte Sicherheitslücke die Infrastruktur von Ansible Galaxy kompromittiert, der zentralen Tauschbörse für Server-Automatisierungscode von Red Hat. Weil dort tausende Skripte für Rechenzentren und Cloud-Systeme liegen, ist die Plattform seit dem 26. Dezember abgeschaltet, während betroffene Firmen ihre heruntergeladenen Pakete seit dem 7. Dezember prüfen müssen.",
+      "sources": [
+        {
+          "name": "Lava",
+          "url": "https://lava.security/blog/ansible-galaxy-compromise"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "us_tech",
+      "headline": "OpenAI bringt iPhone-App-Vorschauen direkt in Codex Cloud",
+      "text": "OpenAI erweitert seinen Cloud-Programmierassistenten Codex Cloud um Live-Vorschauen für iPhone- und iPad-Apps im Browser. Nutzer können auf dem Smartphone eine App-Idee im Chat beschreiben und Änderungen direkt ausprobieren, benötigen für die echte Installation auf dem Gerät aber weiterhin einen Mac mit Apples Entwicklertool Xcode.",
+      "sources": [
+        {
+          "name": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "economy",
+      "headline": "Commerzbank-Aufsichtsrat wehrt sich gegen Machtübernahme durch UniCredit",
+      "text": "Der Aufsichtsrat der Commerzbank unter Leitung von Jens Weidmann lehnt die von Großaktionär UniCredit geplante Abwahl von neun Anteilseignervertretern auf einer außerordentlichen Hauptversammlung am 4. Februar ab. Die italienische Großbank hält knapp 50 Prozent der Anteile und will sechs eigene Leute entsenden, was laut aktuellem Gremium die Kontrolle vor dem Jahresabschluss 2026 gefährdet.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/banken/commerzbank-aufsichtsrat-geht-auf-konfrontationskurs-zur-unicredit-a-a09a403b-1c14-49fe-a1d9-0e0dc7ce49df#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "economy",
+      "headline": "Verdächtige Polymarket-Wetten kurz vor US-Angriff auf Kuba",
+      "text": "Kurz vor den US-Militärschlägen gegen Kuba setzten laut einer Analyse der Firma Betint 61 neu angelegte Konten auf der Krypto-Wettplattform Polymarket rund 17.000 Dollar auf einen Angriff. Die möglichen Auszahlungen von etwa 143.000 Dollar nähren erneut den Verdacht auf Insiderhandel mit Militärgeheimnissen auf unregulierten Prognosemärkten.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/tech/polymarket-verdaechtige-wetten-vor-us-militaerschlag-gegen-kuba-a-cf426261-e9fc-4e82-9d4b-74475ff4e28c#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "economy",
+      "headline": "In Deutschland fehlen laut Verband rund 120.000 Lkw-Fahrer",
+      "text": "Der Bundesverband Güterkraftverkehr Logistik und Entsorgung warnt vor Engpässen im Transportmarkt, falls die deutsche Konjunktur wieder anzieht. Weil die Wirtschaft in Osteuropa stärker wächst, wandern viele ausländische Fahrer dorthin ab und verschärfen den Personalmangel auf deutschen Straßen.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/deutschland/gueterverkehr-mehr-als-120.000-lkw-fahrer-fehlen-logistikverband-warnt/100280798.html"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "world",
+      "headline": "US-Demokraten drängen nach Kuba-Angriffen auf Begrenzung von Trumps Kriegsbefugnissen",
+      "text": "Führende US-Demokraten im Kongress zeigen sich unzufrieden mit den Erklärungen der Regierung von Präsident Donald Trump für die Luftangriffe auf Kuba. Sie bereiten eine Abstimmung über die Kriegsvollmachten vor und drohen damit, künftige Militärbudgets einzuschränken.",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "munich_eu",
+      "headline": "Gründerkonsortium übernimmt Mehrheit an Amsterdamer Mode-Plattform Otrium",
+      "text": "Ein Konsortium um den Gründer Milan Daniels und den Co-Chef von Omoda Brands übernimmt die Mehrheit an der niederländischen Online-Plattform Otrium. Das Unternehmen hilft Modemarken dabei, unverkaufte Kollektionen über digitale Outlet-Kanäle abzuverkaufen.",
+      "sources": [
+        {
+          "name": "EU-Startups",
+          "url": "https://www.eu-startups.com/2026/12/consortium-led-by-founder-milan-daniels-and-omoda-brands-co-ceo-to-take-majority-stake-in-amsterdams-otrium/"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Transparenz-Check für lokale KI- und Entwickler-Tools",
+    "problem": "Entwickler und Sicherheitsteams in kleinen Firmen wissen oft nicht, welche lokalen Desktop-Apps oder Automatisierungs-Skripte still Hardware-Daten auslesen oder aus kompromittierten Quellen stammen.",
+    "why_now": "Die Diskussion um Anthropics verdeckten Geräte-Check in Claude Desktop und der Einbruch bei Ansible Galaxy zeigen am selben Tag, wie groß das Misstrauen gegenüber intransparenter Software-Telemetrie und externen Paket-Quellen ist.",
+    "first_test": "Baue ein simples Open-Source-Skript, das installierte KI-Apps und lokale Automatisierungs-Pakete gegen bekannte Prüfsummen und ausgehende Netzwerkverbindungen abgleicht, und teste es mit fünf Münchner Entwicklern auf ihren Arbeitsrechnern.",
+    "based_on": [
+      "e2",
+      "b1"
+    ]
+  },
+  "radar": [
+    {
+      "title": "yetone/alma",
+      "one_liner": "Ein in Go geschriebenes Steuerungs-Werkzeug und eine grafische Oberfläche für KI-Agenten auf Desktop- und Mobilgeräten.",
+      "url": "https://github.com/yetone/alma",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "everettjf/PocketNT",
+      "one_liner": "Führt Windows-Programme ohne klassische virtuelle Maschine direkt auf Android-Geräten aus.",
+      "url": "https://github.com/everettjf/PocketNT",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Stem Fission",
+      "one_liner": "Ein neues KI-Modell zur Musik-Trennung, das Gesang, Schlagzeug, Bass und weitere Instrumente aus einem Song isoliert.",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "via": "Show HN"
+    },
+    {
+      "title": "Stint Browser",
+      "one_liner": "Ein in Rust gebauter Browser ohne grafische Oberfläche für automatisierte Skripte, Crawler und KI-Agenten.",
+      "url": "https://www.producthunt.com/products/stint",
+      "via": "Product Hunt"
+    }
+  ],
+  "audio": {
+    "path": "data/audio/2026-12-29.mp3",
+    "duration_sec": 714,
+    "duration_min": 12,
+    "size_mb": 8.17,
+    "voices": [
+      "Lukas",
+      "Maya"
+    ],
+    "engine": "gemini-2.5-flash-preview-tts",
+    "mode": "dialogue",
+    "chapters": [
+      {
+        "title": "Überblick",
+        "start_sec": 0
+      },
+      {
+        "title": "EUDI-Wallet",
+        "start_sec": 53
+      },
+      {
+        "title": "Claude-Checks",
+        "start_sec": 206
+      },
+      {
+        "title": "Porsche 2027",
+        "start_sec": 325
+      },
+      {
+        "title": "Profil: Aortometric",
+        "start_sec": 448
+      },
+      {
+        "title": "Kurz notiert",
+        "start_sec": 550
+      },
+      {
+        "title": "Idee & Radar",
+        "start_sec": 647
+      }
+    ]
+  }
+}
