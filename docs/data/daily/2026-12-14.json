@@ -300,47 +300,5 @@
       "url": "https://www.producthunt.com/products/searchlight-3",
       "via": "Product Hunt"
     }
-  ],
-  "audio": {
-    "path": "data/audio/2026-12-14.mp3",
-    "duration_sec": 586,
-    "duration_min": 10,
-    "size_mb": 6.7,
-    "voices": [
-      "Lukas",
-      "Maya"
-    ],
-    "engine": "gemini-2.5-flash-preview-tts",
-    "mode": "dialogue",
-    "chapters": [
-      {
-        "title": "Überblick",
-        "start_sec": 0
-      },
-      {
-        "title": "Halbleiter-Wettlauf",
-        "start_sec": 36
-      },
-      {
-        "title": "Black Forest Labs",
-        "start_sec": 152
-      },
-      {
-        "title": "M&A-Rekordjahr",
-        "start_sec": 219
-      },
-      {
-        "title": "Profil: DragonSec AI",
-        "start_sec": 309
-      },
-      {
-        "title": "Kurz notiert",
-        "start_sec": 395
-      },
-      {
-        "title": "Idee & Radar",
-        "start_sec": 513
-      }
-    ]
-  }
+  ]
 }

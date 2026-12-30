@@ -1,0 +1,344 @@
+{
+  "schema": 2,
+  "date": "2026-12-30",
+  "weekday_de": "Mittwoch",
+  "generated_at": "2026-12-30T09:17:35+01:00",
+  "reading_time_min": 10,
+  "word_count": 1962,
+  "stats": {
+    "sources_ok": 20,
+    "sources_total": 21,
+    "items": 169
+  },
+  "headline_of_day": "Angreifer stehlen Gemini-Code bei Google, Oracle finanziert OpenAI-Chips mit 15,7 Milliarden Dollar, und München bekommt einen neuen Startup-Campus.",
+  "in_60_seconds": [
+    {
+      "text": "Hacker sind über gestohlene Mitarbeiter-Zugangsdaten in eine Google-Testumgebung eingedrungen und haben Code von zwei Gemini-KI-Modellen kopiert.",
+      "ref": "e1"
+    },
+    {
+      "text": "Oracle sichert sich bis zu 15,7 Milliarden Dollar Kredit von Broadcom, um OpenAIs eigene Jalapeño-KI-Chips zu kaufen und zu vermieten.",
+      "ref": "e2"
+    },
+    {
+      "text": "In den Münchner Ten Towers entsteht ab 2027 mit Growtown ein neuer Campus für Startups und Scaleups auf über 100.000 Quadratmetern.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Startup Furo baut eine Software-Plattform für gewerbliche Batteriespeicher und zählt bereits über hundert zahlende Kunden.",
+      "ref": "p1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "us_tech",
+      "kicker": "KI-Sicherheit",
+      "headline": "Angreifer stehlen Modellcode von Googles KI-System Gemini aus Testumgebung",
+      "gist": "Unbekannte haben an den Weihnachtstagen Code von zwei Gemini-Modellen aus einer Google-Testumgebung entwendet. Der Vorfall zeigt, wie stark selbst führende KI-Konzerne beim Schutz ihrer Kerntechnologie unter Druck stehen.",
+      "what_happened": "Am 24. und 25. Dezember 2026 drang ein Angreifer in eine isolierte Cloud-Testumgebung von Google ein. Laut einer Pflichtmitteilung der Google-Mutter Alphabet an die US-Börsenaufsicht SEC nutzte der Täter dafür eine Schwachstelle rund um die Zugangsdaten eines Mitarbeiters aus. Dabei kopierte er Code aus Versionen der beiden breit verfügbaren KI-Modelle Gemini 4 Hydrogen und Gemini 4 Carbon. Googles Sicherheitsteams sperrten den Zugang nach eigenen Angaben und ermitteln nun gemeinsam mit Strafverfolgungsbehörden. Hinweise auf manipulierte Modelle, Innentäter oder einen Zugriff auf Kunden-, Nutzer- oder Trainingsdaten gibt es laut Google nicht. Auch unveröffentlichte Nachfolgemodelle seien nach aktuellem Stand nicht betroffen. Die Alphabet-Aktie gab am Dienstag um 1,6 Prozent nach, während Sicherheitsanbieter wie CrowdStrike und Palo Alto Networks um rund 1,5 Prozent zulegten.",
+      "backstory": "Im Wettrennen um immer leistungsfähigere KI-Modelle liefert sich Google einen engen Konkurrenzkampf mit OpenAI und Anthropic. Durch das hohe Entwicklungstempo stehen Sicherheitsteams in der gesamten Branche unter wachsendem Druck, sodass selbst große Konzerne Sicherheitsvorfälle inzwischen regelmäßig per Börsenmeldung öffentlich machen müssen. Google beobachtet nach eigenen Angaben schon länger vermehrte Versuche, Modellcode auszuspionieren oder durch gezielte Abfragen nachzubauen. Erst am Dienstag strich auch Konkurrent Anthropic Daten aus einem umstrittenen Betrugsschutz-Test in Claude Desktop, nachdem Nutzer Datenschutzbedenken geäußert hatten. Alle großen KI-Anbieter kämpfen derzeit parallel mit einer Welle von Sicherheitsvorfällen rund um ihre Infrastruktur.",
+      "why_it_matters": "Für KI-Unternehmen ist der Programmcode ihrer Modelle eines der wichtigsten Geschäftsgeheimnisse. Wenn Angreifer über einfache Mitarbeiter-Zugangsdaten an Teile dieser Architektur gelangen, zeigt das, dass isolierte Testumgebungen oft schwächer abgesichert sind als Produktivsysteme. Solche Umgebungen dienen Entwicklern zum schnellen Ausprobieren neuer Modellversionen und bieten dadurch oft größere Angriffsflächen. Gleichzeitig verdeutlicht der Fall, dass das Thema Modell-Diebstahl und sogenannte Destillations-Angriffe – also das unbefugte Abgreifen von Modellfähigkeiten – für die gesamte Branche zu einem zentralen Risiko geworden ist. Selbst Konzerne mit eigenen Sicherheitsabteilungen wie Google setzen deshalb auf branchenweiten Austausch von Bedrohungsdaten.",
+      "takeaway": "Wer Software oder KI-Produkte baut, darf Test- und Staging-Umgebungen niemals als zweitrangig behandeln. Gerade dort liegen oft sensible Codes, Schlüssel und Konfigurationen, während die Zugriffsregeln lockerer sind als im Live-Betrieb. Saubere Rechtevergabe und geschützte Zugangsdaten sind von Tag eins an Pflicht.",
+      "who": {
+        "name": "Google (Alphabet)",
+        "description": "Der US-Technologiekonzern entwickelt mit der Gemini-Familie eigene Sprach- und KI-Modelle, die in der Suche, in Cloud-Diensten und in Entwickler-Schnittstellen laufen.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Cloud-Testumgebung",
+          "explanation": "Ein vom regulären Kundenbetrieb getrennter Serverbereich, in dem Entwickler neue Software oder KI-Modelle vor der Veröffentlichung prüfen."
+        },
+        {
+          "term": "SEC-Pflichtmitteilung",
+          "explanation": "Eine gesetzlich vorgeschriebene Meldung börsennotierter US-Firmen an die Börsenaufsicht, wenn wesentliche Ereignisse wie große Cyberangriffe eintreten."
+        },
+        {
+          "term": "Destillation (Anti-Distillation)",
+          "explanation": "Technik, bei der ein fremdes KI-Modell systematisch abgefragt wird, um mit dessen Antworten ein eigenes, kleineres Modell anzutrainieren."
+        }
+      ],
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html"
+        },
+        {
+          "name": "blog.google",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "discussion_url": "https://news.ycombinator.com/item?id=51104011"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere, welche Sicherheitsrisiken bei Staging- und Testumgebungen von KI-Modellen entstehen und wie Googles Secure AI Framework (SAIF) gegen Modell-Exfiltration und Destillation eingesetzt wird."
+    },
+    {
+      "id": "e2",
+      "category": "economy",
+      "kicker": "KI-Infrastruktur",
+      "headline": "Oracle sichert sich 15,7 Milliarden Dollar von Broadcom für OpenAI-Chips",
+      "gist": "Der Softwarekonzern Oracle leiht sich bis zu 15,7 Milliarden Dollar vom Chipentwickler Broadcom, um Spezialprozessoren für OpenAI zu finanzieren. Der Deal zeigt, mit welchen riesigen Kreditkonstruktionen der Bau neuer KI-Rechenzentren bezahlt wird.",
+      "what_happened": "Oracle hat mit Broadcom eine Kreditlinie über bis zu 15,7 Milliarden Dollar vereinbart, wie aus übereinstimmenden Börsenunterlagen beider Konzerne hervorgeht. Laut einem Bericht von The Information will Oracle mit dem Geld OpenAIs eigene Jalapeño-KI-Chips kaufen und anschließend an OpenAI vermieten. In den offiziellen Unterlagen nennen die Unternehmen zwar weder den jeweiligen Partner noch den Chipnamen direkt, die Konditionen passen jedoch exakt zusammen. Oracle kann die Mittel bis Ende März 2029 zu einem festen Zinssatz von 5,5 Prozent abrufen und über jeweils fünf Jahre in Quartalsraten zurückzahlen. Ende November hatte Oracle noch keinen Euro aus dieser Linie gezogen. Laut dem Bericht könnte das gesamte Einkaufsvolumen sogar über den Kreditrahmen hinausgehen. Oracle-Finanzchefin Hilary Maxson hatte zudem erklärt, der Kapitalbedarf für den Ausbau bis zum Geschäftsjahr 2030 sei durch Vorauszahlungen, Lieferantenkredite und Kundenhardware gesichert.",
+      "backstory": "OpenAI und Broadcom hatten Jalapeño im Juni als OpenAIs ersten eigenen KI-Chip vorgestellt. Er ist speziell auf Inferenz ausgelegt, also auf den laufenden Betrieb bereits trainierter Modelle. Nach Benchmark-Zahlen aus dem August urteilte Analyst Adrien Sanchez von der Yole Group, der Chip könne bei der Effizienz mit Nvidias aktueller Blackwell-Generation mithalten oder sie übertreffen. Das setzt Nvidias bisherige Fast-Monopolstellung bei Hochleistungs-KI-Chips unter Druck. Gleichzeitig hat OpenAI laut früheren Berichten vereinbart, über rund fünf Jahre Rechenleistung im Wert von etwa 300 Milliarden Dollar bei Oracle einzukaufen. In Abilene in Texas stellte Oracle bereits vorzeitig einen ersten Stargate-Campus für OpenAI fertig.",
+      "why_it_matters": "Das Geschäft legt offen, wie stark sich die Finanzierungsströme rund um KI-Rechenzentren verschieben. Statt dass Tech-Konzerne alles aus dem laufenden Gewinn bezahlen, springen Chip-Zulieferer wie Broadcom mit Milliardenkrediten für ihre Abnehmer ein. Für OpenAI bedeutet der eigene Chip zudem mehr Unabhängigkeit von Nvidia, obwohl Nvidia-Prozessoren bislang den Großteil der Hardware in Oracles Rechenzentren ausmachen. Gleichzeitig wächst bei Oracle die finanzielle Verpflichtung massiv: Ende November wies der Konzern zusätzliche Leasing-Verpflichtungen von 263 Milliarden Dollar aus, fast vollständig für Rechenzentren. Sollte die Nachfrage nach KI-Rechenleistung einmal langsamer wachsen als geplant, tragen Cloud-Betreiber wie Oracle ein erhebliches Risiko.",
+      "takeaway": "Wer Infrastruktur oder teure Hardware anbietet, verkauft oft nicht nur Technik, sondern auch Finanzierungsmodelle. Für junge Startups heißt das umgekehrt: Auf der Anwendungsebene sinken durch Konkurrenz zu Nvidia langfristig die Betriebskosten für KI-Anfragen.",
+      "who": {
+        "name": "Oracle",
+        "description": "Der US-Konzern verkauft Unternehmenssoftware und Datenbanken und vermietet heute im großen Stil Rechenzentren an KI-Firmen wie OpenAI.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Inferenz",
+          "explanation": "Die Phase, in der ein fertig trainiertes KI-Modell tatsächlich Antworten auf Nutzeranfragen berechnet."
+        },
+        {
+          "term": "Lieferantenfinanzierung",
+          "explanation": "Ein Modell, bei dem der Hersteller von Technik dem Käufer einen Kredit gewährt, damit dieser das Produkt überhaupt anschaffen kann."
+        },
+        {
+          "term": "Leasing-Verpflichtung",
+          "explanation": "Vertraglich fest vereinbarte Mietzahlungen über mehrere Jahre, hier vor allem für komplette Rechenzentren und Gebäude."
+        }
+      ],
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html"
+        }
+      ],
+      "deep_dive_prompt": "Untersuche die Chancen und Risiken von Lieferantenfinanzierung im KI-Infrastrukturboom am Beispiel von Oracle, Broadcom und OpenAI."
+    },
+    {
+      "id": "e3",
+      "category": "munich_eu",
+      "kicker": "Standort München",
+      "headline": "Growtown schafft in den Münchner Ten Towers über 100.000 Quadratmeter für Startups",
+      "gist": "Im Münchner Osten entsteht rund um die ehemaligen Telekom-Türme ein neuer Campus für junge und wachsende Technologieunternehmen. Das Projekt bündelt flexible Büros, Wohnraum und Investorennetzwerke und soll ab 2027 Leerstände beheben.",
+      "what_happened": "Der Vermögensverwalter UniCredit Invest Alternatives, früher bekannt als Wealthcap, baut den Bürokomplex rund um die Ten Towers in München-Berg am Laim zum Startup-Campus Growtown um. Das gesamte Areal umfasst mehr als 100.000 Quadratmeter Fläche und schließt neben Teilen der Ten Towers auch die Nachbargebäude Five Rings und Das Leuchtenberg ein. Ab Juni 2027 sollen zunächst rund 25.000 Quadratmeter in den Türmen 9 und 10 bezugsfertig sein, mit Einheiten von 200 bis 12.000 Quadratmetern und Mietlaufzeiten ab sechs Monaten. Im Oktober 2027 folgen rund 3.900 Quadratmeter im Gebäude Das Leuchtenberg, Mitte 2028 weitere 2.800 Quadratmeter in den Five Rings. Neben Büros und Coworking sind Veranstaltungsräume, Gastronomie, ein Hotel sowie Wohnungen für Studierende und Auszubildende geplant. Für die nächsten zwei Jahre organisiert die Agentur This Is Really Happening des Münchners Michi Kern zudem ein Zwischennutzungsprogramm.",
+      "backstory": "Nach dem Auszug der Deutschen Telekom kämpfte das große Büroareal im Münchner Osten mit deutlichem Leerstand. Schon 2022 hatte die damalige Wealthcap unter dem Namen Leuchtenberg Park Pläne für eine Neuausrichtung des Standorts vorgestellt, damals aber noch ohne die klare Ausrichtung auf die Gründerszene. In München sind bezahlbare und flexibel mietbare Flächen für wachsende Teams traditionell knapp, weil klassische Gewerbemietverträge oft über fünf oder zehn Jahre laufen. Mit dem Rebranding zu Growtown reagiert der Eigentümer sowohl auf die eigene Leerstandsproblematik als auch auf die starke Nachfrage aus dem Münchner Ökosystem rund um Hochschulen, Scaleups und Kapitalgeber.",
+      "why_it_matters": "Für Münchens Startup-Szene entsteht damit ein neuer räumlicher Schwerpunkt im Osten der Stadt, der deutlich größer ausfällt als klassische Gründerzentren wie das Werk1 oder einzelne Universitäts-Inkubatoren. Besonders Mietlaufzeiten ab sechs Monaten nehmen jungen Firmen das Risiko langer Verträge, wenn die Teamgröße schnell schwankt. Gleichzeitig profitiert die Stadt davon, dass bestehende Bürohochhäuser einer Großbank-Tochter sinnvoll umgenutzt werden statt leer zu stehen. Ob der Standort tatsächlich zum lebendigen Treffpunkt wird, hängt allerdings davon ab, wie stark sich Investoren, Dienstleister und Gründerteams dauerhaft dort ansiedeln und wie gut die geplante Mischung aus Arbeit, Veranstaltungen und studentischem Wohnen funktioniert.",
+      "takeaway": "Wer in München ein Team aufbaut oder bald aus dem Inkubator herauswächst, sollte ab 2027 neue Optionen im Blick behalten. Kurze Vertragslaufzeiten ab sechs Monaten helfen, Kapital nicht frühzeitig in starre Büromieten zu binden.",
+      "who": {
+        "name": "UniCredit Invest Alternatives (Growtown)",
+        "description": "Der Immobilien- und Vermögensverwalter hieß früher Wealthcap und entwickelt große Gewerbeimmobilien in Deutschland, nun mit Fokus auf Startup- und Scaleup-Flächen.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Scaleup",
+          "explanation": "Ein Startup, das sein Geschäftsmodell bereits bewiesen hat und nun mit größerem Team und Kapital schnell wächst."
+        },
+        {
+          "term": "Asset-Manager",
+          "explanation": "Ein Unternehmen, das Immobilien oder Finanzanlagen für Investoren verwaltet und deren Wert steigern soll."
+        },
+        {
+          "term": "Zwischennutzung",
+          "explanation": "Vorübergehende Nutzung leerstehender Räume für Kultur, Sport oder Projekte, bevor der endgültige Umbau startet."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/growtown-neuer-startup-campus-in-den-muenchner-ten-towers"
+        }
+      ],
+      "deep_dive_prompt": "Vergleiche das neue Münchner Startup-Quartier Growtown mit bestehenden Hubs wie Werk1 und dem Urban Colab im Hinblick auf Mietmodelle und Zielgruppen."
+    }
+  ],
+  "profile": {
+    "name": "Furo",
+    "one_liner": "Münchner Software-Startup für Planung, Betriebsüberwachung und automatisierte Stromvermarktung gewerblicher Batteriespeicher.",
+    "category": "munich_eu",
+    "problem": "Viele Industrie- und Gewerbebetriebe investieren heute in große Batteriespeicher, steuern sie aber kaum systematisch. Laut Mitgründerin Lena Sophia Voß läuft die Planung oft noch in Excel, der Betrieb über getrennte Insellösungen und die Vermarktung am Strommarkt findet häufig gar nicht statt. Dadurch verschenken Betreiber Rendite.",
+    "product": "Furo bündelt drei Arbeitsschritte in einer einzigen Softwareplattform für gewerbliche und industrielle Speicher. Erstens berechnet das Tool vorab die Wirtschaftlichkeit einer Investition, zweitens überwacht es die Anlage im laufenden Live-Betrieb und drittens vermarktet es freie Speicherkapazitäten automatisiert als Flexibilität am Strommarkt.",
+    "customers_and_money": "Furo zählt nach eigenen Angaben bereits über hundert zahlende Kunden, die aktiv die Planungsplattform nutzen, sowie erste Speicherprojekte im Live-Betrieb. Zu den genannten Kunden gehören große Namen wie die Deutsche Bahn, Enpal und Sonnen. Ziel ist, dass alle Kunden den kompletten Software-Stack über Furo abwickeln.",
+    "why_now": "Die drei Gründer lernten sich am Münchner CDTM kennen und arbeiteten anschließend in den USA bei Google, Apple und KI-Startups. Dort erlebten sie, dass Energie und Stromnetzkapazitäten der größte Engpass für Rechenzentren und erneuerbare Energien sind. Batteriespeicher schließen diese Lücke nur mit passender Software.",
+    "open_questions": "Noch offen ist, wie schnell sich bestehende Planungskunden tatsächlich für die Module zum Live-Betrieb und zur Stromvermarktung entscheiden. Zudem bleibt abzuwarten, wie stark sich Furo gegen spezialisierte Energiehändler oder große Speicherhersteller behaupten kann, wenn der Markt weiter wächst.",
+    "id": "p1",
+    "facts": {
+      "hq": "München",
+      "founders": "Lena Sophia Voß (mit zwei weiteren CDTM-Mitgründern)",
+      "business_model": "B2B-Softwareplattform für Planung, Monitoring und Vermarktung von Batteriespeichern"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/news/furo-7-fragen"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "world",
+      "headline": "UN-Sicherheitsrat kritisiert US-Militärschlag gegen Kuba scharf",
+      "text": "Bei einer Dringlichkeitssitzung des UN-Sicherheitsrats standen die USA diplomatisch isoliert da. Vier der fünf ständigen Vetomächte – Russland, China, Frankreich und Großbritannien – verurteilten den US-Angriff auf Havanna oder äußerten scharfe Vorbehalte wegen eines möglichen Völkerrechtsbruchs. US-Botschafter Mike Waltz verteidigte den Schlag als Schutz vor einer militärischen Bedrohung.",
+      "sources": [
+        {
+          "name": "The Guardian World",
+          "url": "https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "economy",
+      "headline": "Cyberangriffe auf asiatische Banken kosten 20 Millionen Dollar",
+      "text": "Vier Cybervorfälle bei Banken in Singapur, Indien, Taiwan und Indonesien führten 2026 zu unbefugten Überweisungen von rund 20 Millionen Dollar. Zuletzt erstattete die malaysische Maybank Kunden in Singapur 175.000 Dollar nach einem Angriff auf ihr Onlinebanking. Experten erwarten für 2027 strengere Überweisungslimits und kürzere Reaktionssperren.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "economy",
+      "headline": "Wirtschaftsweiser Truger hält Steuererhöhungen ab 2028 für kaum vermeidbar",
+      "text": "Der Ökonom Achim Truger vom Sachverständigenrat rechnet nach dem mühsamen Haushaltskompromiss für 2027 mit weiteren Milliardenlücken ab 2028. Kleinteilige Einsparungen reichten nicht aus, weshalb wohl nur höhere Einkommen- oder Mehrwertsteuern schnell genug Geld brächten. Eine höhere Mehrwertsteuer träfe laut Truger jedoch kleinere Einkommen ungerecht stark.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/konjunktur/truger-steuererhoehungen-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "us_tech",
+      "headline": "26 Jahre alter Fehler in Linux-Bibliothek glibc ermöglicht Root-Zugriff",
+      "text": "Sicherheitsforscher haben eine 26 Jahre alte Schwachstelle in glibc aufgedeckt, der zentralen C-Standardbibliothek fast aller Linux-Systeme. Über diesen Fehler können Angreifer ohne Passwort volle Administrator-Rechte auf betroffenen Rechnern erlangen. Für Unternehmen und Server-Betreiber bedeutet das akuten Handlungsbedarf bei Sicherheitsupdates.",
+      "sources": [
+        {
+          "name": "wakefield.co",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+          "discussion_url": "https://news.ycombinator.com/item?id=51109070"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "us_tech",
+      "headline": "Kleines Sprachmodell Marlin-4B schlägt deutlich größere Konkurrenten",
+      "text": "Mit Marlin-4B sorgt auf GitHub ein nur 2,6 Gigabyte großes KI-Sprachmodell für Aufmerksamkeit. Laut Projektangaben schlägt es bei einer Geschwindigkeit von 115 Tokens pro Sekunde deutlich größere Modelle wie Mistral 24B und Gemma 12B. Kompakte Modelle erleichtern den lokalen Betrieb auf günstiger Hardware.",
+      "sources": [
+        {
+          "name": "github.com",
+          "url": "https://github.com/simeronAI/marlin",
+          "discussion_url": "https://news.ycombinator.com/item?id=51105330"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "economy",
+      "headline": "China führt neue Kaufprämien für Elektroautos ein",
+      "text": "Die chinesische Regierung zahlt wieder staatliche Zuschüsse für den Kauf von Elektroautos, diesmal auch ohne Verschrottung eines Altwagens. Käufer von Verbrennern gehen dagegen leer aus. Chinas Autoindustrie hofft nach Jahren harter Preiskämpfe auf eine spürbare Belebung der Nachfrage und stabilere Margen.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/mobilitaet/e-mobilitaet-china-will-mit-kaufpraemien-e-auto-absatz-ankurbeln-a-92e3fb5d-e69d-4430-983b-7898a815795f#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "world",
+      "headline": "China stellt fast fertiggestellte Militär-Landebahn im Südchinesischen Meer vor",
+      "text": "China steht laut einem Bericht vor der Fertigstellung einer rund zwei Meilen langen Militär-Start- und Landebahn auf dem Antelope Reef. Das Bauwerk im umstrittenen Südchinesischen Meer soll 2027 einsatzbereit sein. Experten warnen, Peking könne damit die strategische Wasserstraße stärker kontrollieren und Druck auf Vietnam ausüben.",
+      "sources": [
+        {
+          "name": "The Guardian World",
+          "url": "https://www.theguardian.com/world/2026/dec/30/china-nearing-completion-military-runway-disputed-south-china-sea"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "StagingGuard für KI-Testumgebungen",
+    "problem": "Viele Software- und KI-Teams schützen ihre Produktivserver streng, lassen aber Test- und Staging-Umgebungen mit einfachen Zugangsdaten und kaum überwachten Zugriffen offen. Genau dort liegen oft neue Modellgewichte, Prompts und API-Schlüssel.",
+    "why_now": "Der Weihnachts-Einbruch bei Google Gemini zeigt, dass Angreifer gezielt isolierte Testumgebungen über gestohlene Mitarbeiter-Logins ins Visier nehmen. Gleichzeitig verlangen Aufseher und Unternehmenskunden immer strengere Nachweise für KI-Sicherheit.",
+    "first_test": "Sprich diese Woche mit fünf CTOs oder ML-Engineers aus Münchner Startups und prüfe gegen eine kleine Liste, wie sie Zugänge zu ihren GPU-Testclustern absichern. Biete ein einfaches Audit-Skript für temporäre Zugangsrechte als Pilot an.",
+    "based_on": [
+      "e1",
+      "b4"
+    ]
+  },
+  "radar": [
+    {
+      "title": "yetone/alma",
+      "one_liner": "Open-Source-Steuerung und grafische Oberfläche für KI-Agenten unter macOS, Windows, Linux, iOS und Android.",
+      "url": "https://github.com/yetone/alma",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "zhinea/tinydroid",
+      "one_liner": "Schlanker Android-11-Emulator, der mit 50 MB RAM ohne virtuelle Maschine im Browser und auf Desktops läuft.",
+      "url": "https://github.com/zhinea/tinydroid",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Kanti TTS",
+      "one_liner": "Nur 254 Kilobyte großes Open-Source-Modell für neuronale Sprachsynthese direkt auf der CPU.",
+      "url": "https://kantiai.com/",
+      "via": "Show HN"
+    },
+    {
+      "title": "Trapman",
+      "one_liner": "Dynamisches Honeypot-Labyrinth, das autonome KI-Angriffsagenten in Endlosschleifen beschäftigt und ausbremst.",
+      "url": "https://github.com/colombo-77/trapman",
+      "via": "Show HN"
+    },
+    {
+      "title": "Kalino",
+      "one_liner": "Zehn Megabyte kleine Open-Source-Alternative zum teuren OpenAI-Werkzeug Skydive.",
+      "url": "https://github.com/anycua/kalino",
+      "via": "Show HN"
+    }
+  ],
+  "audio": {
+    "path": "data/audio/2026-12-30.mp3",
+    "duration_sec": 544,
+    "duration_min": 9,
+    "size_mb": 6.23,
+    "voices": [
+      "Lukas",
+      "Maya"
+    ],
+    "engine": "gemini-2.5-flash-preview-tts",
+    "mode": "dialogue",
+    "chapters": [
+      {
+        "title": "Überblick",
+        "start_sec": 0
+      },
+      {
+        "title": "Gemini-Hack",
+        "start_sec": 41
+      },
+      {
+        "title": "Oracle & OpenAI",
+        "start_sec": 146
+      },
+      {
+        "title": "Growtown München",
+        "start_sec": 242
+      },
+      {
+        "title": "Profil: Furo",
+        "start_sec": 321
+      },
+      {
+        "title": "Kurz notiert",
+        "start_sec": 408
+      },
+      {
+        "title": "Idee & Radar",
+        "start_sec": 482
+      }
+    ]
+  }
+}

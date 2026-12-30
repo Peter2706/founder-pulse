@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-29T10:35:09.520222+01:00",
-  "latest_daily": "2026-12-29",
+  "updated_at": "2026-12-30T09:34:57.331538+01:00",
+  "latest_daily": "2026-12-30",
   "latest_weekly": "2026-W52",
   "daily": [
+    {
+      "date": "2026-12-30",
+      "weekday_de": "Mittwoch",
+      "headline": "Angreifer stehlen Gemini-Code bei Google, Oracle finanziert OpenAI-Chips mit 15,7 Milliarden Dollar, und München bekommt einen neuen Startup-Campus.",
+      "reading_time_min": 10,
+      "story_count": 11,
+      "schema": 2,
+      "path": "data/daily/2026-12-30.json"
+    },
     {
       "date": "2026-12-29",
       "weekday_de": "Dienstag",
