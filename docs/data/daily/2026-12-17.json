@@ -279,47 +279,5 @@
       "url": "https://github.com/yazinsai/localgpt",
       "via": "Show HN"
     }
-  ],
-  "audio": {
-    "path": "data/audio/2026-12-17.mp3",
-    "duration_sec": 647,
-    "duration_min": 11,
-    "size_mb": 7.4,
-    "voices": [
-      "Lukas",
-      "Maya"
-    ],
-    "engine": "gemini-2.5-flash-preview-tts",
-    "mode": "dialogue",
-    "chapters": [
-      {
-        "title": "Überblick",
-        "start_sec": 0
-      },
-      {
-        "title": "TikTok-Strafe",
-        "start_sec": 39
-      },
-      {
-        "title": "Google & MCP",
-        "start_sec": 146
-      },
-      {
-        "title": "EU-Indien-Deal",
-        "start_sec": 262
-      },
-      {
-        "title": "Profil: Doctario",
-        "start_sec": 353
-      },
-      {
-        "title": "Kurz notiert",
-        "start_sec": 463
-      },
-      {
-        "title": "Idee & Radar",
-        "start_sec": 572
-      }
-    ]
-  }
+  ]
 }

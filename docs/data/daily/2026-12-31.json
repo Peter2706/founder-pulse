@@ -1,0 +1,354 @@
+{
+  "schema": 2,
+  "date": "2026-12-31",
+  "weekday_de": "Donnerstag",
+  "generated_at": "2026-12-31T09:29:59+01:00",
+  "reading_time_min": 10,
+  "word_count": 1937,
+  "stats": {
+    "sources_ok": 21,
+    "sources_total": 21,
+    "items": 173
+  },
+  "headline_of_day": "SK Hynix kauft für 6,5 Milliarden Euro Chipanlagen bei ASML, während das Münchner Biotech-Startup Tubulis einen Fünf-Milliarden-Exit feiert.",
+  "in_60_seconds": [
+    {
+      "text": "Der südkoreanische Chiphersteller SK Hynix bestellt für 6,53 Milliarden Euro Lithografie-Anlagen beim niederländischen Marktführer ASML, um seine KI-Chipproduktion bis 2028 massiv auszubauen.",
+      "ref": "e1"
+    },
+    {
+      "text": "Der US-Pharmakonzern Gilead übernimmt das Münchner Biotech-Startup Tubulis für bis zu fünf Milliarden US-Dollar – zehn Jahre nach einer ersten kalten E-Mail an der LMU.",
+      "ref": "e2"
+    },
+    {
+      "text": "US-Präsident Donald Trump unterzeichnet ein Gesetz, das chinesische Autos bis mindestens 2042 vom US-Markt ausschließt; Peking protestiert scharf.",
+      "ref": "e3"
+    },
+    {
+      "text": "Der Münchner Fitness-Gastronom Gym Cook rettet sich nach Plattformabhängigkeit und Gründer-Trennung mit einem schlanken Store-in-Store-Modell.",
+      "ref": "p1"
+    },
+    {
+      "text": "Ein US-Bundesrichter weist die Klage von Google, Meta und TikTok gegen Kaliforniens strenges Jugendschutzgesetz für unter 16-Jährige ab.",
+      "ref": "b1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "economy",
+      "kicker": "KI-Chipfertigung",
+      "headline": "SK Hynix bestellt für 6,5 Milliarden Euro Lithografie-Anlagen bei ASML",
+      "gist": "Der südkoreanische Speicherchip-Hersteller SK Hynix kauft für 6,53 Milliarden Euro Fertigungsanlagen beim niederländischen Konzern ASML. Der Großauftrag zeigt, dass Halbleiterproduzenten ihre Kapazitäten für KI-Rechenzentren über Jahre im Voraus gegen lange Lieferzeiten absichern müssen.",
+      "what_happened": "SK Hynix hat am Mittwoch einen Großauftrag über 6,53 Milliarden Euro beim niederländischen Anlagenbauer ASML gemeldet. Die bestellten Systeme zur Chipproduktion sollen über zwei Jahre hinweg bis 2028 geliefert werden, wobei die Bezahlung schrittweise bei Erhalt der Maschinen erfolgt. Nach Einschätzung von Analyst M.S. Song vom Marktforschungsunternehmen Omdia reichen die bestellten DUV-Anlagen aus, um eine monatliche Produktionskapazität von rund 200.000 Siliziumscheiben, sogenannten Wafern, abzudecken. Bereits Anfang des kommenden Jahres plant SK Hynix die Eröffnung einer neuen Fabrik in der Stadt Yongin südlich von Seoul, die gezielt Speicherchips für KI-Rechenzentren herstellen soll. Schon im März hatte der Konzern zudem EUV-Lithografie-Anlagen von ASML im Wert von rund 8,45 Milliarden Euro bestellt, den bis dahin größten Einzelauftrag eines ASML-Kunden.",
+      "backstory": "Moderne Speicher- und Logikchips für künstliche Intelligenz erfordern extrem komplexe Fertigungsschritte, für die es weltweit kaum alternative Maschinenlieferanten neben ASML gibt. Einzelne moderne DUV-Maschinen kosten laut Omdia-Analyst Song in der Regel zweistellige Millionenbeträge, während die noch leistungsfähigeren EUV-Systeme deutlich teurer sind. Weil die Herstellung und Auslieferung solcher Anlagen lange Vorlaufzeiten beansprucht, schließen Chiphersteller ihre Kaufverträge inzwischen Jahre im Voraus ab. Bereits im März hatte SK Hynix mit einem Auftrag über 11,95 Billionen Won, umgerechnet rund 8,45 Milliarden Euro, für EUV-Maschinen ein starkes Signal gesetzt. Die nun folgende DUV-Bestellung ergänzt diese Kapazitätsplanung für den neuen Fabrikstandort in Yongin.",
+      "why_it_matters": "Für die globale Tech-Branche sind solche Anlagenbestellungen ein verlässlicher Frühindikator dafür, wie langfristig die großen Chipkonzerne den Ausbau der KI-Infrastruktur planen. Während Software-Modelle innerhalb von Monaten aktualisiert werden können, braucht der Aufbau neuer Chipfabriken mehrere Jahre und bindet zweistellige Milliardenbeträge. Zudem stärkt die Doppelbestellung von SK Hynix die Schlüsselposition Europas in der weltweiten Halbleiter-Lieferkette: Ohne die Maschinen des niederländischen Konzerns ASML lassen sich die Speicherchips für amerikanische und asiatische KI-Rechenzentren kaum in dieser Größenordnung fertigen.",
+      "takeaway": "Wer Infrastruktur für einen wachsenden Markt baut, sollte Engpässe frühzeitig vertraglich absichern statt erst bei voller Auslastung zu bestellen. Für Tech-Gründer zeigt der Deal zudem, dass die tiefste Wertschöpfung oft bei spezialisierten Zulieferern liegt, die unverzichtbare Werkzeuge für einen gesamten Boom liefern.",
+      "who": {
+        "name": "SK Hynix und ASML",
+        "description": "SK Hynix ist ein südkoreanischer Hersteller von Speicherchips, die unter anderem in Servern für künstliche Intelligenz verbaut werden. ASML aus den Niederlanden ist der weltweit dominierende Hersteller von hochkomplexen Belichtungsmaschinen, die mikroskopisch kleine Schaltkreise auf Siliziumscheiben aufbringen.",
+        "facts": {
+          "hq": "Yongin / Südkorea (Fabrikstandort)",
+          "business_model": "Herstellung und Verkauf von Speicherchips beziehungsweise Halbleiter-Produktionsanlagen"
+        }
+      },
+      "terms": [
+        {
+          "term": "DUV-Lithografie",
+          "explanation": "Ein Belichtungsverfahren mit tiefem Ultraviolettlicht, das winzige Schaltkreisstrukturen präzise auf Siliziumscheiben überträgt."
+        },
+        {
+          "term": "EUV-Lithografie",
+          "explanation": "Ein noch feineres Belichtungsverfahren mit extremem Ultraviolettlicht für besonders dichte und leistungsfähige Computerchips."
+        },
+        {
+          "term": "Wafer",
+          "explanation": "Dünne runde Scheiben aus hochreinem Silizium, auf denen hunderte Mikrochips gleichzeitig gefertigt werden."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/tech/sk-hynix-chiphersteller-bestellt-fuer-6-5-milliarden-euro-chipanlagen-bei-asml-a-a7fc4fda-32d6-4b27-a97b-fd23b6092d9e#ref=rss"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere die Rolle von ASML und SK Hynix in der globalen KI-Speicherchip-Lieferkette bis 2028, insbesondere das Zusammenspiel von DUV- und EUV-Lithografie."
+    },
+    {
+      "id": "e2",
+      "category": "munich_eu",
+      "kicker": "Münchner Biotech-Exit",
+      "headline": "Münchner Biotech-Startup Tubulis gelingt Fünf-Milliarden-Dollar-Exit an Gilead",
+      "gist": "Der US-Pharmakonzern Gilead übernimmt das Münchner Biotech-Startup Tubulis für bis zu fünf Milliarden US-Dollar. Der Deal beweist, dass auch aus deutschen Universitäten heraus globale Milliardenunternehmen entstehen können.",
+      "what_happened": "Der US-Pharmakonzern Gilead übernimmt das Münchner Biotech-Startup Tubulis für eine Summe von bis zu fünf Milliarden US-Dollar. Damit zählt der Verkauf zu den größten Biotech-Exits in der europäischen Geschichte. Wie Munich Startup im Gespräch mit Wegbegleitern berichtet, begann die Geschichte des Unternehmens vor rund zehn Jahren mit einer einzelnen, zurückhaltenden E-Mail: Im Juni 2016 wandte sich Mitgründer Jonas Helma-Smets während seiner Promotion an der Ludwig-Maximilians-Universität München an Philipp Baaske, Mitgründer von NanoTemper und heutiger Vizepräsident Entrepreneurship der LMU. Zusammen mit Mitgründer Dominik Schumacher entwickelte Helma-Smets das Projekt über den LMU Spin-off Service sowie Förderprogramme wie den EXIST-Forschungstransfer und den M4-Award weiter. Erst 2020 verließ Tubulis die Universität als eigenständiges Unternehmen mit einer ersten größeren Finanzierungsrunde über rund zehn Millionen Euro.",
+      "backstory": "Die Entwicklung von Tubulis zeigt den langen Atem hinter DeepTech-Ausgründungen. Bereits 2015 nahmen Helma-Smets und Schumacher Kontakt zum LMU Spin-off Service auf, nachdem Helma-Smets zuvor bei Chromotek gearbeitet hatte. Im Zentrum ihrer Forschung stand ein hartnäckiges Problem bei sogenannten Antikörper-Wirkstoff-Konjugaten: Bei herkömmlichen Methoden verbanden sich Antikörper und Zellgift eher zufällig und instabil, was im Körper zu starken Nebenwirkungen führte. Die Münchner Forscher fanden einen Weg, diese Verbindungen sehr gezielt und stabil herzustellen. Bis zur Ausgründung 2020 dauerte es Jahre voller Laborvalidierung, Businesspläne und aufwendiger Förderanträge, begleitet von Zweifeln Außenstehender.",
+      "why_it_matters": "Für das Münchner und europäische Startup-Ökosystem setzt die Übernahme durch Gilead ein starkes Zeichen. Laut LMU-Startup-Manager Michael Blind galt lange die Annahme, dass solche Milliarden-Exits im Biotech-Bereich fast nur in den USA möglich seien. Der Erfolg von Tubulis zeigt, dass öffentliche Forschungsförderung wie EXIST und universitätsnahe Gründungszentren den Grundstein für international wettbewerbsfähige Unternehmen legen können. Gleichzeitig macht der Fall deutlich, dass wissenschaftliche Durchbrüche in der Medizin oft fünf bis zehn Jahre Vorlauf brauchen, bevor sie kommerziell reif für große Pharmapartner sind.",
+      "takeaway": "Wer an der Uni forscht, sollte den direkten Kontakt zu erfahrenen Gründern und Spin-off-Services nicht scheuen: Eine höfliche E-Mail kann Türen öffnen, wenn man bereit ist, ein konkretes technisches Problem über Jahre konsequent durchzuarbeiten.",
+      "who": {
+        "name": "Tubulis",
+        "description": "Tubulis ist ein Münchner Biotechnologie-Startup, das aus der LMU hervorging und eine Technologie entwickelt hat, um Antikörper und medizinische Wirkstoffe gezielt und stabil miteinander zu verbinden.",
+        "facts": {
+          "founded": "2020 (Ausgründung aus der LMU nach Start der Idee 2015)",
+          "hq": "München",
+          "founders": "Jonas Helma-Smets und Dominik Schumacher",
+          "funding": "Rund 10 Millionen Euro in der ersten größeren Runde 2020 (plus EXIST- und M4-Förderung)",
+          "business_model": "Entwicklung von Technologien für Antikörper-Wirkstoff-Konjugate in der Krebsmedizin"
+        }
+      },
+      "terms": [
+        {
+          "term": "Antikörper-Wirkstoff-Konjugate",
+          "explanation": "Medikamente, die einen zielsuchenden Antikörper fest mit einem hochwirksamen Zellgift koppeln, um etwa Tumorzellen gezielt anzugreifen."
+        },
+        {
+          "term": "EXIST-Forschungstransfer",
+          "explanation": "Ein deutsches Förderprogramm des Bundes, das Forschende an Hochschulen finanziell bei der Ausgründung technologischer Ideen unterstützt."
+        },
+        {
+          "term": "Spin-off",
+          "explanation": "Ein neu gegründetes Unternehmen, das aus einer Universität oder einem bestehenden Konzern ausgegliedert wird."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Munich Startup",
+          "url": "https://www.munich-startup.de/news/die-tubulis-story-hinter-dem-5-milliarden-exit"
+        }
+      ],
+      "deep_dive_prompt": "Recherchiere die technologischen Details der ADC-Plattform von Tubulis, die Finanzierungsrunden seit 2020 und die Struktur des Gilead-Deals."
+    },
+    {
+      "id": "e3",
+      "category": "world",
+      "kicker": "Handelspolitik",
+      "headline": "USA verbieten chinesische Autos per Gesetz bis mindestens 2042",
+      "gist": "US-Präsident Donald Trump hat ein Gesetz unterzeichnet, das Einfuhr, Herstellung und Verkauf chinesischer Autos in den USA bis mindestens 2042 untersagt. Peking protestiert scharf und spricht von einer Politisierung des Handels.",
+      "what_happened": "US-Präsident Donald Trump hat am Mittwoch den sogenannten Connected Vehicle Security Act unterzeichnet, nachdem der Kongress das Gesetz bereits am 17. Dezember mit Stimmen von Republikanern und Demokraten verabschiedet hatte. Wie das Weiße Haus mitteilte, verbietet das Gesetz die Einfuhr, die Herstellung und den Verkauf chinesischer Kraftfahrzeuge sowie zugehöriger Fahrzeugtechnik in den USA bis mindestens ins Jahr 2042. Das US-Handelsministerium erhält zudem die Befugnis, das Verbot unbefristet zu verlängern. Bestehende Beschränkungen für schwere Lkw und Busse aus China werden bis 2032 ausgeweitet; ähnliche Regeln gelten laut dem Gesetz auch für Fahrzeuge aus Nordkorea, dem Iran und Russland. Am selben Tag verhängte Trump zusätzlich per Verordnung Zölle von 15 Prozent auf raffiniertes Kupfer ab Januar 2027, die ein Jahr später auf 30 Prozent steigen sollen.",
+      "backstory": "Obwohl hohe Zölle und strenge Einfuhrhürden chinesische Pkw faktisch bereits weitgehend vom US-Markt ferngehalten haben, wollten US-Abgeordnete den Ausschluss dauerhaft gesetzlich festschreiben. In Washington herrscht die Sorge, dass moderne, vernetzte Autos sensible Daten amerikanischer Fahrer nach China übermitteln oder sicherheitskritisch beeinflusst werden könnten. Zugleich soll das Gesetz Arbeitsplätze in der heimischen Autoindustrie schützen. Das neue Autoverbot trifft auf eine ohnehin angespannte Lage zwischen den beiden größten Volkswirtschaften: Erst kürzlich hatte ein weiteres US-Gesetz zu Exportbeschränkungen für KI-Chips für Streit gesorgt, das Trump ohne Unterschrift und ohne Veto passieren lässt.",
+      "why_it_matters": "Der Schritt gilt als einer der tiefgreifendsten Eingriffe Washingtons in die Automobilindustrie seit Jahrzehnten und verfestigt die technologische Entkopplung zwischen den USA und China. Für globale Autobauer und Zulieferer wird es noch schwieriger, einheitliche Fahrzeugsoftware und vernetzte Elektronik weltweit einzusetzen, wenn Herkunftsländer gesetzlich ausgeschlossen werden. Gleichzeitig drohen Vergeltungsmaßnahmen aus Peking, was auch europäische Hersteller mit Werken in beiden Märkten unter Druck setzt. Dass neben Autos auch Rohstoffe wie Kupfer mit steigenden Zöllen belegt werden, verteuert zudem die Elektrifizierung und den Bau von Rechenzentren.",
+      "takeaway": "Hardware- und Mobilitäts-Startups müssen Lieferketten und Software-Herkunft von Beginn an geopolitisch sauber trennen. Wer vernetzte Produkte baut, braucht klare Nachweise darüber, wo Komponenten und Datenverarbeitung sitzen, um nicht in Export- oder Marktverbote zu geraten.",
+      "who": {
+        "name": "US-Regierung und chinesisches Außenministerium",
+        "description": "Die US-Regierung unter Präsident Donald Trump nutzt Sicherheitsgesetze und Zölle, um den heimischen Markt vor chinesischer Konkurrenz abzuschotten. Das chinesische Außenministerium vertritt die außenpolitischen und handelspolitischen Positionen Pekings.",
+        "facts": {
+          "hq": "Washington, D.C. / Peking"
+        }
+      },
+      "terms": [
+        {
+          "term": "Vernetzte Fahrzeuge",
+          "explanation": "Autos mit ständiger Internetverbindung, Kameras, Sensoren und Software-Updates aus der Ferne, die kontinuierlich Fahr- und Nutzerdaten verarbeiten."
+        },
+        {
+          "term": "Protektionismus",
+          "explanation": "Eine Wirtschaftspolitik, die heimische Unternehmen durch Zölle, Verbote oder Sonderregeln vor ausländischer Konkurrenz abschirmt."
+        }
+      ],
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/deutschland/handelsstreit-china-protestiert-gegen-neues-us-autogesetz/100281238.html"
+        }
+      ],
+      "deep_dive_prompt": "Untersuche die genauen Bestimmungen des Connected Vehicle Security Act 2026 und welche Folgen das US-Verbot chinesischer Fahrzeugsoftware für europäische Autobauer hat.",
+      "counterpoint": "Die Sprecherin des chinesischen Außenministeriums, Mao Ning, wies die Sicherheitsbedenken am Donnerstag zurück: Die USA überdehnten den Begriff der nationalen Sicherheit, verstießen gegen Regeln der Marktwirtschaft und schadeten letztlich ihren eigenen Verbrauchern sowie weltweiten Lieferketten."
+    }
+  ],
+  "profile": {
+    "name": "Gym Cook",
+    "one_liner": "Münchner Fitness-Gastronomie-Konzept, das nach Krisen und Gründer-Trennung auf schlanke Store-in-Store-Partnermodelle setzt.",
+    "category": "munich_eu",
+    "problem": "Viele Berufstätige wollen sich im Arbeitsalltag bewusst und fitnesstauglich ernähren, finden in der klassischen Gastronomie aber oft nur schwer schnelle und gesunde Gerichte. Gleichzeitig ist der Aufbau eigener Restaurants kapitalintensiv, operativ komplex und durch langfristige Mietverträge sowie Plattformgebühren von Lieferdiensten extrem riskant.",
+    "product": "Gym Cook verbindet Fitnessernährung mit Gastronomie und bereitet gesunde Mahlzeiten für den Alltag zu. Nach den eigenen Restaurant-Erfahrungen konzentriert sich das Unternehmen heute nicht mehr auf teure eigene Standorte, sondern auf sogenannte Store-in-Store-Konzepte, bei denen bestehende Küchen und Standorte mitgenutzt werden.",
+    "customers_and_money": "Während ursprünglich vor allem Fitnessstudio-Besucher als Zielgruppe gedacht waren, kamen in der Praxis vor allem Büroangestellte. In der Pandemie boomte das Liefergeschäft, sodass eine einzelne Filiale in der Spitze rund zwei Millionen Euro Umsatz erzielte. Heute verdient Gym Cook über schlanke Partnerbetriebe Geld und teilt sich Fixkosten sowie Infrastruktur mit bestehenden Gastronomen, statt hohe Plattformgebühren für Sichtbarkeit zu zahlen.",
+    "why_now": "Nach dem Corona-Lieferboom verschärften Plattformen wie Lieferando ihre Regeln, sodass Restaurants für gute Platzierungen viel Geld bezahlen mussten und organische Bewertungen an Wert verloren. Diese Abhängigkeit zwang Gym Cook zum radikalen Umbau hin zu einem weniger kapitalintensiven Modell mit Fokus auf Profitabilität statt Umsatzwachstum.",
+    "open_questions": "Wie stark sich das Store-in-Store-Modell ohne eigene Flagship-Standorte skalieren lässt und wie viele aktive Partnerküchen aktuell betrieben werden, nennt der Bericht nicht. Auch bleibt offen, wie gut sich eine reine Partnermarke langfristig gegen lokale Konkurrenten abhebt.",
+    "id": "p1",
+    "facts": {
+      "founded": "2015",
+      "hq": "München",
+      "founders": "Jan Höppner und ein nicht namentlich genannter Co-Founder",
+      "business_model": "Store-in-Store-Kooperationen mit bestehenden Gastronomiebetrieben für gesunde Alltagsküche"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/podcasts/pitch-and-people-gym-cook"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "us_tech",
+      "headline": "US-Richter bestätigt kalifornisches Gesetz gegen suchtfördernde Social-Media-Feeds",
+      "text": "Ein US-Bundesrichter in San Jose hat den Eilantrag von Google, Meta und TikTok gegen ein neues kalifornisches Jugendschutzgesetz abgewiesen. Das Gesetz verbietet ab Freitag suchtfördernde Funktionen wie Autoplay und personalisierte Feeds für unter 16-Jährige, weil diese laut Gericht keine geschützte Meinungsäußerung darstellen; Google kündigte Berufung an.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/31/judge-rejects-google-meta-tiktok-bid-to-block-california-youth-social-media-law.html"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "economy",
+      "headline": "Dax beendet Börsenjahr 2026 mit 8,5 Prozent Plus",
+      "text": "Der deutsche Leitindex Dax hat das Handelsjahr 2026 nach acht Gewinntagen in Folge bei 26.585 Punkten und einem Jahresplus von 8,5 Prozent abgeschlossen. Größter Gewinner im Index war der Pharma- und Agrarkonzern Bayer, größter Verlierer der Rüstungskonzern Rheinmetall, während der EuroStoxx 50 rund neun Prozent zulegte.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/finanzen/boerse/boerse-dax-steigt-am-letzten-handelstag-des-boersenjahres-bayer-basf-und-brenntag-gefragt-oelpreise-fallen-a-9a593909-88d4-4363-82e8-b40ec05c0a70#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "economy",
+      "headline": "USA führen 15 Prozent Zoll auf raffiniertes Kupfer ein",
+      "text": "US-Präsident Donald Trump hat per Verfügung einen Einfuhrzoll von 15 Prozent auf raffiniertes Kupfer ab dem 1. Januar 2027 verhängt, der ein Jahr später auf 30 Prozent steigen soll. An der Metallbörse in London sprangen die Kupferpreise nach der Ankündigung um bis zu neun Prozent nach oben.",
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/international/zoelle-trump-verhaengt-zoelle-auf-kupfer-preise-schnellen-hoch/100281231.html"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "economy",
+      "headline": "Krypto-Diebstähle verdreifachen sich 2026 auf rund zehn Milliarden Dollar",
+      "text": "Cyberangriffe auf Kryptowährungen haben 2026 Rekordschäden verursacht: Laut dem Analysehaus Chainalysis wurden über zehn Milliarden Dollar gestohlen, nach 4,34 Milliarden Dollar im Vorjahr. Neben Börsenhacks traf es vermehrt private Wallets, während der Bitcoin-Kurs im Jahresverlauf um 42 Prozent auf rund 51.010 Dollar fiel.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "munich_eu",
+      "headline": "Kölner Startup-Szene gründet mehr bei weniger Risikokapital",
+      "text": "In Köln entstanden im ersten Halbjahr 2026 mit 76 neuen Startups deutlich mehr Firmen als im Vorjahreszeitraum, während das Investitionsvolumen auf 47,3 Millionen Euro sank. Gefragt waren vor allem KI- und Robotik-Teams wie das LegalTech Jupus mit 13 Millionen Euro und der Gewächshaus-Robotik-Anbieter eternal.ag mit acht Millionen Euro.",
+      "sources": [
+        {
+          "name": "Deutsche Startups",
+          "url": "https://www.deutsche-startups.de/2026/12/29/11-koelner-startups-die-zuletzt-bei-vcs-punkten-konnten/"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "world",
+      "headline": "Neujahrs-Waffenruhe zwischen Russland und der Ukraine hält zunächst",
+      "text": "Nach schweren Angriffen auf beiden Seiten hält eine am Mittwochabend begonnene 48-stündige Waffenruhe zwischen Russland und der Ukraine nach Berichten aus Kiew vorerst. Zugleich läuft in Belarus ein größerer Gefangenenaustausch über insgesamt 1.400 Personen, während US-Präsident Trump und Russlands Präsident Putin über weitere Gespräche im Januar telefonierten.",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "world",
+      "headline": "Sri Lanka erlaubt als erstes Land Touristenflüge in autonomen Lufttaxis",
+      "text": "Der chinesische Flugtaxi-Entwickler Ehang hat von Sri Lankas Luftfahrtbehörde die erste Betriebserlaubnis außerhalb Chinas erhalten. Bis Ende Juni sollen rund sechs elektrisch angetriebene, unbemannte Fluggeräte in der Tourismusregion Sigiriya starten, nachdem im vergangenen Monat ein Testflug ohne Pilot mit Regierungsvertretern stattfand.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "Plattform-unabhängiges Mittags-Abo für lokale Büroteams",
+    "problem": "Viele junge Gastro- und Food-Marken verlieren ihre Marge an Lieferplattformen und deren bezahlte Sichtbarkeits-Rankings, obwohl ihre treuesten Kunden Büroangestellte aus der direkten Nachbarschaft sind.",
+    "why_now": "Der Fall Gym Cook zeigt, wie gefährlich die Abhängigkeit von einzelnen Liefer-Apps ist, während bestehende Küchen im Store-in-Store-Modell freie Kapazitäten über direkte Firmenkunden profitabel auslasten wollen.",
+    "first_test": "Sprich diese Woche zehn Münchner Büroteams und drei lokale Küchen an, organisiere ein festes Mittagsmenü per einfachem Bestelllink ohne Liefer-App und miss die Wiederkaufrate nach zwei Wochen.",
+    "based_on": [
+      "p1",
+      "e2"
+    ]
+  },
+  "radar": [
+    {
+      "title": "zhinea/tinydroid",
+      "one_liner": "Ein in Rust geschriebener Android-11-Emulator, der ohne virtuelle Maschine mit nur 50 MB RAM auf Windows, Linux und im Browser läuft.",
+      "url": "https://github.com/zhinea/tinydroid",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "context-dot-dev/blood-browser",
+      "one_liner": "Ein kompakter Headless-Browser in einer einzigen Datei mit Unterstützung für HTML, Markdown, Screenshots sowie Playwright, Puppeteer und MCP.",
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "andrew-babo/gflow4ai",
+      "one_liner": "Ein kostenloses Open-Source-Studio für Windows, über das KI-Agenten wie Claude oder Cursor per MCP Bilder und Videos generieren.",
+      "url": "https://github.com/andrew-babo/gflow4ai",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Strict",
+      "one_liner": "Ein Peer-to-Peer-Werkzeug für schnelle Mac-Bildschirmfreigabe über Tailscale als Alternative zu Apples eigener Lösung.",
+      "url": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
+      "via": "Show HN"
+    },
+    {
+      "title": "Unsloth Creative Studio",
+      "one_liner": "Ein Werkzeug zur lokalen Erstellung von Bildern, Videos und Audio mit KI-Modellen direkt auf dem eigenen Rechner.",
+      "url": "https://www.producthunt.com/products/unsloth",
+      "via": "Product Hunt"
+    }
+  ],
+  "audio": {
+    "path": "data/audio/2026-12-31.mp3",
+    "duration_sec": 656,
+    "duration_min": 11,
+    "size_mb": 7.51,
+    "voices": [
+      "Lukas",
+      "Maya"
+    ],
+    "engine": "gemini-2.5-flash-preview-tts",
+    "mode": "dialogue",
+    "chapters": [
+      {
+        "title": "Überblick",
+        "start_sec": 0
+      },
+      {
+        "title": "KI-Chipanlagen",
+        "start_sec": 40
+      },
+      {
+        "title": "Tubulis-Exit",
+        "start_sec": 165
+      },
+      {
+        "title": "US-Autoverbot",
+        "start_sec": 290
+      },
+      {
+        "title": "Profil: Gym Cook",
+        "start_sec": 385
+      },
+      {
+        "title": "Kurz notiert",
+        "start_sec": 470
+      },
+      {
+        "title": "Idee & Radar",
+        "start_sec": 588
+      }
+    ]
+  }
+}
