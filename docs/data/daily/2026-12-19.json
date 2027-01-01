@@ -297,47 +297,5 @@
       "url": "https://femto.style",
       "via": "Show HN"
     }
-  ],
-  "audio": {
-    "path": "data/audio/2026-12-19.mp3",
-    "duration_sec": 672,
-    "duration_min": 11,
-    "size_mb": 7.69,
-    "voices": [
-      "Lukas",
-      "Maya"
-    ],
-    "engine": "gemini-2.5-flash-preview-tts",
-    "mode": "dialogue",
-    "chapters": [
-      {
-        "title": "Überblick",
-        "start_sec": 0
-      },
-      {
-        "title": "Anthropic 2 Billionen",
-        "start_sec": 52
-      },
-      {
-        "title": "Enmacc 75 Mio",
-        "start_sec": 159
-      },
-      {
-        "title": "Nvidia-Skandal",
-        "start_sec": 275
-      },
-      {
-        "title": "Profil: iSee",
-        "start_sec": 372
-      },
-      {
-        "title": "Kurz notiert",
-        "start_sec": 477
-      },
-      {
-        "title": "Idee & Radar",
-        "start_sec": 595
-      }
-    ]
-  }
+  ]
 }
