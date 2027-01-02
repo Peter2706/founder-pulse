@@ -300,47 +300,5 @@
       "url": "https://github.com/ktataa/patchbay",
       "via": "Show HN"
     }
-  ],
-  "audio": {
-    "path": "data/audio/2026-12-20.mp3",
-    "duration_sec": 544,
-    "duration_min": 9,
-    "size_mb": 6.23,
-    "voices": [
-      "Lukas",
-      "Maya"
-    ],
-    "engine": "gemini-2.5-flash-preview-tts",
-    "mode": "dialogue",
-    "chapters": [
-      {
-        "title": "Überblick",
-        "start_sec": 0
-      },
-      {
-        "title": "Agenten-Sicherheit",
-        "start_sec": 59
-      },
-      {
-        "title": "München Life-Science",
-        "start_sec": 148
-      },
-      {
-        "title": "Atomkraft für KI",
-        "start_sec": 236
-      },
-      {
-        "title": "Profil: Peak Quantum",
-        "start_sec": 321
-      },
-      {
-        "title": "Kurz notiert",
-        "start_sec": 391
-      },
-      {
-        "title": "Idee & Radar",
-        "start_sec": 484
-      }
-    ]
-  }
+  ]
 }

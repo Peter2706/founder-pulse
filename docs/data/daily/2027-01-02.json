@@ -1,0 +1,326 @@
+{
+  "schema": 2,
+  "date": "2027-01-02",
+  "weekday_de": "Samstag",
+  "generated_at": "2027-01-02T11:33:56+01:00",
+  "reading_time_min": 9,
+  "word_count": 1727,
+  "stats": {
+    "sources_ok": 21,
+    "sources_total": 21,
+    "items": 162
+  },
+  "headline_of_day": "USA und Israel greifen Iran erneut an, während Washington strengere KI-Chip-Regeln gegen China in Kraft setzt.",
+  "in_60_seconds": [
+    {
+      "text": "Die USA und Israel haben wieder massive Luftangriffe gegen den Iran gestartet, Teheran antwortet mit Raketen in der gesamten Region.",
+      "ref": "e1"
+    },
+    {
+      "text": "Ein neues US-Gesetz zur Begrenzung von KI-Chip-Exporten nach China ist ohne Unterschrift von Präsident Donald Trump in Kraft getreten.",
+      "ref": "e2"
+    },
+    {
+      "text": "Griechenland führt als erstes EU-Land ein Social-Media-Verbot für Kinder und Jugendliche unter 15 Jahren mit technischer Altersprüfung ein.",
+      "ref": "e3"
+    },
+    {
+      "text": "Das Münchner Startup Kertos automatisiert mit Software und KI Sicherheitszertifizierungen wie ISO 27001, NIS2 und den EU AI Act.",
+      "ref": "p1"
+    }
+  ],
+  "explainers": [
+    {
+      "id": "e1",
+      "category": "world",
+      "kicker": "Nahost-Konflikt",
+      "headline": "USA und Israel starten neue Angriffswelle gegen den Iran",
+      "gist": "Die USA und Israel haben am Freitagabend erneut massive Luft-, Raketen- und Drohnenangriffe gegen den Iran gestartet, woraufhin Teheran Vergeltungsschläge in mehreren Golfstaaten ausführte. Die Eskalation gefährdet zentrale Schifffahrtsrouten für Öl und zwingt Fluggesellschaften im Nahen Osten zu weitreichenden Ausfällen.",
+      "what_happened": "Am Freitagabend ab etwa 22:15 Uhr GMT begannen die USA und Israel eine neue Serie schwerer Angriffe auf Ziele im Iran, darunter Teheran, Maschhad, Isfahan und die Atomanlage Fordow. Nach Angaben des US-Zentralkommandos Centcom setzte das US-Militär dabei auf der Insel Farsi eine nichtnukleare Großbombe vom Typ GBU-43, bekannt als MOAB, ein. Das israelische Militär erklärte, über 200 Flugzeuge hätten Raketenabschussbasen, Luftabwehrsysteme und Kommandeure ins Visier genommen. Iranische Staatsmedien meldeten Tote und Verletzte in mehreren Städten sowie den Tod von Sicherheitsberater Saeed Jalili und Ali Bagheri Kani. Als Reaktion feuerte der Iran Raketen und Drohnen auf Ziele in Israel sowie in den Vereinigten Arabischen Emiraten, Saudi-Arabien, Jordanien, Katar, Bahrain, Kuwait und Oman.",
+      "backstory": "Der offene Krieg zwischen den USA, Israel und dem Iran hatte bereits im Februar 2026 begonnen, als bei einem ersten gemeinsamen Angriff der damalige iranische Religionsführer Ajatollah Ali Khamenei getötet wurde. In den Monaten danach scheiterten diplomatische Bemühungen, während der Iran seine Angriffe auf Öltanker im Persischen Golf und in der Straße von Hormus deutlich ausweitete. Laut Berichten gab es im Dezember 2026 so viele Angriffe auf Handelsschiffe im Nahen Osten wie in keinem anderen Monat des Konflikts zuvor. Präsident Donald Trump ordnete die neuen Schläge weniger als 48 Stunden vor der Übernahme der Kongressmehrheit durch die Demokraten an.",
+      "why_it_matters": "Die Region rund um die Straße von Hormus zählt zu den wichtigsten Knotenpunkten für den weltweiten Öltransport und den internationalen Flugverkehr. Bereits am Samstagmorgen mussten Drehkreuze wie Dubai und Abu Dhabi den Betrieb zeitweise einschränken, während Fluglinien wie Saudia und Royal Jordanian Verbindungen strichen. US-Präsident Trump drohte dem Iran zudem mit der Zerstörung seiner Infrastruktur, sollte Teheran regionale Energieanlagen angreifen. Gleichzeitig kündigte der designierte demokratische Sprecher des US-Repräsentantenhauses, Hakeem Jeffries, ein verbindliches Gesetz zur Beendigung des Einsatzes an, was einen innenpolitischen Machtkampf in Washington auslöst.",
+      "takeaway": "Geopolitische Konflikte an wichtigen Handelsrouten wirken sich sofort auf Energiepreise, Lieferketten und Reisewege aus. Wer ein Unternehmen mit globalen Lieferanten oder Kunden im Nahen Osten aufbaut, sollte geopolitische Ausfallrisiken früh in Verträgen und Logistikplänen berücksichtigen.",
+      "who": {
+        "name": "US-Zentralkommandos Centcom und Israelische Streitkräfte (IDF)",
+        "description": "Centcom ist das Regionalkommando des US-Militärs für den Nahen Osten und steuert dort gemeinsam mit den israelischen Streitkräften IDF die Kampfeinsätze gegen den Iran.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Straße von Hormus",
+          "explanation": "Eine schmale Meerenge zwischen dem Iran und der Arabischen Halbinsel, durch die ein großer Teil des weltweiten Ölhandels per Schiff transportiert wird."
+        },
+        {
+          "term": "MOAB (GBU-43)",
+          "explanation": "Eine rund 9,8 Tonnen schwere, GPS-gesteuerte US-Bombe, die als eine der stärksten nichtnuklearen Waffen im Arsenal der USA gilt."
+        }
+      ],
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html"
+        },
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "deep_dive_prompt": "Analysiere die Auswirkungen einer möglichen Blockade der Straße von Hormus auf globale Lieferketten, Luftfracht und Energiepreise für europäische Industrieunternehmen."
+    },
+    {
+      "id": "e2",
+      "category": "economy",
+      "kicker": "Handelsstreit",
+      "headline": "Strengeres US-Gesetz für KI-Chip-Exporte nach China tritt in Kraft",
+      "gist": "Ein vom US-Kongress beschlossenes Gesetz zur Verschärfung der Exportkontrollen für KI-Chips nach China ist ohne Unterschrift von Präsident Donald Trump in Kraft getreten. Damit droht nach einer kurzen Entspannung ein neuer Handelskonflikt zwischen Washington und Peking.",
+      "what_happened": "In der Nacht zum Samstag lief die Frist ab, innerhalb derer US-Präsident Donald Trump sein Veto gegen das neue Chip-Exportgesetz hätte einlegen können. Da er das Gesetz weder unterschrieb noch blockierte, trat es automatisch in Kraft, wie der demokratische Senatsfraktionschef Chuck Schumer mitteilte. Der US-Kongress hatte das Paket bereits im Dezember ohne Gegenstimme verabschiedet. Künftig will Washington verhindern, dass besonders leistungsstarke KI-Chips von Herstellern wie Nvidia nach China gelangen. Zudem muss die US-Regierung zuständige Kongressausschüsse mindestens 15 Tage vor einer Exportgenehmigung informieren. Bis alle Regeln, etwa für Anlagen zur Chipproduktion, greifen, können jedoch noch Monate vergehen.",
+      "backstory": "Erst wenige Tage vor dem Inkrafttreten hatten die USA und China vereinbart, ihr Abkommen zur Entschärfung des Zollstreits um sechs Monate bis zum 10. Juli 2027 zu verlängern. Präsident Trump hatte an Heiligabend zunächst angekündigt, das Gesetz zu unterzeichnen, sich dann aber öffentlich gegen das Gesetz gewandt und es auf Truth Social als feindselig bezeichnet. Hintergrund der Gesetzesinitiative waren Sorgen beider US-Parteien, dass leistungsstarke Chips von Nvidia trotz bestehender Kontrollen weiterhin nach China gelangt waren. Senatoren hatten Konzernchef Jensen Huang dazu direkt befragt.",
+      "why_it_matters": "Das Gesetz verschärft den technologischen Wettbewerb zwischen den USA und China und belastet zugleich europäische Zulieferer. Peking warnte vor Chaos in den weltweiten Lieferketten und drohte mit entschlossenen Gegenmaßnahmen, nachdem es bereits am Neujahrstag Vergeltung für das US-Verbot chinesischer Autos angekündigt hatte. Auch der niederländische Chipmaschinen-Bauer ASML kritisierte die Pläne, weil US-Verbündete den Export von Produktionsanlagen einschränken sollen und selbst die Wartung bestehender Maschinen in China schwieriger werden könnte.",
+      "takeaway": "Hardware- und KI-Startups hängen stark von politisch regulierten Lieferketten für Rechenleistung und Halbleiter ab. Wer auf spezialisierte Chips oder internationale Produktionspartner setzt, muss Exportkontrollen als festes Geschäftsrisiko einkalkulieren.",
+      "who": {
+        "name": "US-Kongress und Nvidia",
+        "description": "Der US-Kongress hat die Exportregeln beschlossen, die vor allem Hersteller hochspezialisierter KI-Prozessoren wie den US-Konzern Nvidia sowie europäische Chipausrüster wie ASML treffen.",
+        "facts": {}
+      },
+      "terms": [
+        {
+          "term": "Exportkontrollen",
+          "explanation": "Staatliche Vorschriften, die festlegen, welche Hochtechnologie oder Waren nicht oder nur mit Sondergenehmigung in bestimmte Länder geliefert werden dürfen."
+        },
+        {
+          "term": "Veto-Frist",
+          "explanation": "Der Zeitraum, in dem ein US-Präsident ein vom Kongress beschlossenes Gesetz ablehnen kann, bevor es auch ohne seine Unterschrift gültig wird."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/international/handelsstreit-us-chipgesetz-gegen-china-tritt-in-kraft/100281489.html"
+        }
+      ],
+      "deep_dive_prompt": "Erkläre, wie die US-Exportkontrollen für Halbleiter und Lithografie-Anlagen von ASML die europäische Chipindustrie und KI-Rechenzentren beeinflussen."
+    },
+    {
+      "id": "e3",
+      "category": "munich_eu",
+      "kicker": "Plattform-Regulierung",
+      "headline": "Griechenland führt als erstes EU-Land ein Social-Media-Verbot unter 15 ein",
+      "gist": "Griechenland verbietet Kindern und Jugendlichen unter 15 Jahren als erster EU-Mitgliedstaat die Nutzung sozialer Medien wie Instagram und Tiktok. Tech-Konzerne müssen das Alter technisch prüfen und riskieren sonst empfindliche Geldstrafen über den Digital Services Act.",
+      "what_happened": "Zum Jahresbeginn ist in Griechenland ein Gesetz in Kraft getreten, das jungen Menschen unter 15 Jahren den Zugang zu Plattformen wie Instagram, Tiktok und Facebook untersagt. Laut Berichten reicht eine bloße Eingabe des Geburtsdatums nicht mehr aus, sondern die Betreiber müssen das Alter technisch verifizieren. Außerdem müssen die Konzerne alle 15 Tage melden, wie viele Kinderkonten sie gelöscht haben. Für Kinder und Eltern sind keine Strafen vorgesehen, wohl aber für die Plattformen. Die griechische Telekommunikationsaufsicht richtet zudem ein Onlineportal ein, auf dem Bürger aktive Kinderkonten melden können.",
+      "backstory": "Griechenland orientiert sich an Australien, das rund ein Jahr zuvor weltweit als erstes Land eine Altersgrenze ab 16 Jahren für zehn Dienste wie Instagram, Tiktok, Snapchat und Youtube eingeführt hatte. Da viele große US-Plattformen ihre europäischen Sitze in Irland haben, ist die Durchsetzung nationaler Regeln eigentlich schwierig. Athen stützt sich deshalb auf das EU-Plattformgesetz Digital Services Act, das Bußgelder von bis zu sechs Prozent des weltweiten Jahresumsatzes erlaubt. Auch in Deutschland befürworten laut einer Yougov-Umfrage 74 Prozent der Befragten eine Altersgrenze, und das Bundeskabinett beschloss im Oktober Eckpunkte für eine Übergangsregelung unter 13 Jahren.",
+      "why_it_matters": "Der griechische Alleingang setzt einen Präzedenzfall für ganz Europa und zwingt soziale Netzwerke zu funktionierenden Altersprüfungen. Wenn weitere Länder wie Deutschland nachziehen, müssen Plattformen ihre Registrierungsprozesse und Werbemodelle für junge Zielgruppen grundlegend umbauen. Gleichzeitig entsteht Druck auf die Europäische Union, eine einheitliche Lösung zu finden, statt einen Flickenteppich nationaler Altersgrenzen entstehen zu lassen.",
+      "takeaway": "Für Gründer von Consumer-Apps und Community-Plattformen in Europa wird technische Altersverifikation vom Randthema zur Pflichtaufgabe. Wer früh datensparsame und rechtssichere Identitätsprüfungen einbaut, vermeidet später teure Umbauten und hohe Bußgelder.",
+      "who": {
+        "name": "Griechische Regierung unter Kyriakos Mitsotakis",
+        "description": "Ministerpräsident Kyriakos Mitsotakis treibt mit der Kampagne Gen-Free Greece die erste nationale Altersgrenze für soziale Netzwerke innerhalb der Europäischen Union voran.",
+        "facts": {
+          "hq": "Athen, Griechenland"
+        }
+      },
+      "terms": [
+        {
+          "term": "Digital Services Act",
+          "explanation": "Das zentrale EU-Gesetz zur Regulierung großer Online-Plattformen, das unter anderem Jugendschutzpflichten und hohe Bußgelder bei Verstößen festlegt."
+        },
+        {
+          "term": "Technische Altersprüfung",
+          "explanation": "Ein Verfahren, bei dem das Alter von Nutzern nicht nur abgefragt, sondern technisch etwa über Ausweisdokumente oder andere Nachweise verifiziert wird."
+        }
+      ],
+      "sources": [
+        {
+          "name": "t3n Tech & Startups",
+          "url": "https://t3n.de/news/social-media-verbot-griechenland-fuehrt-als-erstes-land-der-eu-ein-mindestalter-fuer-instagram-und-co-ein-1780319/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed"
+        }
+      ],
+      "deep_dive_prompt": "Vergleiche technische Verfahren zur datenschutzkonformen Altersverifikation im Rahmen des EU Digital Services Act und zeige Chancen für RegTech-Startups."
+    }
+  ],
+  "profile": {
+    "name": "Kertos",
+    "one_liner": "Münchner Software-Startup, das Unternehmen mithilfe von KI und Expertenwissen schnell durch Sicherheits- und Datenschutz-Zertifizierungen bringt.",
+    "category": "munich_eu",
+    "problem": "Viele wachsende Software-Unternehmen scheitern bei großen Geschäftskunden an einer bürokratischen Hürde: Ein lukrativer Vertrag liegt unterschriftsreif vor, doch der Konzern verlangt zunächst strenge Nachweise für IT-Sicherheit und Datenschutz. Klassische Beratungen und manuelle Prüfungen kosten oft Monate an Vorbereitungszeit und binden wertvolle Entwickler-Kapazitäten.",
+    "product": "Kertos bündelt verschiedene regulatorische Anforderungen und Prüfstandards auf einer zentralen Software-Plattform. Unterstützt werden europäische und internationale Rahmenwerke wie ISO 27001, NIS2, die Datenschutz-Grundverordnung DSGVO, SOC 2 und der EU AI Act. Durch eine Kombination aus Automatisierung, KI-Funktionen und der direkten Begleitung durch Compliance-Fachleute sollen sich Unternehmen innerhalb weniger Wochen auf offizielle Audits vorbereiten können.",
+    "customers_and_money": "Das Startup richtet sich an Geschäftskunden, insbesondere wachsende Technologie- und Mittelstandsunternehmen, die gegenüber ihren eigenen Unternehmenskunden Sicherheitsstandards nachweisen müssen. Kertos positioniert sich dabei gezielt als europäischer Compliance-Partner. Das Geld fließt über die Nutzung der Plattform inklusive Expertenunterstützung, genauere Preismodelle nennt der Bericht jedoch nicht.",
+    "why_now": "Mit neuen europäischen Gesetzen wie der Cybersicherheitsrichtlinie NIS2 und dem EU AI Act steigen die rechtlichen Anforderungen an Unternehmen rasant. Gleichzeitig erwarten Großkonzerne auch von jungen Zulieferern sofort geprüfte Sicherheitsstandards, bevor sie Software einkaufen.",
+    "open_questions": "Der Markt für Compliance-Software ist stark umkämpft, vor allem durch große Anbieter aus den USA. Zudem bleibt offen, wie stark sich die persönliche Begleitung durch eigene Fachleute bei weiterem Wachstum skalieren lässt, ohne die Marge zu drücken.",
+    "id": "p1",
+    "facts": {
+      "hq": "München (zweiter Standort in Berlin)",
+      "funding": "14 Mio. € (Series A, 2025)",
+      "business_model": "B2B-Compliance-Plattform mit Software, KI und Expertenbegleitung",
+      "employees": "mehr als 70"
+    },
+    "sources": [
+      {
+        "name": "Munich Startup",
+        "url": "https://www.munich-startup.de/podcasts/pitch-and-people-bits-and-pretzels-2026"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "category": "us_tech",
+      "headline": "Indien erteilt Starlink, Jio und OneWeb Lizenzen für Satelliteninternet",
+      "text": "Die indische Regierung hat SpaceX Starlink, Reliance Jio und Eutelsat OneWeb zentrale Lizenzen für satellitengestützten Mobilfunk erteilt. Vor dem kommerziellen Start müssen die drei Anbieter jedoch noch auf die administrative Zuteilung von Funkfrequenzen und letzte technische Freigaben warten.",
+      "sources": [
+        {
+          "name": "Livemint",
+          "url": "https://www.livemint.com/technology/tech-news/india-clears-starlink-jio-and-oneweb-for-satellite-internet-services-but-spectrum-approval-is-still-pending-11798621232895.html"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "category": "economy",
+      "headline": "Nahost-Flugverkehr nach neuen Angriffen im Iran massiv gestört",
+      "text": "Nach den US-israelischen Angriffen auf den Iran und dessen Gegenschlägen kam es am Samstagmorgen zu erheblichen Flugausfällen am Persischen Golf. Emirates setzte in Dubai zeitweise den Check-in aus, während Saudia Verbindungen in mehrere Golfstaaten vorübergehend strich.",
+      "sources": [
+        {
+          "name": "CNBC Business",
+          "url": "https://www.cnbc.com/2027/01/02/middle-east-flights-disrupted-as-us-and-israel-resume-iran-strikes-.html"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "category": "world",
+      "headline": "Debatte über Robotersteuer begleitet Deutschlands KI-Pläne bis 2030",
+      "text": "Bundeswirtschaftsministerin Katherina Reiche will Deutschland bis 2030 zu einem führenden KI-Standort machen und fördert das Industrieprojekt CoRteX-Industrial mit rund 76 Millionen Euro. Parallel diskutieren Fachleute über eine mögliche Automatisierungs- und Robotersteuer, während Industriekonzerne wie Dürr auf Wachstum setzen.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/wirtschaft/unternehmen/robotersteuer-fuer-wider-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "category": "world",
+      "headline": "Stromsteuer sinkt 2027 auf das europäische Minimum",
+      "text": "Ab Januar 2027 sinkt die deutsche Stromsteuer erstmals seit 1999 von 2,05 auf 0,1 Cent pro Kilowattstunde. Die Entlastung für Haushalte und Betriebe ist zunächst auf ein Jahr befristet, während Zuschüsse für Wärmepumpen und Solaranlagen weiterlaufen.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/klimapolitik-ausblick-2027-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "category": "economy",
+      "headline": "Chinas Immobilienkrise verschärft sich zum Jahreswechsel weiter",
+      "text": "Ein chinesisches Gericht erklärte an Silvester die wichtigste Immobilientochter des kriselnden Konzerns Evergrande, Hengda Real Estate, für bankrott. Am selben Tag setzte der frühere Rivale Country Garden ein Jahr nach einer Umschuldung erneut Zahlungen auf seine Auslandsschulden aus.",
+      "sources": [
+        {
+          "name": "Manager Magazin",
+          "url": "https://www.manager-magazin.de/unternehmen/industrie/china-immobilienkonzern-country-garden-stoppt-zahlungen-im-ausland-a-e51e4796-790a-424d-b838-0512f0a39ec4#ref=rss"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "category": "world",
+      "headline": "Französische Präsidentschaftskandidaten gehen auf Distanz zu Berlin",
+      "text": "Vor der französischen Präsidentschaftswahl im Frühjahr liegen mit Marine Le Pen und Jean-Luc Mélenchon zwei Kandidaten vorn, die das deutsch-französische Verhältnis und die EU scharf kritisieren. Beobachter erwarten dadurch schwierige Verhandlungen für Berlin und Brüssel.",
+      "sources": [
+        {
+          "name": "Tagesschau",
+          "url": "https://www.tagesschau.de/ausland/europa/frankreich-wahljahr-deutschland-eu-100.html"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "category": "munich_eu",
+      "headline": "Münchner Fusions-Startup Starforge tritt aus dem Stealth-Mode",
+      "text": "Das Münchner DeepTech-Startup Starforge von Ana Koller und Jonathan Janssen will kompakte Fusionsreaktoren in Serie fertigen und direkt an Energieversorger und Staaten verkaufen. Es gehört zu fünf deutschen Neugründungen, die das Portal Deutsche Startups neu vorstellt.",
+      "sources": [
+        {
+          "name": "Deutsche Startups",
+          "url": "https://www.deutsche-startups.de/2026/12/30/5-neue-startups-screenless-starforge-elsterbot-sheforms-feeds/"
+        }
+      ]
+    }
+  ],
+  "idea": {
+    "title": "EU-AgeGate: Datensparsame Altersprüfung für junge App-Teams",
+    "problem": "Kleine App- und Social-Startups in Europa stehen vor strengen neuen Altersgrenzen wie in Griechenland oder geplanten Regeln in Deutschland. Eigene Prüfverfahren zu bauen kostet Monate Entwicklungszeit und birgt hohe Bußgeldrisiken nach dem Digital Services Act.",
+    "why_now": "Durch das griechische Verbot unter 15 Jahren und den deutschen Vorstoß für eine Grenze unter 13 Jahren müssen Betreiber ab sofort technische Altersprüfungen nachweisen, statt nur ein Geburtsdatum abzufragen.",
+    "first_test": "Baue einen einfachen API-Prototyp für die Einbindung von eID- oder Video-Altersprüfungen und kontaktiere diese Woche zehn deutsche App-Gründer aus dem Hochschulumfeld für bezahlte Pilotprojekte.",
+    "based_on": [
+      "e3",
+      "p1"
+    ]
+  },
+  "radar": [
+    {
+      "title": "zhinea/tinydroid",
+      "one_liner": "Schlanker Android-11-Emulator in Rust, der mit 50 MB RAM ohne virtuelle Maschine im Browser sowie auf Windows und Linux läuft.",
+      "url": "https://github.com/zhinea/tinydroid",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "anomalyco/bleed",
+      "one_liner": "Kostenloses Browser-Designtool ohne Accountzwang, das Layout, Fotobearbeitung, Live-Shader und Code auf einer gemeinsamen Zeichenfläche verbindet.",
+      "url": "https://github.com/anomalyco/bleed",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "colombo-77/Trapman",
+      "one_liner": "Endloses Honeypot-Labyrinth in JavaScript, um automatisierte KI-Angriffsagenten gezielt auszubremsen und in die Irre zu führen.",
+      "url": "https://github.com/colombo-77/Trapman",
+      "via": "GitHub Trending"
+    },
+    {
+      "title": "Yonder",
+      "one_liner": "Werkzeug zur schnellen Echtzeit-Synchronisation von Quellcode über SSH für Entwickler, die mit Remote-GPU-Servern arbeiten.",
+      "url": "https://github.com/calebj0seph/yonder",
+      "via": "Show HN"
+    }
+  ],
+  "audio": {
+    "path": "data/audio/2027-01-02.mp3",
+    "duration_sec": 556,
+    "duration_min": 9,
+    "size_mb": 6.37,
+    "voices": [
+      "Lukas",
+      "Maya"
+    ],
+    "engine": "gemini-2.5-flash-preview-tts",
+    "mode": "dialogue",
+    "chapters": [
+      {
+        "title": "Überblick",
+        "start_sec": 0
+      },
+      {
+        "title": "Nahost-Konflikt",
+        "start_sec": 46
+      },
+      {
+        "title": "US-Chipgesetz",
+        "start_sec": 150
+      },
+      {
+        "title": "Social-Media-Verbot",
+        "start_sec": 238
+      },
+      {
+        "title": "Profil: Kertos",
+        "start_sec": 317
+      },
+      {
+        "title": "Kurz notiert",
+        "start_sec": 398
+      },
+      {
+        "title": "Idee & Radar",
+        "start_sec": 483
+      }
+    ]
+  }
+}

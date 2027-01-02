@@ -1,8 +1,17 @@
 {
-  "updated_at": "2027-01-01T15:37:18.750849+01:00",
-  "latest_daily": "2027-01-01",
+  "updated_at": "2027-01-02T11:41:13.253118+01:00",
+  "latest_daily": "2027-01-02",
   "latest_weekly": "2026-W52",
   "daily": [
+    {
+      "date": "2027-01-02",
+      "weekday_de": "Samstag",
+      "headline": "USA und Israel greifen Iran erneut an, während Washington strengere KI-Chip-Regeln gegen China in Kraft setzt.",
+      "reading_time_min": 9,
+      "story_count": 11,
+      "schema": 2,
+      "path": "data/daily/2027-01-02.json"
+    },
     {
       "date": "2027-01-01",
       "weekday_de": "Freitag",
